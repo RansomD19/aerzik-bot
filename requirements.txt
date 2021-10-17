@@ -1,0 +1,8 @@
+discord.py==1.7.3
+akinator.py==5.0.0
+wolframalpha==5.0.0
+wavelink==0.9.10
+google==3.0.0
+giphy-client==1.0.0
+dislash.py==1.4.9
+python-dotenv==0.19.0
