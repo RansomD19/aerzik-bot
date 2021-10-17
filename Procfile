@@ -1,1 +1,1 @@
-worker2: python bot/moibot.py
+worker2: python moibot.py
