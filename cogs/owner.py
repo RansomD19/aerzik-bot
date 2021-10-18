@@ -207,6 +207,15 @@ class Owner(commands.Cog, name='owner'):
         conn.commit()
         conn.close()
 
+    @commands.command(aliases=["dbg"], hidden=True)
+    @commands.is_owner()
+    async def debug(self, ctx, mode: str):
+        if mode == "start" or mode == "s":
+            self.bot.load_extension("jishaku")
+            await ctx.reply("Debugging Initiated")
+        elif mode == "end" or mode == "e":
+            self.bot.unload_extension("jishaku")
+
     @commands.command(help='To change the playing activity of the bot', hidden=True)
     @commands.has_permissions(administrator=True)
     async def activity(self, ctx, *, activity):
@@ -226,7 +235,8 @@ class Owner(commands.Cog, name='owner'):
         for mems in ctx.bot.guilds:
             sum += mems.member_count
         embed = discord.Embed(title='Bot Status', color=0xD5D6D7)
-        embed.add_field(name='Ping:', value=f'`{round(self.bot.latency * 1000, 2)}`')
+        embed.add_field(
+            name='Ping:', value=f'`{round(self.bot.latency * 1000, 2)}`')
         embed.add_field(name='Servers:', value=f'`{len(ctx.bot.guilds)}`')
         embed.add_field(name='Members:', value=f'`{sum}`')
         embed.add_field(name='Commands:', value=f'`{len(ctx.bot.commands)}`')
@@ -237,7 +247,6 @@ class Owner(commands.Cog, name='owner'):
     async def restart(self, ctx):
         message = await ctx.send('pls wait restartin')
         restart_program()
-
 
     # testing events
 

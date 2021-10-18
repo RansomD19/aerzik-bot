@@ -76,7 +76,7 @@ cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun',
                   'cogs.owner', 'cogs.verify', 'cogs.utils']
 
 if __name__ == '__main__':
-    bot.load_extension("jishaku")  # this is for debugging only
+    # bot.load_extension("jishaku")  # this is for debugging only
     for extension in cog_extentions:
         try:
             bot.load_extension(extension)
@@ -214,5 +214,5 @@ async def on_guild_remove(guild):
 #
 #         await ctx.send(f">>> \`\`\`{art}\`\`\`")
 
-bot.run(TOKEN)
-# bot.run(TOKEN2)  # test bot
+# bot.run(TOKEN)
+bot.run(TOKEN2)  # test bot

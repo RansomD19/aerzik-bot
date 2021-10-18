@@ -1,7 +1,7 @@
 # here u write the code made for fun
 import discord
 from discord.ext import commands
-from datetime import datetime 
+from datetime import datetime
 from aiohttp import request
 import random
 import akinator
@@ -13,6 +13,7 @@ import os
 from dotenv import load_dotenv
 import giphy_client
 from giphy_client.rest import ApiException
+from pprint import pprint
 
 load_dotenv()
 WOLF = os.getenv('wolf_api')
@@ -48,7 +49,8 @@ class Fun(commands.Cog, name="fun"):
                 data = await response.json()
                 embed = discord.Embed(title='Useless Fact', description=f'```{data["text"]}```',
                                       color=0xD5D6D7)
-                embed.set_footer(text=f'Requested by:{ctx.author.name}', icon_url=ctx.author.avatar_url)
+                embed.set_footer(
+                    text=f'Requested by:{ctx.author.name}', icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=embed)
 
     @commands.command(aliases=["sf"], help='Set a channel for fact of the day(fotd) where a fact will be sent everyday')
@@ -56,7 +58,8 @@ class Fun(commands.Cog, name="fun"):
     async def setfotd(self, ctx):
         c = 'fotd'
         overwrites = {
-            ctx.guild.default_role: discord.PermissionOverwrite(send_messages=False, read_message_history=True)
+            ctx.guild.default_role: discord.PermissionOverwrite(
+                send_messages=False, read_message_history=True)
 
         }
         await ctx.guild.create_text_channel(c, overwrites=overwrites)
@@ -152,8 +155,6 @@ class Fun(commands.Cog, name="fun"):
         else:
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
-
-    
 
     @commands.command(aliases=['m', 'moc', 'moscd'], help='Decrypts and encrypts to and from morse code')
     async def morsecode(self, ctx, mode, *, secret):
@@ -310,7 +311,8 @@ class Fun(commands.Cog, name="fun"):
 
             embed = discord.Embed(title=f'{q}', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|',
                                   color=0xFFD35C)
-            embed.set_footer(text=f'Playin with:{ctx.author.name}', icon_url=ctx.author.avatar_url)
+            embed.set_footer(
+                text=f'Playin with:{ctx.author.name}', icon_url=ctx.author.avatar_url)
             await ctx.send(embed=embed)
 
             a = await self.bot.wait_for("message", check=check, timeout=60.0)
@@ -356,12 +358,14 @@ class Fun(commands.Cog, name="fun"):
 
         if ok.content.lower() == "yes" or ok.content.lower() == "y":
             embed = discord.Embed(color=0x7EE081)
-            embed.set_image(url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
+            embed.set_image(
+                url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
             embed.set_footer(text="GG it was gr8 playin with u:)")
             await ctx.send(embed=embed)
         elif ok.content.lower() == "no" or ok.content.lower() == "n":
             embed = discord.Embed(color=0xCD523C)
-            embed.set_image(url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
+            embed.set_image(
+                url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
             embed.set_footer(text='GG imma beat u nxt time:)')
             await ctx.send(embed=embed)
 
@@ -369,8 +373,10 @@ class Fun(commands.Cog, name="fun"):
     async def akinatr_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
             embed = discord.Embed(title='GAME ENDED', color=0xCD523C)
-            embed.set_footer(text="This is probably coz the user didn\'t respond for a while or typed cancel")
-            embed.set_thumbnail(url='https://thebluefacade.files.wordpress.com/2016/12/mzw9z.gif')
+            embed.set_footer(
+                text="This is probably coz the user didn\'t respond for a while or typed cancel")
+            embed.set_thumbnail(
+                url='https://thebluefacade.files.wordpress.com/2016/12/mzw9z.gif')
             await ctx.send(embed=embed)
 
         else:
@@ -407,12 +413,39 @@ class Fun(commands.Cog, name="fun"):
     #                               color=0xCD523C)
     #         await ctx.send(embed=embed)
 
+    # @commands.command(aliases=['gi'], help='GIF search engine (Powered by Tenor)')
+    # async def gif(self, ctx, *, search):
+    #     api_instance = giphy_client.DefaultApi()
+    #     api_key = GIF  # str | Giphy API Key.
+    #     q = search  # str | Search query term or prhase.
+    #     # int | The maximum number of records to return. (optional) (default to 25)
+    #     limit = 25
+    #     # int | An optional results offset. Defaults to 0. (optional) (default to 0)
+    #     offset = 0
+    #     rating = 'g'  # str | Filters results by specified rating. (optional)
+    #     # str | Specify default country for regional content; use a 2-letter ISO 639-1 country code. See list of supported languages <a href = \"../language-support\">here</a>. (optional)
+    #     lang = 'en'
+    #     # str | Used to indicate the expected response format. Default is Json. (optional) (default to json)
+    #     fmt = 'json'
+
+    #     try:
+    #         # Search Endpoint
+    #         api_response = api_instance.gifs_search_get(
+    #             api_key, q, limit=limit, offset=offset, rating=rating, lang=lang, fmt=fmt)
+    #         print("sus")
+    #         print(api_response)
+    #         await ctx.send(api_response["data"][0])
+
+    #     except ApiException as e:
+    #         print("Exception when calling DefaultApi->gifs_search_get: %s\n" % e)
+
     @commands.command(aliases=['gi'], help='GIF search engine (Powered by Tenor)')
     async def gif(self, ctx, *, search):
         apikey = GIF
         lmt = 3
 
-        r = requests.get("https://g.tenor.com/v1/search?q=%s&key=%s&limit=%s" % (search, apikey, lmt))
+        r = requests.get(
+            "https://g.tenor.com/v1/search?q=%s&key=%s&limit=%s" % (search, apikey, lmt))
 
         if r.status_code == 200:
             top_gif = json.loads(r.content)
@@ -431,8 +464,6 @@ class Fun(commands.Cog, name="fun"):
             embed = discord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
                                   color=0xCD523C)
             await ctx.send(embed=embed)
-
-
 
 
 def setup(bot):
