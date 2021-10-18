@@ -72,10 +72,11 @@ bot = commands.Bot(command_prefix=get_prefix, intents=discord.Intents.all())
 
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
-cog_extentions = ['cogs.1_Main', 'cogs.2_moderator', 'cogs.Emojis', 'cogs.cal', 'cogs.fun', 'cogs.help',
-                  'cogs.owner', 'cogs.verify', 'cogs.utils', "jishaku"]  # jishaku for dbg
+cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.help',
+                  'cogs.owner', 'cogs.verify', 'cogs.utils']
 
 if __name__ == '__main__':
+    bot.load_extension("jishaku")  # this is for debugging only
     for extension in cog_extentions:
         try:
             bot.load_extension(extension)
@@ -108,7 +109,7 @@ async def on_message(message):
 #     await ctx.send(content="test", embeds=[embed])
 
 
-status = cycle(['with | x-help | x-abt | x-support | x-suggest |', '18937_Qy_18973',
+status = cycle(['with | x-help | x-abt | x-support | x-suggest |',
                 'Forgot prefix? type \'x-sp <new_prefix>\'',
                 'Need help? Join our server: https://discord.gg/n4ZyjDGmKj'])
 
