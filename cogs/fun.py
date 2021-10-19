@@ -14,6 +14,7 @@ from dotenv import load_dotenv
 import giphy_client
 from giphy_client.rest import ApiException
 from pprint import pprint
+import enigma
 
 load_dotenv()
 WOLF = os.getenv('wolf_api')
@@ -156,6 +157,10 @@ class Fun(commands.Cog, name="fun"):
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
+    """
+    FUTURE VER.PY
+    """
+
     @commands.command(aliases=['m', 'moc', 'moscd'], help='Decrypts and encrypts to and from morse code')
     async def morsecode(self, ctx, mode, *, secret):
         try:
@@ -267,6 +272,29 @@ class Fun(commands.Cog, name="fun"):
         else:
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
+
+    @commands.command(aliases=["en", "eng"], help="Enigma Machine simulator")
+    async def enigma(self, ctx, alpha: int, beta: int, gama: int, *, input):
+
+        # for debugging u can right click enigma and uncomment print functions
+        Enigma = enigma.enigma(
+            {"b": 'a', ' ': ' ', 'e': 'z'}, alpha=alpha, beta=beta, gama=gama)
+        embed1 = discord.Embed(
+            title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```")
+        embed1.set_thumbnail(
+            url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
+        await ctx.send(embed=embed1)
+
+        # dm the settings
+        embed2 = discord.Embed(
+            title="Settings", description=f"x-enigma {alpha} {beta} {gama} <input>")
+        embed2.add_field(
+            name="Rotors", value=f"Alpha: {alpha}\nBeta: {beta}\nGama: {gama}", inline=True)
+        await ctx.author.send(embed=embed2)
+
+    """
+    TILL HERE
+    """
 
     @commands.command(help='F to pay respect')
     async def F(self, ctx):

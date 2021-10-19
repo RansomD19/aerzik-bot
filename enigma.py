@@ -67,8 +67,8 @@ class enigma:
         for iter in range(rotor):
             new_alphabet.insert(0, new_alphabet[-1])
             new_alphabet.pop(-1)
-        print(self.alphabet)
-        print(new_alphabet)
+        # print(self.alphabet)
+        # print(new_alphabet)
         return new_alphabet
 
     def inverse_permutation(self, rotor):
@@ -78,8 +78,8 @@ class enigma:
         for iter in range(rotor):
             new_alphabet.append(new_alphabet[0])
             new_alphabet.pop(0)
-        print(self.alphabet)
-        print(new_alphabet)
+        # print(self.alphabet)
+        # print(new_alphabet)
         return new_alphabet
 
     def encrypt_text(self, text):
@@ -108,34 +108,34 @@ class enigma:
                 # Letter is encrypted by first rotor
                 temp_letter = self.permutate(
                     self.alpha)[self.alphabet.index(letter)]
-                print("alpha - {}".format(temp_letter))
+                # print("alpha - {}".format(temp_letter))
                 # Letter is encrypted by second rotor
                 temp_letter = self.permutate(
                     self.beta)[self.alphabet.index(temp_letter)]
-                print("beta - {}".format(temp_letter))
+                # print("beta - {}".format(temp_letter))
                 # Letter is encrypted by third rotor
                 temp_letter = self.permutate(
                     self.gama)[self.alphabet.index(temp_letter)]
-                print("gama - {}".format(temp_letter))
+                # print("gama - {}".format(temp_letter))
                 # Reflector is returning the inverse of that letter
-                print(temp_letter)
+                # print(temp_letter)
                 temp_letter = self.reflector[self.alphabet.index(temp_letter)]
-                print("reflector - > {}".format(temp_letter))
+                # print("reflector - > {}".format(temp_letter))
                 # Back way
                 # Letter is encrypted by third rotor
                 temp_letter = self.inverse_permutation(
                     self.gama)[self.alphabet.index(temp_letter)]
-                print("gama - {}".format(temp_letter))
+                # print("gama - {}".format(temp_letter))
                 # Letter is encrypted by second rotor
                 temp_letter = self.inverse_permutation(
                     self.beta)[self.alphabet.index(temp_letter)]
-                print("beta - {}".format(temp_letter))
+                # print("beta - {}".format(temp_letter))
                 # Letter is encrypted by first rotor
                 temp_letter = self.inverse_permutation(
                     self.alpha)[self.alphabet.index(temp_letter)]
-                print("alpha - {}".format(temp_letter))
+                # print("alpha - {}".format(temp_letter))
                 encrypted_text.append(temp_letter)
-                print(temp_letter)
+                # print(temp_letter)
                 # turning the rotors
                 self.alpha += 1
                 if self.alpha % len(self.alphabet) == 0:
@@ -145,7 +145,7 @@ class enigma:
                         self.alphabet) - 1:
                     self.gama += 1
                     self.beta = 1
-                print('alpha - {}'.format(self.alpha))
+                # print('alpha - {}'.format(self.alpha))
         return ''.join(encrypted_text)
 
     def encrypt_txt(self, original_path, encrypted_path=None):
@@ -173,6 +173,6 @@ class enigma:
             encrypted_file.close()
 
 
-Enigma = enigma({"b": 'a', ' ': ' ', 'e': 'z'}, alpha=5, beta=17, gama=24)
+# Enigma = enigma({"b": 'a', ' ': ' ', 'e': 'z'}, alpha=5, beta=17, gama=24)
 
-print(Enigma.encrypt_text('there is no time'))
+# print(Enigma.encrypt_text('there is no time'))
