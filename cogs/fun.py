@@ -259,13 +259,13 @@ class Fun(commands.Cog, name="fun"):
     async def morsecode_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
             embed = discord.Embed(
-                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`x-m en never gonna give u up`\n`x-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-m en never gonna give u up`\n`a-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
             embed = discord.Embed(
-                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`x-m en never gonna give u up`\n`x-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-m en never gonna give u up`\n`a-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
@@ -279,11 +279,18 @@ class Fun(commands.Cog, name="fun"):
         # for debugging u can right click enigma and uncomment print functions
         Enigma = enigma.enigma(
             {"b": 'a', ' ': ' ', 'e': 'z'}, alpha=alpha, beta=beta, gama=gama)
-        embed1 = discord.Embed(
-            title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```", color=0x122C34)
-        embed1.set_thumbnail(
-            url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
-        await ctx.send(embed=embed1)
+        try:
+            embed1 = discord.Embed(
+                title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```", color=0x122C34)
+            embed1.set_thumbnail(
+                url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
+            await ctx.send(embed=embed1)
+
+        except ValueError as v:
+            embed = discord.Embed(
+                description=f"<input> cannot contain symbols such as `'/./?/!/,` etc..",
+                color=0xCD523C)
+            await ctx.send(embed=embed)
 
         # dm the settings
         embed2 = discord.Embed(
@@ -291,6 +298,23 @@ class Fun(commands.Cog, name="fun"):
         embed2.add_field(
             name="Rotors", value=f"Alpha: {alpha}\nBeta: {beta}\nGama: {gama}", inline=True)
         await ctx.author.send(embed=embed2)
+
+    @enigma.error
+    async def enigma_error(self, ctx, error):
+        if isinstance(error, commands.MissingRequiredArgument):
+            embed = discord.Embed(
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                color=0xCD523C)
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.CommandInvokeError):
+            embed = discord.Embed(
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                color=0xCD523C)
+            await ctx.send(embed=embed)
+        else:
+            channel = self.bot.get_channel(822157424303407114)
+            await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
     """
     TILL HERE
@@ -337,7 +361,7 @@ class Fun(commands.Cog, name="fun"):
         # try:
         while aki.progression <= 80:
 
-            embed = discord.Embed(title=f'{q}', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|',
+            embed = discord.Embed(title=f'{q}[{ctx.author.mention}]', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|',
                                   color=0xFFD35C)
             embed.set_footer(
                 text=f'Playin with:{ctx.author.name}', icon_url=ctx.author.avatar_url)
@@ -376,7 +400,7 @@ class Fun(commands.Cog, name="fun"):
 
         aki.win()
         embed = discord.Embed(title='My Guess:',
-                              description=f"```I am {aki.progression}% sure that it is \n{aki.first_guess['name']}```\n**About**:`{aki.first_guess['description']}`",
+                              description=f"```I am {aki.progression}% sure that it is \n\"{aki.first_guess['name']}\"(y/n)```\n**About**:`{aki.first_guess['description']}`",
                               color=discord.Colour.teal())
         embed.set_thumbnail(url=f"{aki.first_guess['absolute_picture_path']}")
         embed.set_footer(text='Am I right?(y/n)')
