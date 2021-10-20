@@ -274,23 +274,17 @@ class Fun(commands.Cog, name="fun"):
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
     @commands.command(aliases=["en", "eng"], help="Enigma Machine simulator")
-    async def enigma(self, ctx, alpha: int, beta: int, gama: int, *, input):
+    async def enigma(self, ctx,     alpha: int, beta: int, gama: int, *, input):
 
         # for debugging u can right click enigma and uncomment print functions
         Enigma = enigma.enigma(
             {"b": 'a', ' ': ' ', 'e': 'z'}, alpha=alpha, beta=beta, gama=gama)
-        try:
-            embed1 = discord.Embed(
-                title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```", color=0x122C34)
-            embed1.set_thumbnail(
-                url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
-            await ctx.send(embed=embed1)
 
-        except ValueError as v:
-            embed = discord.Embed(
-                description=f"<input> cannot contain symbols such as `'/./?/!/,` etc..",
-                color=0xCD523C)
-            await ctx.send(embed=embed)
+        embed1 = discord.Embed(
+            title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```\n[Click here for more info](https://www.youtube.com/watch?v=a3Z7zEc7AXQ)", color=0x122C34)
+        embed1.set_thumbnail(
+            url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
+        await ctx.send(embed=embed1)
 
         # dm the settings
         embed2 = discord.Embed(

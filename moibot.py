@@ -214,5 +214,5 @@ async def on_guild_remove(guild):
 #
 #         await ctx.send(f">>> \`\`\`{art}\`\`\`")
 
-bot.run(TOKEN)
-# bot.run(TOKEN2)  # test bot
+# bot.run(TOKEN)
+bot.run(TOKEN2)  # test bot
