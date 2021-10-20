@@ -361,7 +361,7 @@ class Fun(commands.Cog, name="fun"):
         # try:
         while aki.progression <= 80:
 
-            embed = discord.Embed(title=f'{q}', description=f'[{ctx.author.mention}]\n|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|',
+            embed = discord.Embed(title=f'{q}', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|\n[{ctx.author.mention}]',
                                   color=0xFFD35C)
             embed.set_footer(
                 text=f'Playin with:{ctx.author.name}', icon_url=ctx.author.avatar_url)
