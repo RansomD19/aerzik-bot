@@ -36,7 +36,7 @@ class Help(commands.HelpCommand):
 
     def get_opening_note(self) -> str:
         return f'You can use `{self.clean_prefix}help "category name"` for more info on a category\n' \
-               f'Names with `*` have subcommands within them amd cam be used with `x-help "command_name"`' \
+               f'Names with `*` have subcommands within them amd cam be used with `{self.clean_prefix}help "command_name"`' \
             # f'Use **`{self.clean_prefix}help "command name"` for more info on a command\n'\
 
     @staticmethod
@@ -71,7 +71,8 @@ class Help(commands.HelpCommand):
             cog = command.cog
             return cog.qualified_name if cog is not None else no_cat
 
-        filtered = await self.filter_commands(self.context.bot.commands, sort=True, key=get_category)   # FIRST SORT
+        # FIRST SORT
+        filtered = await self.filter_commands(self.context.bot.commands, sort=True, key=get_category)
         for category, cmds in itertools.groupby(filtered, key=get_category):
             if cmds:
                 # hope = '\u200b | \u200b'.join(self.command_or_group(*cmds))

@@ -28,7 +28,7 @@ load_dotenv()
 TOKEN = os.getenv("dsc_token")
 TOKEN2 = os.getenv("dsc_token2")
 
-PREFIX = ['x-', 'X-']
+PREFIX = ['a-', 'A-']
 
 
 async def get_prefix(bot, message):
@@ -50,7 +50,7 @@ async def get_prefix(bot, message):
         if prefix is None:
             return commands.when_mentioned_or(*PREFIX)(bot, message)
         elif prefix is not None:
-            PREEFIX = ['x-', 'X-', *prefix]
+            PREEFIX = ['a-', 'A-', *prefix]
             return commands.when_mentioned_or(*PREEFIX)(bot, message)
 
     except AttributeError:
@@ -109,8 +109,8 @@ async def on_message(message):
 #     await ctx.send(content="test", embeds=[embed])
 
 
-status = cycle(['with | x-help | x-abt | x-support | x-suggest |',
-                'Forgot prefix? type \'x-sp <new_prefix>\'',
+status = cycle(['with | a-help | a-abt | a-support | a-suggest |',
+                'Forgot prefix? type \'a-sp <new_prefix>\'',
                 'Need help? Join our server: https://discord.gg/n4ZyjDGmKj'])
 
 
