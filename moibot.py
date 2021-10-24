@@ -73,7 +73,7 @@ bot = commands.Bot(command_prefix=get_prefix, intents=discord.Intents.all())
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
 cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.help',
-                  'cogs.owner', 'cogs.verify', 'cogs.utils', "cogs.verify"]
+                  'cogs.owner', 'cogs.verify', 'cogs.utils']
 
 if __name__ == '__main__':
     # bot.load_extension("jishaku")  # this is for debugging only
@@ -214,5 +214,5 @@ async def on_guild_remove(guild):
 #
 #         await ctx.send(f">>> \`\`\`{art}\`\`\`")
 
-bot.run(TOKEN)
-# bot.run(TOKEN2)  # test bot
+# bot.run(TOKEN)
+bot.run(TOKEN2)  # test bot
