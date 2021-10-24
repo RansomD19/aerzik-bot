@@ -27,15 +27,9 @@ class Mod(commands.Cog, name='mod'):
         guild = self.bot.get_guild(769636946112544810)
         welcome = guild.get_channel(769636946581651486)
         verified = discord.utils.get(member.guild.roles, id=824791393603944508)
+        mbr = discord.utils.get(member.guild.roles, id=779467888054108190)
 
-        home = discord.Embed(title='HOME',
-                             description='<:community:821890753625587752>Community\n<:gaming:821890779089862687>Gaming\n💻Computer\n',
-                             color=discord.Colour.dark_green())  # after this support just adds the role
-        home.set_footer(text='React to get the roles(Support Server)')
-
-        buttons = ["<:community:821890753625587752>", "<:gaming:821890779089862687>", "💻"]
-
-        pages = [home]
+        await member.add_roles(verified)
 
         # loop to generate the OTP
 
@@ -66,190 +60,10 @@ class Mod(commands.Cog, name='mod'):
                 if msg:
                     await msg.delete()
                     await member.send(f'You have been ***verified***')
-                    await member.add_roles(verified)
+                    await member.add_roles(mbr)
                     await welcome.send(
                         f'**Welcome {msg.author.mention} to {guild.name}** and to begin with u have recieved the '
-                        f'`@{verified.name}` role')
-
-                    # REACTION SYSTEM
-
-                    msg1 = await member.send(embed=pages[0])
-                    for button in buttons:
-                        await msg1.add_reaction(button)
-
-    @commands.Cog.listener()
-    async def on_raw_reaction_add(self, payload):
-        guild = self.bot.get_guild(769636946112544810)
-        if payload.guild_id == 769636946112544810:
-            if payload.user_id == self.bot.user.id:
-                pass
-            else:
-
-                dm = discord.DMChannel
-                member = guild.get_member(payload.user_id)
-                main_m = await dm.fetch_message(member, id=payload.message_id)
-                role = discord.utils.get(guild.roles, id=779467888054108190)
-                # Computer Roles
-                js = discord.utils.get(guild.roles, id=785951858773721118)
-                py = discord.utils.get(guild.roles, id=785951631770255401)
-                ht = discord.utils.get(guild.roles, id=785953529889161216)
-                cs = discord.utils.get(guild.roles, id=785954055536771143)
-                c = discord.utils.get(guild.roles, id=824801721653133312)
-                cb = discord.utils.get(guild.roles, id=824801765987844127)
-                dd = discord.utils.get(guild.roles, id=785983080434237442)
-                # Game Roles
-                mine = discord.utils.get(guild.roles, id=824802728751792158)
-                tl = discord.utils.get(guild.roles, id=824802732476071936)
-                val = discord.utils.get(guild.roles, id=824802736096542720)
-                call = discord.utils.get(guild.roles, id=824802738180325427)
-                csgo = discord.utils.get(guild.roles, id=824802732257837066)
-
-                home = discord.Embed(title='HOME',
-                                     description='<:community:821890753625587752>Community\n<:gaming:821890779089862687>Gaming\n💻Computer\n',
-                                     color=discord.Colour.dark_green())  # after this support just adds the role
-                home.set_footer(text='React to get the roles(Support Server)')
-                gaming = discord.Embed(title='GAMES',
-                                       description='<:minecraft:821875692521259068>Minecraft\n<:tlauncher:821875691024023553>Tlauncher\n<:valorant:821875690857168936>Valorant\n<:call:821888322338160640>CallOfDuty\n<:csgo:821875689987899444>CSGO',
-                                       color=discord.Colour.dark_green())
-                gaming.set_footer(text='React to get the roles(Support Server)')
-                computer = discord.Embed(title='COMPUTER STUFF',
-                                         description='<:python:821875691048927283>Python\n<:js:821875691229413466>JavaScript\n<:html:821875690798055435>HTML\n<:css:821875690814308422>CSS\n<:c:821876317988978719>C\n<:cb:821876318266196028>C++\n<:cube:824799764830224414>3d/2d Designing',
-                                         color=discord.Colour.dark_green())
-                computer.set_footer(text='React to get the roles(Support Server)')
-
-                buttons = ["<:community:821890753625587752>", "<:gaming:821890779089862687>", "💻"]
-                buttons2 = ["<:minecraft:821875692521259068>", "<:tlauncher:821875691024023553>",
-                            "<:valorant:821875690857168936>",
-                            "<:call:821888322338160640>", "<:csgo:821875689987899444>", "<:home:821891646215028816>"]
-                buttons3 = ["<:python:821875691048927283>", "<:js:821875691229413466>", "<:html:821875690798055435>",
-                            "<:css:821875690814308422>",
-                            "<:c:821876317988978719>", "<:cb:821876318266196028>", "<:cube:824799764830224414>",
-                            "<:home:821891646215028816>"]
-                pages = [home, gaming, computer]
-
-                if str(payload.emoji) == "<:community:821890753625587752>":
-                    await member.add_roles(role)
-
-                elif str(payload.emoji) == "<:gaming:821890779089862687>":
-                    await main_m.delete()
-                    msg2 = await member.send(embed=pages[1])
-                    for button in buttons2:
-                        await msg2.add_reaction(button)
-
-                elif str(payload.emoji) == "<:minecraft:821875692521259068>":
-                    await member.add_roles(mine)
-
-                elif str(payload.emoji) == "<:tlauncher:821875691024023553>":
-                    await member.add_roles(tl)
-
-                elif str(payload.emoji) == "<:valorant:821875690857168936>":
-                    await member.add_roles(val)
-
-                elif str(payload.emoji) == "<:call:821888322338160640>":
-                    await member.add_roles(call)
-
-                elif str(payload.emoji) == "<:csgo:821875689987899444>":
-                    await member.add_roles(csgo)
-
-                elif payload.emoji.name == "💻":
-                    await main_m.delete()
-                    # Now over here check if the it is the home_page or gaming_page and delete whatever comes
-                    msg3 = await member.send(embed=pages[2])
-                    for button in buttons3:
-                        await msg3.add_reaction(button)
-
-                elif str(payload.emoji) == "<:python:821875691048927283>":
-                    await member.add_roles(py)
-
-                elif str(payload.emoji) == "<:js:821875691229413466>":
-                    await member.add_roles(js)
-
-                elif str(payload.emoji) == "<:html:821875690798055435>":
-                    await member.add_roles(ht)
-
-                elif str(payload.emoji) == "<:css:821875690814308422>":
-                    await member.add_roles(cs)
-
-                elif str(payload.emoji) == "<:c:821876317988978719>":
-                    await member.add_roles(c)
-
-                elif str(payload.emoji) == "<:cb:821876318266196028>":
-                    await member.add_roles(cb)
-
-                elif str(payload.emoji) == "<:cube:824799764830224414>":
-                    await member.add_roles(dd)
-
-                elif str(payload.emoji) == "<:home:821891646215028816>":
-                    await main_m.delete()
-                    msg4 = await member.send(embed=pages[0])
-                    for button in buttons:
-                        await msg4.add_reaction(button)
-
-            # Success!! Now u gotta make the on_raw_reaction_remove event and a system to remove reaction if no response
-
-    @commands.Cog.listener()
-    async def on_raw_reaction_remove(self, payload):
-        guild = self.bot.get_guild(769636946112544810)
-        if payload.guild_id == 769636946112544810:
-            if payload.user_id == self.bot.user.id:
-                pass
-            else:
-
-                member = guild.get_member(payload.user_id)
-                role = discord.utils.get(guild.roles, id=779467888054108190)
-                # Computer Roles
-                js = discord.utils.get(guild.roles, id=785951858773721118)
-                py = discord.utils.get(guild.roles, id=785951631770255401)
-                ht = discord.utils.get(guild.roles, id=785953529889161216)
-                cs = discord.utils.get(guild.roles, id=785954055536771143)
-                c = discord.utils.get(guild.roles, id=824801721653133312)
-                cb = discord.utils.get(guild.roles, id=824801765987844127)
-                dd = discord.utils.get(guild.roles, id=785983080434237442)
-                # Game Roles
-                mine = discord.utils.get(guild.roles, id=824802728751792158)
-                tl = discord.utils.get(guild.roles, id=824802732476071936)
-                val = discord.utils.get(guild.roles, id=824802736096542720)
-                call = discord.utils.get(guild.roles, id=824802738180325427)
-                csgo = discord.utils.get(guild.roles, id=824802732257837066)
-
-                if str(payload.emoji) == "<:community:821890753625587752>":
-                    await member.remove_roles(role)
-
-                if str(payload.emoji) == "<:minecraft:821875692521259068>":
-                    await member.remove_roles(mine)
-
-                elif str(payload.emoji) == "<:tlauncher:821875691024023553>":
-                    await member.remove_roles(tl)
-
-                elif str(payload.emoji) == "<:valorant:821875690857168936>":
-                    await member.remove_roles(val)
-
-                elif str(payload.emoji) == "<:call:821888322338160640>":
-                    await member.remove_roles(call)
-
-                elif str(payload.emoji) == "<:csgo:821875689987899444>":
-                    await member.remove_roles(csgo)
-
-                if str(payload.emoji) == "<:python:821875691048927283>":
-                    await member.remove_roles(py)
-
-                elif str(payload.emoji) == "<:js:821875691229413466>":
-                    await member.remove_roles(js)
-
-                elif str(payload.emoji) == "<:html:821875690798055435>":
-                    await member.remove_roles(ht)
-
-                elif str(payload.emoji) == "<:css:821875690814308422>":
-                    await member.remove_roles(cs)
-
-                elif str(payload.emoji) == "<:c:821876317988978719>":
-                    await member.remove_roles(c)
-
-                elif str(payload.emoji) == "<:cb:821876318266196028>":
-                    await member.remove_roles(cb)
-
-                elif str(payload.emoji) == "<:cube:824799764830224414>":
-                    await member.remove_roles(dd)
+                        f'`@{mbr.name}` role')
 
     @commands.command(aliases=['sp'], help='Adds a custom prefix for this server')
     @commands.has_permissions(administrator=True)
@@ -265,12 +79,15 @@ class Mod(commands.Cog, name='mod'):
             # c.execute("""
             #     CREATE TABLE IF NOT EXISTS prefixes(serverid TEXT, prefix TEXT)
             # """)
-            c.execute(f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
+            c.execute(
+                f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
             pre = c.fetchone()
 
             if pre is None:
-                data = ("INSERT INTO prefixes(name, serverid, owner, prefix) VALUES(?, ?, ?, ?)")
-                val = (str(ctx.guild.name), str(ctx.guild.id), str(ctx.guild.owner), new)
+                data = (
+                    "INSERT INTO prefixes(name, serverid, owner, prefix) VALUES(?, ?, ?, ?)")
+                val = (str(ctx.guild.name), str(
+                    ctx.guild.id), str(ctx.guild.owner), new)
                 c.execute(data, val)
                 await ctx.send(f'Prefix set to: `{new}`')
             elif pre is not None:
@@ -299,14 +116,13 @@ class Mod(commands.Cog, name='mod'):
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
-    
-
     @commands.command(aliases=['dp'], help='Sets the prefix to default')
     @commands.has_permissions(administrator=True)
     async def defprefix(self, ctx):
         conn = sqlite3.connect("prefixes.db")
         c = conn.cursor()
-        c.execute(f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
+        c.execute(
+            f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
         pre = c.fetchone()
         if pre is None:
             await ctx.send('You have no `custom prefix` to delete')
@@ -321,7 +137,8 @@ class Mod(commands.Cog, name='mod'):
     async def prefix(self, ctx):
         conn = sqlite3.connect("prefixes.db")
         c = conn.cursor()
-        c.execute(f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
+        c.execute(
+            f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
         pre = c.fetchone()
         if pre is None:
             await ctx.send('You have no `custom prefix`')
@@ -366,8 +183,10 @@ class Mod(commands.Cog, name='mod'):
     @commands.has_permissions(manage_messages=True)
     async def pop(self, ctx, amount: int = None, specify: str = None):
         if amount > 1000:
-            embed = discord.Embed(description=f'You:`x-pop 100000`\n Server:O_O', color=0xCD523C)
-            embed.set_image(url=' https://gifimage.net/wp-content/uploads/2017/11/explosion-transparent-gif-4.gif')
+            embed = discord.Embed(
+                description=f'You:`x-pop 100000`\n Server:O_O', color=0xCD523C)
+            embed.set_image(
+                url=' https://gifimage.net/wp-content/uploads/2017/11/explosion-transparent-gif-4.gif')
             embed.set_footer(text='min=1 and max=1000')
             await ctx.send(embed=embed)
         else:
@@ -424,7 +243,8 @@ class Mod(commands.Cog, name='mod'):
                 color=0xD5D6D7)
             await ctx.send(embed=embed)
         elif member == ctx.author:
-            embed = discord.Embed(description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
+            embed = discord.Embed(
+                description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
             await ctx.send(embed=embed)
         if reason is None:
             await member.kick(reason='Yikes!! A reason wasn\'t provided')
@@ -507,7 +327,8 @@ class Mod(commands.Cog, name='mod'):
                 color=0xD5D6D7)
             await ctx.send(embed=embed)
         elif member == ctx.author:
-            embed = discord.Embed(description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
+            embed = discord.Embed(
+                description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
             await ctx.send(embed=embed)
         elif reason is None:
             await member.ban(reason='Yikes!! A reason wasn\'t provided')
@@ -557,7 +378,8 @@ class Mod(commands.Cog, name='mod'):
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.ChannelNotFound):
-            embed = discord.Embed(description='Pls make sure that the channel exists in your server', color=0xCD523C)
+            embed = discord.Embed(
+                description='Pls make sure that the channel exists in your server', color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
@@ -590,7 +412,8 @@ class Mod(commands.Cog, name='mod'):
 
         elif isinstance(error, commands.ChannelNotFound):
 
-            embed = discord.Embed(description='Pls make sure that the channel exists in your server', color=0xCD523C)
+            embed = discord.Embed(
+                description='Pls make sure that the channel exists in your server', color=0xCD523C)
 
             await ctx.send(embed=embed)
 
@@ -651,7 +474,8 @@ class Mod(commands.Cog, name='mod'):
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.GuildNotFound):
-            embed = discord.Embed(description='Hmm, could\'nt find that server', color=0xCD523C)
+            embed = discord.Embed(
+                description='Hmm, could\'nt find that server', color=0xCD523C)
             await ctx.send(embed=embed)
 
         else:
@@ -685,7 +509,8 @@ class Mod(commands.Cog, name='mod'):
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.GuildNotFound):
-            embed = discord.Embed(description='Hmm, could\'nt find that server', color=0xCD523C)
+            embed = discord.Embed(
+                description='Hmm, could\'nt find that server', color=0xCD523C)
             await ctx.send(embed=embed)
         else:
             channel = self.bot.get_channel(822157424303407114)
@@ -698,6 +523,7 @@ class Mod(commands.Cog, name='mod'):
     #     embed.add_field(name='Disc:', value=ctx.author.discriminator)
     #     embed.add_field(name='')
     #     await ctx.send(embed=embed)
+
 
 def setup(bot):
     bot.add_cog(Mod(bot))
