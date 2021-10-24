@@ -73,7 +73,7 @@ bot = commands.Bot(command_prefix=get_prefix, intents=discord.Intents.all())
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
 cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.help',
-                  'cogs.owner', 'cogs.verify', 'cogs.utils']
+                  'cogs.owner', 'cogs.verify', 'cogs.utils', "cogs.verify"]
 
 if __name__ == '__main__':
     # bot.load_extension("jishaku")  # this is for debugging only
