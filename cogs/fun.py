@@ -6,6 +6,7 @@ from aiohttp import request
 import random
 import akinator
 import datetime
+from discord.ext.commands.errors import BadArgument
 from googlesearch import search
 import requests
 import json
@@ -45,20 +46,20 @@ class Fun(commands.Cog, name="fun"):
         try:
             m = secret.upper()
             MORSE_CODE_DICT = {'A': '.-', 'B': '-...',
-                                'C': '-.-.', 'D': '-..', 'E': '.',
-                                'F': '..-.', 'G': '--.', 'H': '....',
-                                'I': '..', 'J': '.---', 'K': '-.-',
-                                'L': '.-..', 'M': '--', 'N': '-.',
-                                'O': '---', 'P': '.--.', 'Q': '--.-',
-                                'R': '.-.', 'S': '...', 'T': '-',
-                                'U': '..-', 'V': '...-', 'W': '.--',
-                                'X': '-..-', 'Y': '-.--', 'Z': '--..',
-                                '1': '.----', '2': '..---', '3': '...--',
-                                '4': '....-', '5': '.....', '6': '-....',
-                                '7': '--...', '8': '---..', '9': '----.',
-                                '0': '-----', ', ': '--..--', '.': '.-.-.-',
-                                '?': '..--..', '/': '-..-.', '-': '-....-', '+': '.-.-.',
-                                '(': '-.--.', ')': '-.--.-', '\n': '\n', "'": '.----.'}
+                               'C': '-.-.', 'D': '-..', 'E': '.',
+                               'F': '..-.', 'G': '--.', 'H': '....',
+                               'I': '..', 'J': '.---', 'K': '-.-',
+                               'L': '.-..', 'M': '--', 'N': '-.',
+                               'O': '---', 'P': '.--.', 'Q': '--.-',
+                               'R': '.-.', 'S': '...', 'T': '-',
+                               'U': '..-', 'V': '...-', 'W': '.--',
+                               'X': '-..-', 'Y': '-.--', 'Z': '--..',
+                               '1': '.----', '2': '..---', '3': '...--',
+                               '4': '....-', '5': '.....', '6': '-....',
+                               '7': '--...', '8': '---..', '9': '----.',
+                               '0': '-----', ', ': '--..--', '.': '.-.-.-',
+                               '?': '..--..', '/': '-..-.', '-': '-....-', '+': '.-.-.',
+                               '(': '-.--.', ')': '-.--.-', '\n': '\n', "'": '.----.'}
 
             # Function to encrypt the string
             # according to the morse code chart
@@ -114,7 +115,7 @@ class Fun(commands.Cog, name="fun"):
 
                             # accessing the keys using their values (reverse of encryption)
                             decipher += list(MORSE_CODE_DICT.keys())[list(MORSE_CODE_DICT
-                                                                            .values()).index(citext)]
+                                                                          .values()).index(citext)]
                             citext = ''
 
                 return decipher
@@ -175,6 +176,12 @@ class Fun(commands.Cog, name="fun"):
     @enigma.error
     async def enigma_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
+            embed = discord.Embed(
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                color=0xCD523C)
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.BadArgument):
             embed = discord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
                 color=0xCD523C)

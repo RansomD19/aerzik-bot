@@ -21,68 +21,13 @@ class Utility(commands.Cog, name="utility"):
     async def on_ready(self):
         print('[BOT]|ONLINE| UTIL |READY')
 
-    #commands
-    @commands.command(aliases=["cf"], help="Get live data for Covid-19")
-    async def coinfo(self, ctx, country_code):
-        r = requests.get(f'https://www.trackcorona.live/api/countries/{country_code}')
-        text_json = json.loads(r.text)
-        last_update = text_json["data"][0]["updated"]
-        cases = text_json["data"][0]["confirmed"]
-        deaths = text_json["data"][0]["dead"]
-        recovered = text_json["data"][0]["recovered"]
-        country = text_json["data"][0]["location"]
-
-        if country_code == "all":
-            confirmed = []
-            dead = []
-            recovereds = []
-            for number in range(0, 230):
-                confirmed.append(text_json["data"][int(number)]["confirmed"])
-                dead.append(text_json["data"][int(number)]["dead"])
-                recovereds.append(text_json["data"][int(number)]["recovered"])
-
-            embed = discord.Embed(
-                title=f'The Latest Update on COVID-19, World', description=f"Planet:`Earth`"
-                                                                                 f"", color=0xD5D6D7)
-            embed.set_thumbnail(
-                url='https://www.blopeur.com/assets/img/blog/covid.gif')
-            embed.add_field(name="Deaths:", value=f'```{sum(dead)}```')
-            embed.add_field(name="Confirmed cases:", value=f'```{sum(confirmed)}```')
-            embed.add_field(name="Recovered :", value=f'```{sum(recovereds)}```')
-
-            await ctx.send(embed=embed)
-        else:
-            embed = discord.Embed(
-                title=f'The Latest Update on COVID-19, {country}', description=f"Last updated:`{last_update}`"
-                                                                                 f"", color=0xD5D6D7)
-            embed.set_thumbnail(
-                url='https://www.blopeur.com/assets/img/blog/covid.gif')
-            embed.add_field(name="Deaths:", value=f'```{deaths}```')
-            embed.add_field(name="Confirmed cases:", value=f'```{cases}```')
-            embed.add_field(name="Recovered :", value=f'```{recovered}```')
-            await ctx.send(embed=embed)
-
-    @coinfo.error
-    async def coinfo_error(self, ctx, error):
-        if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f"{ctx.author.mention}\n***Yikes!! the country you searched for isn't \n"
-                                              f"available***\nAlso make sure that <country> is a domain name and is #provided\n___[Check here]("
-                                              f"https://www.worldstandards.eu/other/tlds/) "
-                                              f"to make sure that you typed it correctly___", color=0xCD523C)
-            await ctx.send(embed=embed)
-        elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description=f"{ctx.author.mention}\n***Yikes!! the country you searched for isn't \n"
-                                              f"available***\nAlso make sure that <country> is a domain nameand is #provided\n___[Check here]("
-                                              f"https://www.worldstandards.eu/other/tlds/) "
-                                              f"to make sure that you typed it correctly___", color=0xCD523C)
-            await ctx.send(embed=embed)
-        else:
-            raise error
-
+    # commands
     @commands.command(aliases=['e'], help='Send an embed to the specified channel')
     async def embed(self, ctx, channel: discord.TextChannel = None, *, message):
-        embed = discord.Embed(description=f'{message}', color=0xD5D6D7, timestamp=datetime.datetime.utcnow())
-        embed.set_footer(icon_url=ctx.author.avatar_url, text=f'By:{ctx.author.name}')
+        embed = discord.Embed(
+            description=f'{message}', color=0xD5D6D7, timestamp=datetime.datetime.utcnow())
+        embed.set_footer(icon_url=ctx.author.avatar_url,
+                         text=f'By:{ctx.author.name}')
         await channel.send(embed=embed)
 
     @embed.error
@@ -98,7 +43,8 @@ class Utility(commands.Cog, name="utility"):
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.ChannelNotFound):
-            embed = discord.Embed(description='Pls make sure that the channel exists in your server', color=0xCD523C)
+            embed = discord.Embed(
+                description='Pls make sure that the channel exists in your server', color=0xCD523C)
             await ctx.send(embed=embed)
         else:
             channel = self.bot.get_channel(822157424303407114)
@@ -163,7 +109,7 @@ class Utility(commands.Cog, name="utility"):
         await ctx.send(embed=embed)
 
     @note.command(aliases=['o'], help="Open a note")
-    async def open(self, ctx, number:int):
+    async def open(self, ctx, number: int):
         conn = sqlite3.connect('notes.db')
         c = conn.cursor()
         # To Add Notes And NEw Users
@@ -230,7 +176,8 @@ class Utility(commands.Cog, name="utility"):
     @open.error
     async def open_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+            embed = discord.Embed(
+                description=f'Hmm but that note is empty..', color=0xA33B29)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
@@ -340,8 +287,6 @@ class Utility(commands.Cog, name="utility"):
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
-    
-
         conn.commit()
         conn.close()
 
@@ -394,73 +339,93 @@ class Utility(commands.Cog, name="utility"):
         else:
             if number == 1:
                 if one is None or one == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif one is not None or one != (None,):
-                    c.execute(f"UPDATE note SET One = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET One = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `1/10`')
             elif number == 2:
                 if two is None or two == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif two is not None or two != (None,):
-                    c.execute(f"UPDATE note SET Two = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Two = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `2/10`')
             elif number == 3:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Three = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Three = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `3/10`')
             elif number == 4:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Four = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Four = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `4/10`')
             elif number == 5:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Five = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Five = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `5/10`')
             elif number == 6:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Six = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Six = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `6/10`')
             elif number == 7:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Seven = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Seven = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `7/10`')
             elif number == 8:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Eight = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Eight = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `8/10`')
             elif number == 9:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Nine = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Nine = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `9/10`')
             elif number == 10:
                 if three is None or three == (None,):
-                    embed = discord.Embed(description=f'Hmm but that note is empty..', color=0xA33B29)
+                    embed = discord.Embed(
+                        description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
-                    c.execute(f"UPDATE note SET Ten = null WHERE id = {ctx.author.id}")
+                    c.execute(
+                        f"UPDATE note SET Ten = null WHERE id = {ctx.author.id}")
                     await ctx.send(f'Deleted note `10/10`')
 
         conn.commit()
@@ -552,10 +517,14 @@ class Utility(commands.Cog, name="utility"):
     async def serverinfo(self, ctx):
         # Finding online members
         # onmems = sum(member.status == discord.Status.online and not member.bot for member in ctx.guild.members)
-        onmems = sum(member.status == discord.Status.online for member in ctx.guild.members)
-        ofmems = sum(member.status == discord.Status.offline for member in ctx.guild.members)
-        dnmems = sum(member.status == discord.Status.dnd for member in ctx.guild.members)
-        idmems = sum(member.status == discord.Status.idle for member in ctx.guild.members)
+        onmems = sum(member.status ==
+                     discord.Status.online for member in ctx.guild.members)
+        ofmems = sum(member.status ==
+                     discord.Status.offline for member in ctx.guild.members)
+        dnmems = sum(member.status ==
+                     discord.Status.dnd for member in ctx.guild.members)
+        idmems = sum(member.status ==
+                     discord.Status.idle for member in ctx.guild.members)
         # Findin no. of bots
         bots = [member for member in ctx.guild.members if member.bot]
         # AEmojis
@@ -570,18 +539,19 @@ class Utility(commands.Cog, name="utility"):
                 # await ctx.send(f'<:{i.name}:{i.id}>')
                 emoji += f'<:{i.name}:{i.id}>'
 
-
         # Main embed
 
         embed = discord.Embed(title=f'About: {ctx.guild.name}', description=f'`Owned By:{ctx.guild.owner}`',
                               color=0xD5D6D7)
         embed.set_thumbnail(url=ctx.guild.icon_url)
-        embed.add_field(name='Members', value=f'{int(ctx.guild.member_count) - int(len(bots))}')
+        embed.add_field(
+            name='Members', value=f'{int(ctx.guild.member_count) - int(len(bots))}')
         embed.add_field(name='Bots:', value=f'{len(bots)}')
         embed.add_field(name='Status:',
                         value=f' <:away:313956277220802560> {idmems}, <:online:313956277808005120> {onmems}, <:offline:313956277237710868> {ofmems}, <:dnd:313956276893646850> {dnmems}')
         hmm = str(ctx.guild.region)
-        embed.add_field(name='Region:', value=f'{ctx.guild.region} :flag_{hmm[:2]}:')
+        embed.add_field(
+            name='Region:', value=f'{ctx.guild.region} :flag_{hmm[:2]}:')
         embed.add_field(name='Roles:', value=f'{len(ctx.guild.roles)}')
         embed.add_field(name='Created At:', value=f'{ctx.guild.created_at}')
 
@@ -608,10 +578,12 @@ class Utility(commands.Cog, name="utility"):
 
     @commands.command(aliases=['el'], help='Shows a list of emojis with their ids')
     async def e_list(self, ctx):
-        input = discord.Embed(title='Emoji List',description="", color=0xD5D6D7)
+        input = discord.Embed(title='Emoji List',
+                              description="", color=0xD5D6D7)
         for i in ctx.guild.emojis:
             input.description += f'__**{i.name}**:{i.id}__\n'
         await ctx.send(embed=input)
+
 
 def setup(bot):
     bot.add_cog(Utility(bot))
