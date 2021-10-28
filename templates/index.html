@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        @font-face{
+            font-family: AquireBold;
+            src: url("static/fonts/AquireBold.otf");
+        }
+    </style>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerzik</title>
+    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='/css/style.css')}}"></link>
+    <link rel="shortcut icon" href="{{url_for('static', filename='Website/Aerzik003-modified.png')}}"></link>
+    <!-- <script>location.href.match("https://")||(location.href=location.href.replace("http","https"))</script> -->
+    <script src="https://kit.fontawesome.com/f890ad0835.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <script src="static/js/app.js"></script>
+    <div class=tabs>
+        {% if logged %} 
+            <button class="logout" onclick="window.location.href='/logout/'">Logout</button>
+        {% else %}
+            <button class="login" onclick="window.location.href='/login/'" >Login</button>
+        {% endif %}
+        <button class="commands" onclick="window.location.href='/command/'">Commands</button>
+        <button class="about" onclick="window.location.href='/about/'">About</button>
+        <button class="invite" onclick="window.location.href='https://discord.com/oauth2/authorize?client_id=753018536733048853&permissions=4257705079&scope=bot'" target="_blank">Invite</button>
+    </div>
+    
+   <div class="container">
+        <div class="botlogo">
+            <a href="https://discord.com/oauth2/authorize?client_id=753018536733048853&permissions=4257705079&scope=bot" target="_blank"><img src="static/Website/Aerzik.png" class="floaticon" alt="bot logo">Join Our Community!!!</a>
+        </div>
+        <div class="desc">
+            <h2>A general bot for math and science.</h2>
+        </div>
+   </div>
+
+    
+    <!-- <div id="aerzikSidebar" class="sidebar">
+        <a href="#">Home</a>
+        <a href="#">Commands</a>
+        <a href="#">Status</a>
+        <a href="#">About</a>
+    </div>
+
+    <div id="main">
+        <button class="openbtn" onclick="openNav()">&#9776; Hide</button>
+        <h2>Testing</h2>
+        <p>Aerzik is a general math and science bot developed my SapereAude#9841</p>
+        <h2>Support Us!!</h2>
+        <p><a href="https://discord.com/oauth2/authorize?client_id=753018536733048853&permissions=4257705079&scope=bot">Click here</a> to invite this bot to your server</p>
+        <img src="Website/Aerzik.png" alt="bot logo" class="floaticon" align="middle">
+    </div> -->
+</body>
+</html>

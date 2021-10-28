@@ -6,18 +6,16 @@ from discord.ext import commands, tasks
 # from discord_slash import SlashCommand, SlashCommandOptionType, SlashContext
 import datetime
 import sqlite3
-import asyncio
 import logging
 import os
 from dotenv import load_dotenv
-import requests
-import json
+
 
 # import typing
 """
 COLOR SCHEME:
 -info about bot is 0xD5D6D7 {light gray}
--games 0xFFD35C {orange yellow crayola} 
+-games 0xFFD35C {orange yellow crayola}
 -win/positive 0x7EE081 {Light Green}
 -loose/negative 0xCD523C {Cedar Chest}
 -translations/verify 0x122C34 {gunmetal}
@@ -119,34 +117,6 @@ async def change_status():
     await bot.change_presence(status=discord.Status.idle, activity=discord.Game(next(status)))
 
 
-# @tasks.loop(hours=12)
-# async def covid():
-#     guild = bot.get_guild(752479503506210858)
-#     covid = guild.get_channel(848569473811349524)
-
-#     r = requests.get(f'https://www.trackcorona.live/api/countries')
-#     text_json = json.loads(r.text)
-
-#     confirmed = []
-#     dead = []
-#     recovereds = []
-#     for number in range(0, 230):
-#         confirmed.append(text_json["data"][int(number)]["confirmed"])
-#         dead.append(text_json["data"][int(number)]["dead"])
-#         recovereds.append(text_json["data"][int(number)]["recovered"])
-
-#     embed = discord.Embed(
-#         title=f'The Latest Update on COVID-19, World', description=f"Planet:`Earth`"
-#                                                                    f"", color=0xD5D6D7)
-#     embed.set_thumbnail(
-#         url='https://www.blopeur.com/assets/img/blog/covid.gif')
-#     embed.add_field(name="Deaths:", value=f'```{"{:,}".format(sum(dead))}```')
-#     embed.add_field(name="Confirmed cases:", value=f'```{"{:,}".format(sum(confirmed))}```')
-#     embed.add_field(name="Recovered :", value=f'```{"{:,}".format(sum(recovereds))}```')
-
-#     await covid.send(embed=embed)
-
-
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
@@ -189,30 +159,15 @@ async def on_guild_remove(guild):
 
     conn.close()
 
-
-# @bot.command(hidden=True)
-# async def prin(ctx):
-#
-#     for i in ctx.bot.guilds:
-#         print(f'{i.name}, {i.id}, {i.owner}\n')
+# Website app commands
 
 
-# @manipulator(AsciiArt)
-# def discord_ascii(image: np.ndarray):
-#     image = PIL.Image.fromarray(image)
-#     image = image.resize((62, 62))
-#     array = np.asarray(image)
-#     return create_ascii_art(array)
-#
-# @bot.command(aliases=["dias", ""], name="discord_ascii")
-# async def discord_ascii_command(self, ctx, *,
-#                                 member_or_emoji: typing.Union[discord.Member, discord.PartialEmoji] = None):
-#     """Make ascii art that fits in a discord message."""
-#     async with ctx.typing():
-#         raw_image = await self.get_image(ctx, member_or_emoji)
-#         process_time, art = await self.timer(discord_ascii, raw_image)
-#
-#         await ctx.send(f">>> \`\`\`{art}\`\`\`")
+def run():
+    # bot.run(TOKEN)
+    bot.run(TOKEN2)  # test bot
 
-bot.run(TOKEN)
-# bot.run(TOKEN2)  # test bot
+    return "Run All!!"
+
+
+if __name__ == "__main__":
+    run()

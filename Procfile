@@ -1,1 +1,2 @@
-worker2: python moibot.py
+web hypercorn -b 0.0.0.0:$PORT quartsite:app
+worker: python moibot.py
