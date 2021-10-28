@@ -163,8 +163,8 @@ async def on_guild_remove(guild):
 
 
 def run():
-    # bot.run(TOKEN)
-    bot.run(TOKEN2)  # test bot
+    bot.run(TOKEN)
+    # bot.run(TOKEN2)  # test bot
 
     return "Run All!!"
 
