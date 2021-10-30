@@ -15,7 +15,7 @@ from dotenv import load_dotenv
 import giphy_client
 from giphy_client.rest import ApiException
 from pprint import pprint
-import enigma
+import cogs.enigma as enigma
 
 load_dotenv()
 WOLF = os.getenv('wolf_api')

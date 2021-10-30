@@ -2,11 +2,9 @@
 
 import discord
 from discord.ext import commands
-from routes.web import app
 from quart import Quart, redirect, url_for, render_template, request
 from quart_discord import DiscordOAuth2Session, requires_authorization, Unauthorized
 from dotenv import load_dotenv
-import sqlite3
 import os
 
 PREFIX = ["a-", "A-"]
@@ -75,5 +73,4 @@ async def redirect_unauthorized(e):
 
 if __name__ == '__main__':
     # app.run(host="0.0.0.0", port=PORT, debug=True)
-    app.run(host="0.0.0.0", debug=True)
-print("hello there")
+    app.run(port="8000")

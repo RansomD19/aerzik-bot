@@ -57,15 +57,6 @@ async def get_prefix(bot, message):
         embed.set_footer(text="Thank You :)")
         await message.author.send(embed=embed)
 
-
-logger = logging.getLogger('discord')
-logger.setLevel(logging.ERROR)
-handler = logging.FileHandler(
-    filename='discord.log', encoding='utf-8', mode='w')
-handler.setFormatter(logging.Formatter(
-    '%(asctime)s:%(levelname)s:%(name)s: %(message)s'))
-logger.addHandler(handler)
-
 bot = commands.Bot(command_prefix=get_prefix, intents=discord.Intents.all())
 
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
@@ -92,12 +83,16 @@ async def on_ready():
 
 @bot.event
 async def on_message(message):
+    if message.content.startswith("x-") or message.content.startswith("-X"):
+        embed = discord.Embed(
+            title="Update v1.6", description="With the coming of the new name we have changed our prefix from\n `x- | X-` to `a- | A-` \n For more info go to ")
+        await message.channel.send(embed=embed)
     await bot.process_commands(message)
 
 
 # @slash.slash(name="test")
 # async def _test(ctx: SlashContext):
-#     embed = discord.Embed(title="embed test")
+#     embed = discord.Embed(title=m"embed test")
 #     await ctx.send(content="test", embeds=[embed])
 
 
@@ -152,8 +147,12 @@ async def on_guild_remove(guild):
     conn = sqlite3.connect("prefixes.db")
 
     c = conn.cursor()
-
-    c.execute(f'DELETE FROM prefixes WHERE serverid = {guild.id}')
+    pre = c.execute(f'SELECT prefix FROM prefixes WHERE serverid = {guild.id}')
+    if pre is None:
+        await channel.send("Owner didnt add any prefix to delete")
+    else:
+        await channel.send(pre)
+        c.execute(f'DELETE prefix FROM prefixes WHERE serverid = {guild.id}')
 
     conn.commit()
 
