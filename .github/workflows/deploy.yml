@@ -14,8 +14,9 @@ jobs:
         env:
           HOST: ${{ secrets.HOST }}
           USERNAME: ${{ secrets.USERNAME }}
+          KEY: ${{ secrets.PASSWORD }}
           PORT: ${{ secrets.PORT }}
-          KEY: ${{ secrets.SSHKEY }}
+
         with:
           source: "."
           target: "root"
@@ -25,6 +26,6 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           USERNAME: ${{ secrets.USERNAME }}
-          PASSWORD: ${{ secrets.PASSWORD }}
+          KEY: ${{ secrets.PASSWORD }}
           PORT: ${{ secrets.PORT }}
           script: ls
