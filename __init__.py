@@ -41,7 +41,7 @@ async def home():
 
 @app.route("/login/")
 async def login():
-    return await discordd.create_session(scope=["identity", "guilds"])
+    return await discordd.create_session()
 
 
 @app.route("/logout/")
