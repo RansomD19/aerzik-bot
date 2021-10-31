@@ -19,7 +19,7 @@ jobs:
 
         with:
           source: "."
-          target: "root"
+          target: "aerzik"
 
       - name: Executing remote command hm
         uses: appleboy/ssh-action@master
