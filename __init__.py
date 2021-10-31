@@ -32,11 +32,16 @@ discordd = DiscordOAuth2Session(app)
 
 
 @app.route("/")
-async def home():
+async def index():
     logged = ''
     if await discordd.authorized:
         logged = True
     return await render_template("index.html", logged=logged)
+
+
+@app.route("/home/")
+async def home():
+    return redirect(url_for(".index"))
 
 
 @app.route("/login/")
@@ -63,11 +68,8 @@ async def me():
 
 @app.route("/callback/")
 async def callback():
-    await discordd.callback()
-    try:
-        return redirect(url_for(".home"))
-    except:
-        return redirect(url_for(".me"))
+    # await discordd.callback()
+    return redirect(url_for(".home"))
 
 
 @app.errorhandler(Unauthorized)
