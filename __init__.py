@@ -51,6 +51,7 @@ async def logout():
 
 
 @app.route("/me/")
+@requires_authorization
 async def me():
     user = await discordd.feth_user()
     return redirect(url_for(".home"))
@@ -60,7 +61,7 @@ async def me():
 async def callback():
     await discordd.callback()
     try:
-        return redirect("bot.url")
+        return redirect(bot.url)
     except:
         return redirect(url_for(".me"))
 
