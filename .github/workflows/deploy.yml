@@ -25,6 +25,6 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           USERNAME: ${{ secrets.USERNAME }}
-          PORT: ${{ secrets.PORT }}
           PASSWORD: ${{ secrets.PASSWORD }}
+          PORT: ${{ secrets.PORT }}
           script: ls
