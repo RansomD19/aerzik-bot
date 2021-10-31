@@ -61,7 +61,7 @@ async def me():
 async def callback():
     await discordd.callback()
     try:
-        return redirect(bot.url)
+        return redirect(url_for(".home"))
     except:
         return redirect(url_for(".me"))
 
