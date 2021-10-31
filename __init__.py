@@ -41,7 +41,8 @@ async def home():
 
 @app.route("/login/")
 async def login():
-    return await discordd.create_session()
+    # return await discordd.create_session()
+    return redirect("https://discord.com/api/oauth2/authorize?client_id=753018536733048853&redirect_uri=https%3A%2F%2Faerzik.xyz%2Fcallback&response_type=code&scope=identify%20guilds%20guilds.join")
 
 
 @app.route("/logout/")
@@ -55,6 +56,9 @@ async def logout():
 async def me():
     user = await discordd.feth_user()
     return redirect(url_for(".home"))
+
+# https://discord.com/api/oauth2/authorize?client_id=753018536733048853&redirect_uri=https%3A%2F%2Faerzik.xyz%2Fcallback&response_type=code&scope=identify%20guilds%20guilds.join
+# https://discord.com/api/oauth2/authorize?response_type=code&client_id=753018536733048853&redirect_uri=https%3A%2F%2Faerzik.xyz&scope=identify+email+guilds+guilds.join&state=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJfX3N0YXRlX3NlY3JldF8iOiI1cUFIS3hGdGZaOHlOTGxROEJXSGFtOGRMd3JJd1MifQ.2u5pod7qcSqbfnaosUAQ1taD7ZMNuf5SkuzYhWJwQj4&prompt=consent
 
 
 @app.route("/callback/")
