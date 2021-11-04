@@ -204,7 +204,7 @@ class Fun(commands.Cog, name="fun"):
             if response.status == 200:
                 data = await response.json()
                 embed = discord.Embed(title='Useless Fact', description=f'```{data["text"]}```',
-                                      color=0xD5D6D7)
+                                      color=0xCBB2FE)
                 embed.set_footer(
                     text=f'Requested by:{ctx.author.name}', icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=embed)

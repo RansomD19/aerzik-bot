@@ -2,7 +2,7 @@ import sys
 import traceback
 from itertools import cycle
 import discord
-from discord.ext import commands, tasks
+from discord.ext import commands, tasks, ipc
 # from discord_slash import SlashCommand, SlashCommandOptionType, SlashContext
 import datetime
 import sqlite3
@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 # import typing
 """
 COLOR SCHEME:
--info about bot is 0xD5D6D7 {light gray}
+-info about bot is 0xCBB2FE {muave}
 -games 0xFFD35C {orange yellow crayola}
 -win/positive 0x7EE081 {Light Green}
 -loose/negative 0xCD523C {Cedar Chest}
@@ -27,6 +27,22 @@ TOKEN = os.getenv("dsc_token")
 TOKEN2 = os.getenv("dsc_token2")
 
 PREFIX = ['a-', 'A-']
+
+
+class MyBot(commands.Bot):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.ipc = ipc.Server(self, secret_key="youshallnotpass")
+
+    async def on_ready(self):
+        change_status.start()
+        print(f"[BOT]|ONLINE|{discord.__version__}")
+
+    async def on_ipc_ready(self):
+        print("[IPC]|ONLINE|")
+
+    async def on_ipc_error(self, endpoint, error):
+        print(endpoint, "raised", error)
 
 
 async def get_prefix(bot, message):
@@ -57,7 +73,7 @@ async def get_prefix(bot, message):
         embed.set_footer(text="Thank You :)")
         await message.author.send(embed=embed)
 
-bot = commands.Bot(command_prefix=get_prefix, intents=discord.Intents.all())
+bot = MyBot(command_prefix=get_prefix, intents=discord.Intents.all())
 
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
@@ -75,17 +91,10 @@ if __name__ == '__main__':
 
 
 @bot.event
-async def on_ready():
-    change_status.start()
-    # covid.start()
-    print(f'[BOT]|ONLINE|{discord.__version__}')
-
-
-@bot.event
 async def on_message(message):
     if message.content.startswith("x-") or message.content.startswith("-X"):
         embed = discord.Embed(
-            title="Update v1.6", description="With the coming of the new name we have changed our prefix from\n `x- | X-` to `a- | A-` \n For more info go to ")
+            title="Update v1.6", description="With the coming of the new name we have changed our prefix from\n `x- | X-` to `a- | A-` \n For more info go to ", color=0xCD523C)
         await message.channel.send(embed=embed)
     await bot.process_commands(message)
 
@@ -115,7 +124,9 @@ async def change_status():
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
-        await ctx.send("This command AIN'T FAMILIAR!!")
+        embed = discord.Embed(
+            title="Command Error", description="The command you are looking for is unavailable\n Try out our help command `a-help`\nDidnt find it? Give us a suggestion!!`a-s <suggestion>`", color=0xCD523C)
+        await ctx.send(embed=embed)
     elif hasattr(error, "original"):
         if isinstance(error.original, discord.Forbidden):
             await ctx.author.send("Pls give the bot `send_messages`  perms")
@@ -129,13 +140,17 @@ async def on_command_error(ctx, error):
 @bot.event
 async def on_guild_join(guild):
     channel = bot.get_channel(822157475209150574)
+
     await channel.send(f'{guild.owner} has added me to {guild.name} and has a member count of {guild.member_count}')
     embed = discord.Embed(title='Thanks for adding me!!',
-                          description=f'***Hello there,\nI\'m `{bot.user.name}` the direct descendant of `X Æ A-12` and I am here to demonstrate how the near future would look like with bots\nIf you would like more of your kind to know me, you may ask your friends to [invite me to their servers](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=0&scope=bot)***\n\nYou can find my commands by typing {PREFIX}help',
-                          color=discord.Colour.teal())
-    embed.set_image(
-        url='https://www.pixelstalk.net/wp-content/uploads/2016/06/Outer-space-backgrounds-images-screen.jpg')
-    embed.set_footer(text='Hope you enjoy')
+                          description=f'Aerzik is a general math and science bot for discord, it has been under development for the past year. Hope you Enjoy it!!!',
+                          color=0xCBB2FE)
+    embed.add_field(name="Developers",
+                    value=f"{bot.get_user(732749117075226695)}")
+    embed.add_field(
+        name="Designers", value=f"{bot.get_user(775653998325792799)}\n{bot.get_user(778571134634819596)}\n{bot.get_user(766974716543762452)}")
+    embed.set_thumbnail(url=f'{bot.user.avatar_url}')
+    embed.set_footer(text='Type a-help for the commands')
     await guild.system_channel.send(embed=embed)
 
 
@@ -147,11 +162,12 @@ async def on_guild_remove(guild):
     conn = sqlite3.connect("prefixes.db")
 
     c = conn.cursor()
-    pre = c.execute(f'SELECT prefix FROM prefixes WHERE serverid = {guild.id}')
+    c.execute(f'SELECT prefix FROM prefixes WHERE serverid = {guild.id}')
+    pre = c.fetchone()
     if pre is None:
         await channel.send("Owner didnt add any prefix to delete")
     else:
-        await channel.send(pre)
+        await channel.send(f"Prefix:{pre} was deleted from {guild.name}")
         c.execute(f'DELETE prefix FROM prefixes WHERE serverid = {guild.id}')
 
     conn.commit()
@@ -161,10 +177,23 @@ async def on_guild_remove(guild):
 # Website app commands
 
 
-def run():
-    bot.run(TOKEN)
-    # bot.run(TOKEN2)  # test bot
+@bot.ipc.route()
+async def guild_count(data):
+    return len(bot.guilds)
 
+
+@bot.ipc.route()
+async def guilds_in(data):
+    guilds = []
+    for guild in bot.guilds:
+        guilds.append(guild.id)
+    return guilds
+
+
+def run():
+    bot.ipc.start()
+    # bot.run(TOKEN)
+    bot.run(TOKEN2)  # test bot
     return "Run All!!"
 
 

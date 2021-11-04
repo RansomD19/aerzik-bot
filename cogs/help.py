@@ -15,7 +15,7 @@ class Help(commands.HelpCommand):
                                                        f'https://discord.com/api/oauth2/authorize?client_id'
                                                        f'=753018536733048853&permissions=8&scope=bot)| [Support '
                                                        f'Server](https://discord.gg/n4ZyjDGmKj)\n **Main**\n*`about`*|*`suggest`*|*`support`*',
-                              color=0xD5D6D7, timestamp=dt.utcnow())
+                              color=0xCBB2FE, timestamp=dt.utcnow())
         embed.set_author(name=self.context.bot.user,
                          icon_url=self.context.bot.user.avatar_url)
         embed.set_footer(icon_url=self.context.bot.user.avatar_url,

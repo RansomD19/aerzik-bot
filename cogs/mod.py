@@ -108,7 +108,7 @@ class Mod(commands.Cog, name='mod'):
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
             embed = discord.Embed(
-                description=f'Pls make sure that you have provided the following inputs {ctx.command.signature}\n Ex:`x-setprefix /`',
+                description=f'Pls make sure that you have provided the following inputs {ctx.command.signature}\n Ex:`a-setprefix /`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
@@ -128,7 +128,7 @@ class Mod(commands.Cog, name='mod'):
             await ctx.send('You have no `custom prefix` to delete')
         else:
             c.execute(f'DELETE FROM prefixes WHERE serverid = {ctx.guild.id}')
-            await ctx.send('Prefix set to default: `x-`')
+            await ctx.send('Prefix set to default: `a-`')
 
         conn.commit()
         conn.close()
@@ -166,12 +166,12 @@ class Mod(commands.Cog, name='mod'):
                 color=0xCD523C)
         elif isinstance(error, commands.MissingRequiredArgument):
             embed = discord.Embed(
-                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`x-dm @BruhMan3000 pls shut. before i ban u:)`',
+                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-dm @BruhMan3000 pls shut. before i ban u:)`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.BadArgument):
             embed = discord.Embed(
-                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`x-dm @BruhMan3000 pls shut. before i ban u:)`',
+                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-dm @BruhMan3000 pls shut. before i ban u:)`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         else:
@@ -181,7 +181,7 @@ class Mod(commands.Cog, name='mod'):
     @commands.command(aliases=['r', "clear"],
                       help='Deletes specified amount of messages u can also be specific with terms <mine> dels ur message or <usrself> dels bot\'s message.')
     @commands.has_permissions(manage_messages=True)
-    async def pop(self, ctx, amount: int = None, specify: str = None):
+    async def pop(self, ctx, amount: int, specify: str):
         if amount > 1000:
             embed = discord.Embed(
                 description=f'You:`x-pop 100000`\n Server:O_O', color=0xCD523C)
@@ -220,7 +220,19 @@ class Mod(commands.Cog, name='mod'):
 
     @pop.error
     async def pop_error(self, ctx, error):
-        if isinstance(error, commands.MissingPermissions):
+        if isinstance(error, commands.MissingRequiredArgument):
+            embed = discord.Embed(
+                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
+                color=0xCD523C)
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.BadArgument):
+            embed = discord.Embed(
+                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
+                color=0xCD523C)
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.MissingPermissions):
             embed = discord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have manage message perms to use this command',
                 color=0xCD523C)
@@ -240,11 +252,11 @@ class Mod(commands.Cog, name='mod'):
         if member == ctx.guild.owner:
             embed = discord.Embed(
                 description=f'Nah dude u actually thought u can ban ma man **{ctx.guild.owner.name}**.. smh',
-                color=0xD5D6D7)
+                color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif member == ctx.author:
             embed = discord.Embed(
-                description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
+                description='K so lemme get this straight y... would u ban yourself?', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if reason is None:
             await member.kick(reason='Yikes!! A reason wasn\'t provided')
@@ -324,11 +336,11 @@ class Mod(commands.Cog, name='mod'):
         if member == ctx.guild.owner:
             embed = discord.Embed(
                 description=f'Nah man u actually thought u can ban ma man **{ctx.guild.owner.name}**.. smh',
-                color=0xD5D6D7)
+                color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif member == ctx.author:
             embed = discord.Embed(
-                description='K so lemme get this straight y... would u ban yourself?', color=0xD5D6D7)
+                description='K so lemme get this straight y... would u ban yourself?', color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif reason is None:
             await member.ban(reason='Yikes!! A reason wasn\'t provided')
@@ -518,7 +530,7 @@ class Mod(commands.Cog, name='mod'):
 
     # @commands.command(aliases=['who', 'exist', 'w'])
     # async def whois(self, ctx):
-    #     embed = discord.Embed(title=f'About:{ctx.author.name}', description=f'id:{ctx.author.id}', color=0xD5D6D7)
+    #     embed = discord.Embed(title=f'About:{ctx.author.name}', description=f'id:{ctx.author.id}', color=0xCBB2FE)
     #     embed.set_thumbnail(url=ctx.author.avatar_url)
     #     embed.add_field(name='Disc:', value=ctx.author.discriminator)
     #     embed.add_field(name='')

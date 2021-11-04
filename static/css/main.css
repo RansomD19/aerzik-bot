@@ -1,3 +1,4 @@
+/* FOR INDEX.HTML */
 body,
 html {
   height: 100%;
@@ -10,14 +11,14 @@ html {
     rgba(224, 195, 252, 1) 100%
   );
 }
-.btn {
+/* .btn {
   border: 2px solid black;
   background-color: white;
   color: black;
   padding: 14px 28px;
   font-size: 16px;
   cursor: all-scroll;
-}
+} */
 
 /* LogoAnimation */
 /* the main icon */
@@ -75,7 +76,9 @@ html {
   text-align: center;
   box-sizing: border-box;
 }
-h2 {
+h1,
+h2,
+h3 {
   font-size: 24px;
   color: #2b2d42;
   margin: 10px 0 0 0;
@@ -83,7 +86,7 @@ h2 {
 }
 
 /* Outline Buttons on the top */
-.tabs {
+/* .tabs {
   transform: translateY(10%);
   display: flex;
   align-items: center;
@@ -91,14 +94,13 @@ h2 {
 }
 .invite,
 .about,
-.commands,
 .login,
 .logout {
   font-family: AquireBold;
-  width: 100px;
+  width: 120px;
   height: 50px;
   color: #2d2d42;
-  border-radius: 10%;
+  outline: none;
   background-color: transparent;
   margin-left: 5px;
   border: 3px solid #2d2d42;
@@ -107,12 +109,12 @@ h2 {
 
 .invite:hover,
 .about:hover,
-.commands:hover,
 .login:hover,
 .logout:hover {
-  background-color: #8e75c8;
-  color: antiquewhite;
-}
+  background-color: #e0c3fc;
+  color: #757bc8;
+  border: 3px solid #757bc8;
+} */
 
 body::-webkit-scrollbar {
   width: 0.25rem;
@@ -124,70 +126,52 @@ body::-webkit-scrollbar-thumb {
   background: #757bc8;
 }
 
-/* side bar */
-.sidebar {
-  height: 100%;
-  width: 0;
-  position: fixed;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  background-color: rgb(248, 193, 193);
-  overflow-x: hidden;
-  padding-top: 60px;
-  transition: 0.5s;
+.buttons {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  margin-top: 0;
 }
-
-/* side bar links */
-.sidebar a {
-  padding: 8px 8px 8px 32px;
-  text-decoration: none;
-  font-size: 25px;
-  color: #ff8888;
-  display: block;
-  transition: 0.3s;
-}
-
-/* When u hover over the nav links, change colour */
-.sidebar a:hover {
-  color: antiquewhite;
-}
-
-/* Position and style the close buttons (top right corner) */
-.sidebar .closebtn {
+/* #main {
   position: absolute;
-  top: 0;
-  right: 25px;
-  font-size: 36px;
-  margin-left: 50px;
+  width: 100%;
+  height: 100%;
+  background-color: #212121;
+  font-family: Raleway;
+} */
+.wrapper {
+  margin-top: 25px;
+  position: relative;
+  width: 150px;
+  height: 40px;
+  display: inline-block;
+  border-radius: 3px;
+  margin-left: 10px;
+  margin-right: 10px;
 }
-
-/* The button to open the sidebar */
-.openbtn {
-  font-size: 20px;
-  cursor: pointer;
-  background-color: lightpink;
-  color: white;
-  padding: 10px 15px;
-  border: none;
+#btn {
+  stroke-width: 6px;
+  fill: transparent;
+  stroke: #e0c3fc;
+  stroke-dasharray: 85 400;
+  stroke-dashoffset: -220;
+  transition: 1s all ease;
 }
-
-.openbtn:hover {
-  background-color: rgb(245, 75, 103);
+#btn-text {
+  font-family: AquireBold;
+  margin-top: -35px;
+  text-align: center;
 }
-
-/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
-#main {
-  transition: margin-left 0.5s;
-  padding: 20px;
+#btn-text a {
+  color: #2d2d42;
+  text-decoration: none;
+  font-weight: 100;
+  font-size: 1.1em;
 }
-
-/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
-@media screen and (max-height: 450px) {
-  .sidebar {
-    padding-top: 15px;
-  }
-  .sidebar {
-    font-size: 18px;
-  }
+.wrapper:hover #btn {
+  /* stroke-dasharray: 50 0; */
+  stroke-dasharray: 140 0;
+  stroke-width: 5px;
+  stroke-dashoffset: 0;
+  stroke: #2d2d42;
 }

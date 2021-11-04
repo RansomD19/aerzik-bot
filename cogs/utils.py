@@ -25,7 +25,7 @@ class Utility(commands.Cog, name="utility"):
     @commands.command(aliases=['e'], help='Send an embed to the specified channel')
     async def embed(self, ctx, channel: discord.TextChannel = None, *, message):
         embed = discord.Embed(
-            description=f'{message}', color=0xD5D6D7, timestamp=datetime.datetime.utcnow())
+            description=f'{message}', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_footer(icon_url=ctx.author.avatar_url,
                          text=f'By:{ctx.author.name}')
         await channel.send(embed=embed)
@@ -55,7 +55,7 @@ class Utility(commands.Cog, name="utility"):
     async def poll(self, ctx, length: int, option1: str, option2: str, *, question: str):
         member = ctx.author
         embed = discord.Embed(
-            description=f'1️⃣ {option1} \n\n2️⃣ {option2}\n', color=0xD5D6D7, timestamp=datetime.datetime.utcnow())
+            description=f'1️⃣ {option1} \n\n2️⃣ {option2}\n', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name=f'Question:\n{question} ?')
         embed.set_footer(
             text=f'Poll by:{member.name}', icon_url=f'{member.avatar_url}')
@@ -77,7 +77,7 @@ class Utility(commands.Cog, name="utility"):
         m = msg.id
         embed = discord.Embed(
             description=f'1️⃣ : {option1} ({str(op1count - 1)}) votes\n\n2️⃣ : {option2} ({str(op2count - 1)}) votes',
-            color=0xD5D6D7, timestamp=datetime.datetime.utcnow())
+            color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name='Poll results:')
         embed.set_footer(
             text=f'Was created by:{str(member.name)}', icon_url=f'{str(member.avatar_url)}')
@@ -105,7 +105,7 @@ class Utility(commands.Cog, name="utility"):
     async def note(self, ctx):
         embed = discord.Embed(title="Notes", description='**Opn** - `x-note open <no.>`\n'
                                                          '**New** - `x-note add <text>`\n'
-                                                         '**Del** - `x-note del <no.>`', color=0xD5D6D7)
+                                                         '**Del** - `x-note del <no.>`', color=0xCBB2FE)
         await ctx.send(embed=embed)
 
     @note.command(aliases=['o'], help="Open a note")
@@ -542,7 +542,7 @@ class Utility(commands.Cog, name="utility"):
         # Main embed
 
         embed = discord.Embed(title=f'About: {ctx.guild.name}', description=f'`Owned By:{ctx.guild.owner}`',
-                              color=0xD5D6D7)
+                              color=0xCBB2FE)
         embed.set_thumbnail(url=ctx.guild.icon_url)
         embed.add_field(
             name='Members', value=f'{int(ctx.guild.member_count) - int(len(bots))}')
@@ -561,25 +561,25 @@ class Utility(commands.Cog, name="utility"):
 
     @commands.command(aliases=['sav'], help='Server Avatar')
     async def serverav(self, ctx):
-        embed = discord.Embed(title='Server Avatar', color=0xD5D6D7)
+        embed = discord.Embed(title='Server Avatar', color=0xCBB2FE)
         embed.set_image(url=ctx.guild.icon_url)
         await ctx.send(embed=embed)
 
     @commands.command(aliases=['av'], help='Member Avatar')
     async def memberav(self, ctx, member: discord.Member = None):
         if member is None:
-            embed = discord.Embed(title='Member Avatar', color=0xD5D6D7)
+            embed = discord.Embed(title='Member Avatar', color=0xCBB2FE)
             embed.set_image(url=ctx.author.avatar_url)
             await ctx.send(embed=embed)
         else:
-            embed = discord.Embed(title='Member Avatar', color=0xD5D6D7)
+            embed = discord.Embed(title='Member Avatar', color=0xCBB2FE)
             embed.set_image(url=member.avatar_url)
             await ctx.send(embed=embed)
 
     @commands.command(aliases=['el'], help='Shows a list of emojis with their ids')
     async def e_list(self, ctx):
         input = discord.Embed(title='Emoji List',
-                              description="", color=0xD5D6D7)
+                              description="", color=0xCBB2FE)
         for i in ctx.guild.emojis:
             input.description += f'__**{i.name}**:{i.id}__\n'
         await ctx.send(embed=input)

@@ -57,7 +57,7 @@ class Maths(commands.Cog, name='maths'):
         CI = float(P - Amount)
         embed = discord.Embed(
             description=f'*Principle:* {P}\t*Rate:* {R}\t*Time:* {T}\n\n***Amount:*** {Amount}\n\n***Compund:*** {CI}',
-            color=0xD5D6D7)
+            color=0xCBB2FE)
         await ctx.send(embed=embed)
 
     @compoundyear.error
@@ -78,7 +78,7 @@ class Maths(commands.Cog, name='maths'):
         CI = float(P - Amount)
         embed = discord.Embed(
             description=f'*Principle:* {P}\t*Rate:* {R}\t*time:* {T}\n\n***Amount:*** {Amount}\n\n***Compund:*** {CI}',
-            color=0xD5D6D7)
+            color=0xCBB2FE)
         await ctx.send(embed=embed)
 
     @compoundedhalf.error
@@ -98,7 +98,7 @@ class Maths(commands.Cog, name='maths'):
         Amount = float(SI + P)
         embed = discord.Embed(
             description=f'*Principle:* {P}\t*Rate:* {R}\t*time:* {T}\n\n***Amount:*** {Amount}\n\n***Simple:*** {SI}',
-            color=0xD5D6D7)
+            color=0xCBB2FE)
         await ctx.send(embed=embed)
 
     @simpleinterest.error
@@ -117,15 +117,18 @@ class Maths(commands.Cog, name='maths'):
     async def cuboid(self, ctx, kind, L: float, B: float, H: float):
         if kind == 'tsa':
             TSA = float(2 * ((L * B) + (B * H) + (H * L)))
-            embed = discord.Embed(description=f'TSA of Cuboid = {TSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'TSA of Cuboid = {TSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'lsa':
             LSA = float(2 * (L + B) * H)
-            embed = discord.Embed(description=f'LSA of Cuboid = {LSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'LSA of Cuboid = {LSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'v':
             V = float(L * B * H)
-            embed = discord.Embed(description=f'V of Cuboid = {V}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'V of Cuboid = {V}', color=0xCBB2FE)
             await ctx.send(embed=embed)
 
     @cuboid.error
@@ -144,15 +147,18 @@ class Maths(commands.Cog, name='maths'):
     async def cube(self, ctx, kind, S: float):
         if kind == 'tsa':
             TSA = float(6 * S ** 2)
-            embed = discord.Embed(description=f'TSA of Cube= {TSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'TSA of Cube= {TSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'lsa':
             LSA = float(4 * S ** 2)
-            embed = discord.Embed(description=f'LSA of Cube= {LSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'LSA of Cube= {LSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'v':
             V = float(S ** 3)
-            embed = discord.Embed(description=f'V of Cube = {V}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'V of Cube = {V}', color=0xCBB2FE)
             await ctx.send(embed=embed)
 
     @cube.error
@@ -171,15 +177,17 @@ class Maths(commands.Cog, name='maths'):
     async def cylinder(self, ctx, kind, r: float, h: float):
         if kind == 'tsa':
             TSA = float(2 * math.pi * r * (r + h))
-            embed = discord.Embed(description=f'TSA of Cube= {TSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'TSA of Cube= {TSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'lsa':
             LSA = float(2 * math.pi * r * h)
-            embed = discord.Embed(description=f'LSA of Cube= {LSA}', color=0xD5D6D7)
+            embed = discord.Embed(
+                description=f'LSA of Cube= {LSA}', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if kind == 'v':
             V = float(math.pi * (r ** 2) * h)
-            embed = discord.Embed(description=f'V of Cuboid = {V}', color=0xD5D6D7
+            embed = discord.Embed(description=f'V of Cuboid = {V}', color=0xCBB2FE
                                   )
             await ctx.send(embed=embed)
 

@@ -1,4 +1,5 @@
 discord.py==1.7.3
+discord-ext-ipc==2.1.1
 akinator.py==5.0.0
 wolframalpha==5.0.0
 google==3.0.0
@@ -7,8 +8,4 @@ dislash.py==1.4.9
 python-dotenv==0.19.0
 jishaku==2.3.0
 Quart==0.15.1
-<<<<<<< HEAD
 Quart-Discord==2.1.4
-=======
-Quart-Discord==2.1.4
->>>>>>> f77b8f15e891cfff347dead09648b5e872b82384

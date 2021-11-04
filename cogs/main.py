@@ -22,22 +22,22 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
     async def about(self, ctx):
 
         page1 = discord.Embed(title='How to use the bot?\nx-help',
-                              description='Gives a list of all the bot\'s commands', color=0xD5D6D7)
+                              description='Gives a list of all the bot\'s commands', color=0xCBB2FE)
         page1.set_image(
             url='https://media.discordapp.net/attachments/766440117757280306/810213528430182440/unknown.png?width=508&height=418')
         page1.set_footer(text='Page1/3')
 
         page2 = discord.Embed(title='x-help Maths', description='You can also get more info on each command',
-                              color=0xD5D6D7)
+                              color=0xCBB2FE)
         page2.set_image(
             url='https://media.discordapp.net/attachments/766440117757280306/810214402338586634/unknown.png?width=453&height=432')
         page2.set_footer(text='Page2/3')
 
-        # page3 = discord.Embed(title='Required Perms', description='We suggest you make role for the bot with the following perms **manage_messages**(*for emojis and the pop command*), **kick_members**(*to kick members using the bot*), **ban_members**(*to ban members using the bot*), and **admin**(*to dm members of the server, lock channels, lock the server*)\n\nNote: make sure that you have the roles given above', color=0xD5D6D7)
+        # page3 = discord.Embed(title='Required Perms', description='We suggest you make role for the bot with the following perms **manage_messages**(*for emojis and the pop command*), **kick_members**(*to kick members using the bot*), **ban_members**(*to ban members using the bot*), and **admin**(*to dm members of the server, lock channels, lock the server*)\n\nNote: make sure that you have the roles given above', color=0xCBB2FE)
         # page3.set_footer(text='Page3/3')
 
         page3 = discord.Embed(
-            title='Further Help', description='For further help and bot announcemnts join the [support server](https://discord.gg/n4ZyjDGmKj) and if u have a suggestion for the bot type `x-s <suggestion>`', color=0xD5D6D7)
+            title='Further Help', description='For further help and bot announcemnts join the [support server](https://discord.gg/n4ZyjDGmKj) and if u have a suggestion for the bot type `x-s <suggestion>`', color=0xCBB2FE)
         page3.set_footer(text='Page3/3')
 
         about_pages = [page1, page2, page3]
@@ -85,7 +85,7 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
 
     @commands.command(aliases=['su', 'invite'], help='Support links and thinks that may benefit the owner', hidden=True)
     async def support(self, ctx):
-        embed = discord.Embed(color=0xD5D6D7)
+        embed = discord.Embed(color=0xCBB2FE)
         embed.set_author(name='Help our bot grow!!')
         embed.add_field(name='Links:',
                         value='-[Invite to Server-admin](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=8&scope=bot)\n-[Support Server](https://discord.gg/n4ZyjDGmKj)\n-[Invite to Server](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=4257705079&scope=bot)')
@@ -98,7 +98,7 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
     async def suggest(self, ctx, *, suggestion):
         embed = discord.Embed(
             description=f'Server: `{ctx.guild.name}`\n Author: `{ctx.author.name}`\nSuggestion:\n```{suggestion}```',
-            color=0xD5D6D7)
+            color=0xCBB2FE)
         owner = self.bot.get_user(732749117075226695)
         await owner.send(embed=embed)
         await ctx.message.add_reaction('<:tick:821101133849952256>')
