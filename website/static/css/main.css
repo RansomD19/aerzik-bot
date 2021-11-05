@@ -33,7 +33,7 @@ html {
 }
 
 /* the image and text class */
-.container {
+.container1 {
   width: 100%;
   height: 100%;
   display: flex;
@@ -84,37 +84,6 @@ h3 {
   margin: 10px 0 0 0;
   font-family: AquireBold;
 }
-
-/* Outline Buttons on the top */
-/* .tabs {
-  transform: translateY(10%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.invite,
-.about,
-.login,
-.logout {
-  font-family: AquireBold;
-  width: 120px;
-  height: 50px;
-  color: #2d2d42;
-  outline: none;
-  background-color: transparent;
-  margin-left: 5px;
-  border: 3px solid #2d2d42;
-  transition: background-color 300ms linear;
-}
-
-.invite:hover,
-.about:hover,
-.login:hover,
-.logout:hover {
-  background-color: #e0c3fc;
-  color: #757bc8;
-  border: 3px solid #757bc8;
-} */
 
 body::-webkit-scrollbar {
   width: 0.25rem;

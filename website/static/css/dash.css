@@ -1,16 +1,14 @@
 body,
 html {
-  width: 100%;
   height: 100%;
-  margin: 0;
-  padding: 0;
+  margin: 0px;
+  padding: 0px;
   background: rgb(117, 123, 200);
   background: linear-gradient(
     311deg,
     rgba(117, 123, 200, 1) 0%,
     rgba(224, 195, 252, 1) 100%
   );
-  overflow: hidden;
 }
 h1,
 h2,

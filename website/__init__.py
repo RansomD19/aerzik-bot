@@ -38,11 +38,33 @@ discordd = DiscordOAuth2Session(app)
 async def index():
     return redirect(url_for(".home"))
 
+# init html files
+
 
 @app.route("/")
 async def home():
-    return await render_template("index.html")
-    # return await render_template("index.html", logged=logged)
+    logged = False
+    return await render_template("index.html", logged=logged)
+
+
+@app.route("/help/")
+@requires_authorization
+async def help():
+    return await render_template("help.html")
+
+
+@app.route("/dashboard/")
+@requires_authorization
+async def dashboard():
+    guild_count = await ipc_client.request("guild_count")
+    guilds = await ipc_client.request("guilds_in")
+    user_guilds = await discordd.fetch_guilds()
+    mutual_guilds = []
+    for guild in user_guilds:
+        if guild.id in guilds:
+            mutual_guilds.append(guild)
+
+    return await render_template("dash.html", guild_count=guild_count, matching=mutual_guilds)
 
 
 @app.route("/login/")
@@ -71,28 +93,9 @@ async def callback():
     await discordd.callback()
     try:
         return redirect(url_for(".dashboard"))
+        logged = True
     except:
         return redirect(url_for(".login"))
-
-
-@app.route("/help/")
-@requires_authorization
-async def help():
-    return await render_template("help.html")
-
-
-@app.route("/dashboard/")
-@requires_authorization
-async def dashboard():
-    guild_count = await ipc_client.request("guild_count")
-    guilds = await ipc_client.request("guilds_in")
-    user_guilds = await discordd.fetch_guilds()
-    mutual_guilds = []
-    for guild in user_guilds:
-        if guild.id in guilds:
-            mutual_guilds.append(guild)
-
-    return await render_template("dash.html", guild_count=guild_count, matching=mutual_guilds)
 
 
 @app.errorhandler(Unauthorized)
