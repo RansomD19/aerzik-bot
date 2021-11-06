@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <style>
-        @font-face{
-            font-family: AquireBold;
-            src: url("static/fonts/AquireBold.otf");
-        }
-    </style>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aerzik</title>
+    <title>{% block title %}Aerzik{% endblock %}</title>
     <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='/css/main.css')}}"></link>
     <link rel="shortcut icon" href="{{url_for('static', filename='Website/Aerzik003-modified.png')}}"></link>
     <!-- <script>location.href.match("https://")||(location.href=location.href.replace("http","https"))</script> -->
 
 </head>
-<body>
+<body>{% block content %}
     <script src="static/js/app.js"></script>
         <div id="main">
         <div class="buttons">
           {% if logged %}
           <div class="wrapper">
             <svg height="40" width="150" >
-              <rect id="btn" height="40" width="150" />
+              <a href="login"><rect id="btn" height="40" width="150" /></a>
               <div id="btn-text">
                 <a href="/login/">Login</a>
               </div>
@@ -32,9 +26,9 @@
           {% else %}
           <div class="wrapper">
             <svg height="40" width="150" >
-              <rect id="btn" height="40" width="150" />
+              <a href="/logout/"><rect id="btn" height="40" width="150" /></a>
               <div id="btn-text">
-                <a href="/logout/">Login</a>
+                <a href="/logout/">Logout</a>
               </div>
             </svg>
           </div>
@@ -42,22 +36,22 @@
        
           <div class="wrapper">
             <svg height="40" width="150" >
-              <rect id="btn" height="40" width="150" />
+              <a href="/dashboard/"><rect id="btn" height="40" width="150" /></a>
               <div id="btn-text">
-                <a href="dash.html">Dashboard</a>
+                <a href="/dashboard/">Dashboard</a>
               </div>
             </svg>
           </div>
        
           <div class="wrapper">
             <svg height="40" width="150" xmlns="http://www.w3.org/2000/svg">
-              <rect id="btn" height="40" width="150" />
+              <a href="about"><rect id="btn" height="40" width="150" /></a>
               <div id="btn-text">
-                <a href=""></span>About</a> 	
+                <a href="/about/">About</a> 	
               </div>
             </svg>
           </div>
-      </div>>
+      </div>
           
     </div>
     
@@ -71,6 +65,6 @@
         </div>
    </div>
 
-
+{% endblock %}
 </body>
 </html>

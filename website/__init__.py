@@ -74,7 +74,9 @@ async def login():
 
 @app.route("/logout/")
 async def logout():
+    logged = False
     discordd.revoke()
+
     return redirect(url_for(".home"))
 
 
@@ -106,4 +108,4 @@ async def redirect_unauthorized(e):
 
 if __name__ == '__main__':
     # app.run(host="0.0.0.0", port=PORT, debug=True)
-    app.run(port="8000")
+    app.run(debug=True, port="8000")

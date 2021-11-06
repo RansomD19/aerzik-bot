@@ -1,27 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <style>
-        @font-face{
-            font-family: AquireBold;
-            src: url("static/fonts/AquireBold.otf");
-        }
-    </style>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    <link rel="stylesheet" type="text/css" href="{{url_for('static', filename='/css/dash.css')}}"></link>
-    <link rel="shortcut icon" href="{{url_for('static', filename='Website/Aerzik003-modified.png')}}"></link>
-</head>
+{% extends 'index.html' %} {% block title %}Dasboard{% endblock %}
+
+{% block content %}
 <body>
-    <h1>Servers</h1>
-    <h3>Total Servers:{{guild_count}}</h3>
-    <h3>Servers in Common:</h3>
-    <ul>
-        {% for guild in matching %}
-        <li>{{guild.name}}</li>
-        {% endfor %}
-    </ul>
+<h1 align=center>Servers</h1>
+<h3>Total Servers:{{guild_count}}</h3>
+<h3>Servers in Common:</h3>
+<ul>
+    {% for guild in matching %}
+    <li>{{guild.name}}</li>
+    {% endfor %}
+</ul>
 </body>
-</html>
+{% endblock %}
