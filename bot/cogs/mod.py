@@ -181,7 +181,7 @@ class Mod(commands.Cog, name='mod'):
     @commands.command(aliases=['r', "clear"],
                       help='Deletes specified amount of messages u can also be specific with terms <mine> dels ur message or <usrself> dels bot\'s message.')
     @commands.has_permissions(manage_messages=True)
-    async def pop(self, ctx, amount: int, specify: str):
+    async def pop(self, ctx, amount: int):
         if amount > 1000:
             embed = discord.Embed(
                 description=f'You:`x-pop 100000`\n Server:O_O', color=0xCD523C)
@@ -190,20 +190,20 @@ class Mod(commands.Cog, name='mod'):
             embed.set_footer(text='min=1 and max=1000')
             await ctx.send(embed=embed)
         else:
-            end = amount
-            if specify == "mine":
-                def is_mine(mine):
-                    return mine.author.id == ctx.author.id
+            #     end = amount
+            #     if specify == "mine":
+            #         def is_mine(mine):
+            #             return mine.author.id == ctx.author.id
 
-                await ctx.channel.purge(limit=amount, check=is_mine)
-            elif specify == "urself":
-                def is_urself(urself):
-                    return urself.author.id == self.bot.user.id
+            #         await ctx.channel.purge(limit=amount, check=is_mine)
+            #     elif specify == "urself":
+            #         def is_urself(urself):
+            #             return urself.author.id == self.bot.user.id
 
-                await ctx.channel.purge(limit=amount, check=is_urself)
+            #         await ctx.channel.purge(limit=amount, check=is_urself)
 
-            elif specify is None:
-                await ctx.channel.purge(limit=amount + 1)
+            #     elif specify is None:
+            await ctx.channel.purge(limit=amount + 1)
 
             # elif specify == "bots":
             #     b = discord.Member
