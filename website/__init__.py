@@ -1,17 +1,17 @@
 
 
 from typing import MutableSequence
-import discord
-from discord.ext import commands
+import nextcord
+from nextcord.ext import commands
 from quart import Quart, redirect, url_for, render_template, request
 from quart_discord import DiscordOAuth2Session, requires_authorization, Unauthorized
 from dotenv import load_dotenv
 import os
-from discord.ext import ipc
+from nextcord.ext import ipc
 
 PREFIX = ["a-", "A-"]
 
-bot = commands.Bot(command_prefix=PREFIX, intents=discord.Intents.all())
+bot = commands.Bot(command_prefix=PREFIX, intents=nextcord.Intents.all())
 
 load_dotenv()
 TOKEN = os.getenv("dsc_token")

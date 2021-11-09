@@ -1,5 +1,6 @@
-discord.py==1.7.3
-discord-ext-ipc==2.1.1
+nextcord==2.0.0a3
+nextcord-ext-ipc==2.2.1
+Js2Py==0.71
 akinator.py==5.0.0
 wolframalpha==5.0.0
 google==3.0.0
@@ -9,3 +10,4 @@ python-dotenv==0.19.0
 jishaku==2.3.0
 Quart==0.15.1
 Quart-Discord==2.1.4
+
