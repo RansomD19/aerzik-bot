@@ -1,8 +1,8 @@
 import datetime as dt
 import math
 import random
-import discord
-from discord.ext import commands
+import nextcord
+from nextcord.ext import commands
 import asyncio
 import sqlite3
 import datetime
@@ -26,8 +26,9 @@ class Mod(commands.Cog, name='mod'):
     async def on_member_join(self, member):
         guild = self.bot.get_guild(769636946112544810)
         welcome = guild.get_channel(769636946581651486)
-        verified = discord.utils.get(member.guild.roles, id=824791393603944508)
-        mbr = discord.utils.get(member.guild.roles, id=779467888054108190)
+        verified = nextcord.utils.get(
+            member.guild.roles, id=824791393603944508)
+        mbr = nextcord.utils.get(member.guild.roles, id=779467888054108190)
 
         await member.add_roles(verified)
 
@@ -45,9 +46,9 @@ class Mod(commands.Cog, name='mod'):
             if dt.datetime.utcnow() - member.created_at < dt.timedelta(days=20):
                 await member.send('Sorry your account has to be atleast ***20 days old*** to join')
             else:
-                embed = discord.Embed(title='Server Verification',
-                                      description=f'Hello `{member.name}`,\nI\'m {self.bot.user.name} nice to meet you\nHeres your verification code: `{random_str}`\n Pls type it in the `{welcome.name}` channel to verify',
-                                      color=discord.Colour.green())
+                embed = nextcord.Embed(title='Server Verification',
+                                       description=f'Hello `{member.name}`,\nI\'m {self.bot.user.name} nice to meet you\nHeres your verification code: `{random_str}`\n Pls type it in the `{welcome.name}` channel to verify',
+                                       color=nextcord.Colour.green())
                 await member.send(embed=embed)
 
                 await welcome.send('Please type the code sent in your dm... here', delete_after=20)
@@ -69,7 +70,7 @@ class Mod(commands.Cog, name='mod'):
     @commands.has_permissions(administrator=True)
     async def setprefix(self, ctx, *, new):
         if len(new) > 4:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Yikes your prefix cannot exceed `4` characters',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -102,12 +103,12 @@ class Mod(commands.Cog, name='mod'):
     @setprefix.error
     async def setprefix_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have admin perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that you have provided the following inputs {ctx.command.signature}\n Ex:`a-setprefix /`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -147,8 +148,8 @@ class Mod(commands.Cog, name='mod'):
 
     @commands.command(aliases=['dm'], help='Dms the pinged person')
     @commands.has_permissions(administrator=True)
-    async def directmessage(self, ctx, m: discord.Member, *, query):
-        embed = discord.Embed(
+    async def directmessage(self, ctx, m: nextcord.Member, *, query):
+        embed = nextcord.Embed(
             description=f'Server: `{ctx.guild.name}`\n Author: `{ctx.author.name}`\nMessage:\n```{query}```',
             color=0x122C34)
         await m.send(embed=embed)
@@ -156,21 +157,21 @@ class Mod(commands.Cog, name='mod'):
     @directmessage.error
     async def directmessage_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have admin perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MemberNotFound):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Hmm, could\'nt find a member with that name is this server',
                 color=0xCD523C)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-dm @BruhMan3000 pls shut. before i ban u:)`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-dm @BruhMan3000 pls shut. before i ban u:)`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -183,7 +184,7 @@ class Mod(commands.Cog, name='mod'):
     @commands.has_permissions(manage_messages=True)
     async def pop(self, ctx, amount: int):
         if amount > 1000:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'You:`x-pop 100000`\n Server:O_O', color=0xCD523C)
             embed.set_image(
                 url=' https://gifimage.net/wp-content/uploads/2017/11/explosion-transparent-gif-4.gif')
@@ -203,59 +204,70 @@ class Mod(commands.Cog, name='mod'):
             #         await ctx.channel.purge(limit=amount, check=is_urself)
 
             #     elif specify is None:
-            await ctx.channel.purge(limit=amount + 1)
 
             # elif specify == "bots":
-            #     b = discord.Member
+            #     b = nextcord.Member
             #
             #     def is_bots(bots):
             #         return bots.author == b.bot
             #
             #     await ctx.channel.purge(limit=amount, check=is_bots)
-
+            await ctx.channel.purge(limit=amount + 1)
             m = await ctx.channel.send('<a:loading:776600024624660481> Pls wait')
+            end = amount
+
             if amount == end:
-                # await asyncio.sleep(1)
+                await asyncio.sleep(1)
                 await m.edit(content='<a:tick:821101133849952256>DONE', delete_after=2)
 
     @pop.error
     async def pop_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
-                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
+            embed = nextcord.Embed(
+                description=f'1Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
-                description=f'Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
+            embed = nextcord.Embed(
+                description=f'2Pls make sure that the following inputs a are provided {ctx.command.signature} \nEx:`a-pop 100`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have manage message perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot manage message perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'3Pls give the bot manage message perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         else:
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
+    # @commands.command(name="reaction-data", aliases=['rd'], help='Find who reacted to your message')
+    # async def reaction_data(self, ctx, id: int):
+    #     cached = nextcord.Reaction.users().flatten()
+    #     await ctx.send(cached)
+    #     # cached_msg = nextcord.utils.get(self.bot.messages, id=id)
+    #     # for reaction in cached_msg.reactions:
+    #     #     reactions = await self.bot.get_reaction_users(reaction)
+    #     #     for member in reactions:
+    #     #         await ctx.send(member.name)
+
     @commands.command(aliases=['k'], help='Command to kick members')
     @commands.has_permissions(kick_members=True)
-    async def kick(self, ctx, member: discord.Member, *, reason=None):
+    async def kick(self, ctx, member: nextcord.Member, *, reason=None):
         if member == ctx.guild.owner:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Nah dude u actually thought u can ban ma man **{ctx.guild.owner.name}**.. smh',
                 color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif member == ctx.author:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='K so lemme get this straight y... would u ban yourself?', color=0xCBB2FE)
             await ctx.send(embed=embed)
         if reason is None:
@@ -266,22 +278,22 @@ class Mod(commands.Cog, name='mod'):
     @kick.error
     async def kick_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have kick member perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot kick member perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot kick member perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MemberNotFound):
-            embed = discord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -305,23 +317,23 @@ class Mod(commands.Cog, name='mod'):
     @unban.error
     async def unban_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have ban member perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot ban member perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot ban member perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MemberNotFound):
-            embed = discord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -332,14 +344,14 @@ class Mod(commands.Cog, name='mod'):
 
     @commands.command(aliases=['b'], help='Command to ban members')
     @commands.has_permissions(ban_members=True)
-    async def ban(self, ctx, member: discord.Member, *, reason=None):
+    async def ban(self, ctx, member: nextcord.Member, *, reason=None):
         if member == ctx.guild.owner:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Nah man u actually thought u can ban ma man **{ctx.guild.owner.name}**.. smh',
                 color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif member == ctx.author:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='K so lemme get this straight y... would u ban yourself?', color=0xCBB2FE)
             await ctx.send(embed=embed)
         elif reason is None:
@@ -350,25 +362,25 @@ class Mod(commands.Cog, name='mod'):
     @ban.error
     async def ban_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have ban member perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot ban member perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot ban member perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MemberNotFound):
-            embed = discord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Hmm, could\'nt find a member with that name is this server',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         else:
             channel = self.bot.get_channel(822157424303407114)
@@ -376,7 +388,7 @@ class Mod(commands.Cog, name='mod'):
 
     @commands.command(help='Locks the requested channel')
     @commands.has_permissions(manage_channels=True)
-    async def lock(self, ctx, channel: discord.TextChannel = None):
+    async def lock(self, ctx, channel: nextcord.TextChannel = None):
         channel = channel or ctx.channel
         await channel.set_permissions(ctx.guild.default_role, send_messages=False)
         await ctx.send("`Channel Locked`🔒")
@@ -384,22 +396,22 @@ class Mod(commands.Cog, name='mod'):
     @lock.error
     async def lock_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have manage_channels perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.ChannelNotFound):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Pls make sure that the channel exists in your server', color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot manage_channels perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot manage_channels perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -409,7 +421,7 @@ class Mod(commands.Cog, name='mod'):
 
     @commands.command(help='Unlocks the requested channel')
     @commands.has_permissions(manage_channels=True)
-    async def unlock(self, ctx, channel: discord.TextChannel = None):
+    async def unlock(self, ctx, channel: nextcord.TextChannel = None):
         channel = channel or ctx.channel
         await channel.set_permissions(ctx.guild.default_role, send_messages=True)
         await ctx.send("`Channel Unlocked`🔓")
@@ -417,24 +429,24 @@ class Mod(commands.Cog, name='mod'):
     @unlock.error
     async def unlock_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have manage_channels perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.ChannelNotFound):
 
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Pls make sure that the channel exists in your server', color=0xCD523C)
 
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot manage_channels perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot manage_channels perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -447,9 +459,9 @@ class Mod(commands.Cog, name='mod'):
     async def serverlock(self, ctx):
         guild = ctx.guild
 
-        embed = discord.Embed(title='Verify',
-                              description='**Are you sure u wanna lock the whole server?** `(y/n)`\n*Warning:This could mess up your `@everyone` perms when u unlock the server later*',
-                              color=0xA33B29)
+        embed = nextcord.Embed(title='Verify',
+                               description='**Are you sure u wanna lock the whole server?** `(y/n)`\n*Warning:This could mess up your `@everyone` perms when u unlock the server later*',
+                               color=0xA33B29)
         await ctx.send(embed=embed)
 
         try:
@@ -471,22 +483,22 @@ class Mod(commands.Cog, name='mod'):
     @serverlock.error
     async def serverlock_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have admin perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot admin perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot admin perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.GuildNotFound):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Hmm, could\'nt find that server', color=0xCD523C)
             await ctx.send(embed=embed)
 
@@ -506,22 +518,22 @@ class Mod(commands.Cog, name='mod'):
     @serverunlock.error
     async def serverunlock_error(self, ctx, error):
         if isinstance(error, commands.MissingPermissions):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof {ctx.author.mention}, you dont have admin perms to use this command',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot admin perms to use this command',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls give the bot admin perms to use this command',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.GuildNotFound):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Hmm, could\'nt find that server', color=0xCD523C)
             await ctx.send(embed=embed)
         else:
@@ -530,7 +542,7 @@ class Mod(commands.Cog, name='mod'):
 
     # @commands.command(aliases=['who', 'exist', 'w'])
     # async def whois(self, ctx):
-    #     embed = discord.Embed(title=f'About:{ctx.author.name}', description=f'id:{ctx.author.id}', color=0xCBB2FE)
+    #     embed = nextcord.Embed(title=f'About:{ctx.author.name}', description=f'id:{ctx.author.id}', color=0xCBB2FE)
     #     embed.set_thumbnail(url=ctx.author.avatar_url)
     #     embed.add_field(name='Disc:', value=ctx.author.discriminator)
     #     embed.add_field(name='')

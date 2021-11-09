@@ -1,12 +1,12 @@
 # here u write the code made for fun
-import discord
-from discord.ext import commands
+import nextcord
+from nextcord.ext import commands
 from datetime import datetime
 from aiohttp import request
 import random
 import akinator
 import datetime
-from discord.ext.commands.errors import BadArgument
+from nextcord.ext.commands.errors import BadArgument
 from googlesearch import search
 import requests
 import json
@@ -41,7 +41,60 @@ class Fun(commands.Cog, name="fun"):
     #     reactions = len(message.reactions)
 
     # commands
-    @commands.command(aliases=['m', 'moc', 'moscd'], help='Decrypts and encrypts to and from morse code')
+    @commands.command(help="Sends a RIP ascii art")
+    async def rip(self, ctx, member: nextcord.Member = None):
+        if member is None:
+            await ctx.send("```                                  \n"
+                           "                    _____  _____ \n"
+                           "                   <     `/     |\n"
+                           "                    >          ( \n"
+                           "                   |   _     _  |\n"
+                           "                   |  |_) | |_) |\n"
+                           "                   |  | \ | |   |\n"
+                           "                   |            |\n"
+                           "    ______.______%_|            |_________  _____\n"
+                           "  _/                                       \|     |\n"
+                           f"                 \t{ctx.author.name}               \n"
+                           " |_____.-._________              ____/|___________|\n"
+                           "                   | * fi/ll/in |\n"
+                           "                   | + 19/10/97 |\n"
+                           "                   |            |\n"
+                           "                   |            |\n"
+                           "                   |   _        <\n"
+                           "                   |__/         |\n"
+                           "                    / `--.      |\n"
+                           "                  %|            |%\n"
+                           "              |/.%%|          -< @%%%\n"
+                           "              `\%`@|     v      |@@%@%%\n"
+                           "            .%%%@@@|%    |    % @@@%%@%%%%\n"
+                           "      _.%%%%%%@@@@@@%%_/%\_%@@%%@@@@@@@%%%%%%\n```")
+        else:
+            await ctx.send("```                                  \n"
+                           "                    _____  _____ \n"
+                           "                   <     `/     |\n"
+                           "                    >          ( \n"
+                           "                   |   _     _  |\n"
+                           "                   |  |_) | |_) |\n"
+                           "                   |  | \ | |   |\n"
+                           "                   |            |\n"
+                           "    ______.______%_|            |_________  _____\n"
+                           "  _/                                       \|     |\n"
+                           f"                  \t{member.name}                 \n"
+                           " |_____.-._________              ____/|___________|\n"
+                           "                   | * fi/ll/in |\n"
+                           "                   | + 19/10/97 |\n"
+                           "                   |            |\n"
+                           "                   |            |\n"
+                           "                   |   _        <\n"
+                           "                   |__/         |\n"
+                           "                    / `--.      |\n"
+                           "                  %|            |%\n"
+                           "              |/.%%|          -< @%%%\n"
+                           "              `\%`@|     v      |@@%@%%\n"
+                           "            .%%%@@@|%    |    % @@@%%@%%%%\n"
+                           "      _.%%%%%%@@@@@@%%_/%\_%@@%%@@@@@@@%%%%%%\n```")
+
+    @ commands.command(aliases=['m', 'moc', 'moscd'], help='Decrypts and encrypts to and from morse code')
     async def morsecode(self, ctx, mode, *, secret):
         try:
             m = secret.upper()
@@ -135,16 +188,16 @@ class Fun(commands.Cog, name="fun"):
         else:
             raise Exception
 
-    @morsecode.error
+    @ morsecode.error
     async def morsecode_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-m en never gonna give u up`\n`a-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-m en never gonna give u up`\n`a-m de -. . ...- . .-.  --. --- -. -. .-  --. .. ...- .  ..-  ..- .--.`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -160,15 +213,15 @@ class Fun(commands.Cog, name="fun"):
         Enigma = enigma.enigma(
             {"b": 'a', ' ': ' ', 'e': 'z'}, alpha=alpha, beta=beta, gama=gama)
 
-        embed1 = discord.Embed(
+        embed1 = nextcord.Embed(
             title="Enigma Machine", description=f"```{Enigma.encrypt_text(input)}```\n[Click here for more info](https://www.youtube.com/watch?v=a3Z7zEc7AXQ)", color=0x122C34)
         embed1.set_thumbnail(
             url="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fschooladvisor.my%2Fadmin%2Fuploads%2Fimages%2FNewsbanners%2F9697%2F5ab49e8233b66.jpg&f=1&nofb=1")
         await ctx.send(embed=embed1)
 
         # dm the settings
-        embed2 = discord.Embed(
-            title="Settings", description=f"[From Message](https://discord.com/channels/{ctx.guild.id}/{ctx.channel.id}/{ctx.message.id})\n`x-enigma {alpha} {beta} {gama} <input>`", color=0x122C34)
+        embed2 = nextcord.Embed(
+            title="Settings", description=f"[From Message](https://nextcord.com/channels/{ctx.guild.id}/{ctx.channel.id}/{ctx.message.id})\n`x-enigma {alpha} {beta} {gama} <input>`", color=0x122C34)
         embed2.add_field(
             name="Rotors", value=f"Alpha: {alpha}\nBeta: {beta}\nGama: {gama}", inline=True)
         await ctx.author.send(embed=embed2)
@@ -176,19 +229,19 @@ class Fun(commands.Cog, name="fun"):
     @enigma.error
     async def enigma_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -203,8 +256,8 @@ class Fun(commands.Cog, name="fun"):
         async with request("GET", url, headers={}) as response:
             if response.status == 200:
                 data = await response.json()
-                embed = discord.Embed(title='Useless Fact', description=f'```{data["text"]}```',
-                                      color=0xCBB2FE)
+                embed = nextcord.Embed(title='Useless Fact', description=f'```{data["text"]}```',
+                                       color=0xCBB2FE)
                 embed.set_footer(
                     text=f'Requested by:{ctx.author.name}', icon_url=ctx.author.avatar_url)
                 await ctx.send(embed=embed)
@@ -214,7 +267,7 @@ class Fun(commands.Cog, name="fun"):
     async def setfotd(self, ctx):
         c = 'fotd'
         overwrites = {
-            ctx.guild.default_role: discord.PermissionOverwrite(
+            ctx.guild.default_role: nextcord.PermissionOverwrite(
                 send_messages=False, read_message_history=True)
 
         }
@@ -254,15 +307,15 @@ class Fun(commands.Cog, name="fun"):
             await ctx.message.add_reaction("<:niveadose1959:841748513209188412>")
             await ctx.message.add_reaction("<:th:841748617123594290>")
             await ctx.send(
-                'https://media.discordapp.net/attachments/812478997207187526/841743637954953266/Nivea_logo.png')
+                'https://media.nextcordapp.net/attachments/812478997207187526/841743637954953266/Nivea_logo.png')
             await ctx.send(
-                'https://images-ext-1.discordapp.net/external/NhWpYwJ9wJWVNr-fca28I7qeQDWEaJtf0FSLnztH2ak/%3Fid%3DOIP.U4asANztH-3WPeTJzG6KeQHaFj%26pid%3DApi%26P%3D0%26w%3D205%26h%3D155/https/tse4.mm.bing.net/th')
-            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841743851671912458/th.png')
-            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744008094941245/th.png')
+                'https://images-ext-1.nextcordapp.net/external/NhWpYwJ9wJWVNr-fca28I7qeQDWEaJtf0FSLnztH2ak/%3Fid%3DOIP.U4asANztH-3WPeTJzG6KeQHaFj%26pid%3DApi%26P%3D0%26w%3D205%26h%3D155/https/tse4.mm.bing.net/th')
+            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841743851671912458/th.png')
+            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744008094941245/th.png')
             await ctx.send(
-                'https://media.discordapp.net/attachments/812478997207187526/841744322310963200/9db60d269d588562182e864bd420321b.png?width=521&height=396')
-            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744465299636254/th.png')
-            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744524896501780/th.png')
+                'https://media.nextcordapp.net/attachments/812478997207187526/841744322310963200/9db60d269d588562182e864bd420321b.png?width=521&height=396')
+            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744465299636254/th.png')
+            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744524896501780/th.png')
         elif isinstance(error, commands.NotOwner) and ctx.guild.id == 808583740234137610:
             await ctx.message.add_reaction("<a:dab:841727166031200266>")
             for i in ctx.guild.emojis:
@@ -286,26 +339,26 @@ class Fun(commands.Cog, name="fun"):
         words = str(secret).split()
         for word in words:
             dude = str(word[1:] + word[0] + "lol")
-        embed = discord.Embed(title="LOL transalator",
-                              description=f'TRANS FROM:\n```{str(secret)}```\n TRANS TO:\n```{dude}```',
-                              color=0x122C34)
+        embed = nextcord.Embed(title="LOL transalator",
+                               description=f'TRANS FROM:\n```{str(secret)}```\n TRANS TO:\n```{dude}```',
+                               color=0x122C34)
         await ctx.send(embed=embed)
 
     @lol.error
     async def lol_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls provide an input for {ctx.command.signature}\n Ex:\n`x-lol bruh`',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         else:
@@ -332,12 +385,12 @@ class Fun(commands.Cog, name="fun"):
                   'https://tse1.mm.bing.net/th?id=OIP.581oPYecUe8f1lewZKKgGwHaHa&pid=Api&P=0&w=300&h=300',
                   'https://tse3.mm.bing.net/th?id=OIP.2I91RIfmwKhys4BBTgZ58QHaHa&pid=Api&P=0&w=300&h=300',
                   'https://tse2.mm.bing.net/th?id=OIP.tiUHWO1Yg7o5y0MD085q-AHaEK&pid=Api&P=0&w=279&h=158',
-                  'https://media.discordapp.net/attachments/850005700091838534/850005718953230376/header.png',
-                  'https://media.discordapp.net/attachments/850005700091838534/850005969286332447/1634415_1.png?width=432&height=432',
-                  'https://images-ext-2.discordapp.net/external/auXPfKaUaebQoHupEmEfujJeOhB3sNW4E3fHFEscJCo/https/thumbs2.redgifs.com/OddballLegitimateHusky-size_restricted.gif',
-                  'https://images-ext-1.discordapp.net/external/rf3rXOKfL_uElzCOyEbyiONemKE_ScMmJztRX-c8XlU/https/forum.treeofsavior.com/uploads/default/original/3X/d/2/d23713cc2c4890ff9dcbc3fb124e445915112b87.gif',
-                  'https://images-ext-1.discordapp.net/external/ASfnpaxzQdQc_toS0mZRhp_FYEg_wVQzLyLgVlcOw1w/https/i.redd.it/7chplpxr2x311.gif',
-                  'https://images-ext-1.discordapp.net/external/wlBm4PvSdgLLNmeYDdIdawDUD8iKum5GnzMH9alPl5M/https/media.tenor.com/images/aefc1e63146ffade991aa78acfa92e81/tenor.gif']
+                  'https://media.nextcordapp.net/attachments/850005700091838534/850005718953230376/header.png',
+                  'https://media.nextcordapp.net/attachments/850005700091838534/850005969286332447/1634415_1.png?width=432&height=432',
+                  'https://images-ext-2.nextcordapp.net/external/auXPfKaUaebQoHupEmEfujJeOhB3sNW4E3fHFEscJCo/https/thumbs2.redgifs.com/OddballLegitimateHusky-size_restricted.gif',
+                  'https://images-ext-1.nextcordapp.net/external/rf3rXOKfL_uElzCOyEbyiONemKE_ScMmJztRX-c8XlU/https/forum.treeofsavior.com/uploads/default/original/3X/d/2/d23713cc2c4890ff9dcbc3fb124e445915112b87.gif',
+                  'https://images-ext-1.nextcordapp.net/external/ASfnpaxzQdQc_toS0mZRhp_FYEg_wVQzLyLgVlcOw1w/https/i.redd.it/7chplpxr2x311.gif',
+                  'https://images-ext-1.nextcordapp.net/external/wlBm4PvSdgLLNmeYDdIdawDUD8iKum5GnzMH9alPl5M/https/media.tenor.com/images/aefc1e63146ffade991aa78acfa92e81/tenor.gif']
 
         await ctx.send(random.choice(F_list))
 
@@ -353,8 +406,8 @@ class Fun(commands.Cog, name="fun"):
         # try:
         while aki.progression <= 80:
 
-            embed = discord.Embed(title=f'{q}', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|\n[{ctx.author.mention}]',
-                                  color=0xFFD35C)
+            embed = nextcord.Embed(title=f'{q}', description=f'|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|\n[{ctx.author.mention}]',
+                                   color=0xFFD35C)
             embed.set_footer(
                 text=f'Playin with:{ctx.author.name}', icon_url=ctx.author.avatar_url)
             await ctx.send(embed=embed)
@@ -385,15 +438,15 @@ class Fun(commands.Cog, name="fun"):
                 except akinator.CantGoBackAnyFurther:
                     pass
             else:
-                embed = discord.Embed(
+                embed = nextcord.Embed(
                     description='Respond with the following pls\n|`yes`|`no`|`probably`|`probably not`|`idk`|`cancel`|',
-                    color=discord.Colour.orange())
+                    color=nextcord.Colour.orange())
                 await ctx.send(embed=embed)
 
         aki.win()
-        embed = discord.Embed(title='My Guess:',
-                              description=f"```I am {aki.progression}% sure that it is \n\"{aki.first_guess['name']}\"(y/n)```\n**About**:`{aki.first_guess['description']}`",
-                              color=discord.Colour.teal())
+        embed = nextcord.Embed(title='My Guess:',
+                               description=f"```I am {aki.progression}% sure that it is \n\"{aki.first_guess['name']}\"(y/n)```\n**About**:`{aki.first_guess['description']}`",
+                               color=nextcord.Colour.teal())
         embed.set_thumbnail(url=f"{aki.first_guess['absolute_picture_path']}")
         embed.set_footer(text='Am I right?(y/n)')
         await ctx.send(embed=embed)
@@ -401,13 +454,13 @@ class Fun(commands.Cog, name="fun"):
         ok = await self.bot.wait_for("message", check=check)
 
         if ok.content.lower() == "yes" or ok.content.lower() == "y":
-            embed = discord.Embed(color=0x7EE081)
+            embed = nextcord.Embed(color=0x7EE081)
             embed.set_image(
                 url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
             embed.set_footer(text="GG it was gr8 playin with u:)")
             await ctx.send(embed=embed)
         elif ok.content.lower() == "no" or ok.content.lower() == "n":
-            embed = discord.Embed(color=0xCD523C)
+            embed = nextcord.Embed(color=0xCD523C)
             embed.set_image(
                 url='http://s3.mirror.co.uk/mirror/ampp3d/articles/game_over_glow.gif')
             embed.set_footer(text='GG imma beat u nxt time:)')
@@ -416,7 +469,7 @@ class Fun(commands.Cog, name="fun"):
     @akinatr.error
     async def akinatr_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(title='GAME ENDED', color=0xCD523C)
+            embed = nextcord.Embed(title='GAME ENDED', color=0xCD523C)
             embed.set_footer(
                 text="This is probably coz the user didn\'t respond for a while or typed cancel")
             embed.set_thumbnail(
@@ -440,8 +493,8 @@ class Fun(commands.Cog, name="fun"):
     #         channel = self.bot.get_channel(822157424303407114)
     #         await channel.send(f'```{e}``` at `{datetime.datetime.utcnow()}`')
     #     except IndexError as e:
-    #         embed = discord.Embed(description='No GIF found.',
-    #                               color=discord.Colour.blurple())
+    #         embed = nextcord.Embed(description='No GIF found.',
+    #                               color=nextcord.Colour.blurple())
     #         embed.set_image(url='https://media.tenor.com/images/a5164274744f647b97486a9b8b8cd66b/tenor.gif')
     #         embed.set_footer(text='Powered By Giphy')
     #         await ctx.send(embed=embed)
@@ -449,11 +502,11 @@ class Fun(commands.Cog, name="fun"):
     # @giphy.error
     # async def giphy_error(self, ctx, error):
     #     if isinstance(error, commands.MissingRequiredArgument):
-    #         embed = discord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
+    #         embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
     #                               color=0xCD523C)
     #         await ctx.send(embed=embed)
     #     elif isinstance(error, commands.BadArgument):
-    #         embed = discord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
+    #         embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
     #                               color=0xCD523C)
     #         await ctx.send(embed=embed)
 
@@ -501,12 +554,12 @@ class Fun(commands.Cog, name="fun"):
     @gif.error
     async def gif_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
 

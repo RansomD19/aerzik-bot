@@ -1,14 +1,15 @@
 import sys
 import traceback
 from itertools import cycle
-import discord
-from discord.ext import commands, tasks, ipc
-# from discord_slash import SlashCommand, SlashCommandOptionType, SlashContext
+import nextcord
+from nextcord.ext import commands, tasks, ipc
+# from nextcord_slash import SlashCommand, SlashCommandOptionType, SlashContext
 import datetime
 import sqlite3
 import logging
 import os
 from dotenv import load_dotenv
+import jishaku
 
 
 # import typing
@@ -36,7 +37,7 @@ class MyBot(commands.Bot):
 
     async def on_ready(self):
         change_status.start()
-        print(f"[BOT]|ONLINE|{discord.__version__}")
+        print(f"[BOT]|ONLINE|{nextcord.__version__}")
 
     async def on_ipc_ready(self):
         print("[IPC]|ONLINE|")
@@ -58,7 +59,7 @@ async def get_prefix(bot, message):
         #
         # if message.guild.id is None:
         #     print('ok')
-        #     embed = discord.Embed(description='Sry... but for the bot to work u need to add it to a server')
+        #     embed = nextcord.Embed(description='Sry... but for the bot to work u need to add it to a server')
         #     await message.guild.send(embed=embed)
 
         if prefix is None:
@@ -66,14 +67,25 @@ async def get_prefix(bot, message):
         elif prefix is not None:
             PREEFIX = ['a-', 'A-', *prefix]
             return commands.when_mentioned_or(*PREEFIX)(bot, message)
+        else:
+            embed = nextcord.Embed(title='Thanks for adding me!!',
+                                   description=f'Aerzik is a general math and science bot for nextcord, it has been under development for the past year. Hope you Enjoy it!!!',
+                                   color=0xCBB2FE)
+            embed.add_field(name="Developers",
+                            value=f"{bot.get_user(732749117075226695)}")
+            embed.add_field(
+                name="Designers", value=f"{bot.get_user(775653998325792799)}\n{bot.get_user(778571134634819596)}\n{bot.get_user(766974716543762452)}")
+            embed.set_thumbnail(url=f'{bot.user.avatar_url}')
+            embed.set_footer(text='Type a-help for the commands')
+            return commands.when_mentioned(bot, embed)
 
     except AttributeError:
-        embed = discord.Embed(
-            description='Pls add my bot to a server to use it', color=discord.Colour.blurple())
+        embed = nextcord.Embed(
+            description='Pls add my bot to a server to use it', color=nextcord.Colour.blurple())
         embed.set_footer(text="Thank You :)")
         await message.author.send(embed=embed)
 
-bot = MyBot(command_prefix=get_prefix, intents=discord.Intents.all())
+bot = MyBot(command_prefix=get_prefix, intents=nextcord.Intents.all())
 
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
@@ -93,7 +105,7 @@ if __name__ == '__main__':
 @bot.event
 async def on_message(message):
     if message.content.startswith("x-") or message.content.startswith("-X"):
-        embed = discord.Embed(
+        embed = nextcord.Embed(
             title="Update v1.6", description="With the coming of the new name we have changed our prefix from\n `x- | X-` to `a- | A-` \n For more info go to ", color=0xCD523C)
         await message.channel.send(embed=embed)
     await bot.process_commands(message)
@@ -101,34 +113,34 @@ async def on_message(message):
 
 # @slash.slash(name="test")
 # async def _test(ctx: SlashContext):
-#     embed = discord.Embed(title=m"embed test")
+#     embed = nextcord.Embed(title=m"embed test")
 #     await ctx.send(content="test", embeds=[embed])
 
 
 # @slash.slash(name="bruh")
 # async def _bruh(ctx: SlashContext):
-#     embed = discord.Embed(title="embed test")
+#     embed = nextcord.Embed(title="embed test")
 #     await ctx.send(content="test", embeds=[embed])
 
 
 status = cycle(['with | a-help | a-abt | a-support | a-suggest |',
                 'Forgot prefix? type \'a-sp <new_prefix>\'',
-                'Need help? Join our server: https://discord.gg/n4ZyjDGmKj'])
+                'Need help? Join our server: https://nextcord.gg/n4ZyjDGmKj'])
 
 
 @tasks.loop(seconds=5)
 async def change_status():
-    await bot.change_presence(status=discord.Status.idle, activity=discord.Game(next(status)))
+    await bot.change_presence(status=nextcord.Status.idle, activity=nextcord.Game(next(status)))
 
 
 @bot.event
 async def on_command_error(ctx, error):
     if isinstance(error, commands.CommandNotFound):
-        embed = discord.Embed(
+        embed = nextcord.Embed(
             title="Command Error", description="The command you are looking for is unavailable\n Try out our help command `a-help`\nDidnt find it? Give us a suggestion!!`a-s <suggestion>`", color=0xCD523C)
         await ctx.send(embed=embed)
     elif hasattr(error, "original"):
-        if isinstance(error.original, discord.Forbidden):
+        if isinstance(error.original, nextcord.Forbidden):
             await ctx.author.send("Pls give the bot `send_messages`  perms")
     # else:
     #     raise error
@@ -142,9 +154,9 @@ async def on_guild_join(guild):
     channel = bot.get_channel(822157475209150574)
 
     await channel.send(f'{guild.owner} has added me to {guild.name} and has a member count of {guild.member_count}')
-    embed = discord.Embed(title='Thanks for adding me!!',
-                          description=f'Aerzik is a general math and science bot for discord, it has been under development for the past year. Hope you Enjoy it!!!',
-                          color=0xCBB2FE)
+    embed = nextcord.Embed(title='Thanks for adding me!!',
+                           description=f'Aerzik is a general math and science bot for nextcord, it has been under development for the past year. Hope you Enjoy it!!!',
+                           color=0xCBB2FE)
     embed.add_field(name="Developers",
                     value=f"{bot.get_user(732749117075226695)}")
     embed.add_field(
@@ -174,6 +186,7 @@ async def on_guild_remove(guild):
 
     conn.close()
 
+
 # Website app commands
 
 
@@ -189,13 +202,6 @@ async def guilds_in(data):
         guilds.append(guild.id)
     return guilds
 
-
-def run():
-    bot.ipc.start()
-    # bot.run(TOKEN)
-    bot.run(TOKEN2)  # test bot
-    return "Run All!!"
-
-
-if __name__ == "__main__":
-    run()
+# bot.ipc.start()
+bot.run(TOKEN2)  # test bot
+# bot.run(TOKEN)

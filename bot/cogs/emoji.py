@@ -1,17 +1,19 @@
-import discord
-from discord.ext import commands
+import nextcord
+from nextcord.ext import commands
 
 
 class Emojis(commands.Cog, name="emojis"):
     """
     Try out some animated emojis
     """
+
     def __init__(self, bot):
         self.bot = bot
 
     async def on_command_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description=f'Pls give the bot manage message perms to use this command', color=discord.Colour.orange())
+            embed = discord.Embed(
+                description=f'Pls give the bot manage message perms to use this command', color=discord.Colour.orange())
             await ctx.send(embed=embed)
 
     # Adding events

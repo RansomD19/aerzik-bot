@@ -1,5 +1,5 @@
-import discord
-from discord.ext import commands
+import nextcord
+from nextcord.ext import commands
 import datetime
 import asyncio
 import sqlite3
@@ -8,6 +8,7 @@ import os
 from dotenv import load_dotenv
 import json
 import requests
+
 
 load_dotenv()
 WOLF = os.getenv("wolf_api")
@@ -22,9 +23,10 @@ class Utility(commands.Cog, name="utility"):
         print('[BOT]|ONLINE| UTIL |READY')
 
     # commands
+
     @commands.command(aliases=['e'], help='Send an embed to the specified channel')
-    async def embed(self, ctx, channel: discord.TextChannel = None, *, message):
-        embed = discord.Embed(
+    async def embed(self, ctx, channel: nextcord.TextChannel = None, *, message):
+        embed = nextcord.Embed(
             description=f'{message}', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_footer(icon_url=ctx.author.avatar_url,
                          text=f'By:{ctx.author.name}')
@@ -33,17 +35,17 @@ class Utility(commands.Cog, name="utility"):
     @embed.error
     async def embed_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description=f'Pls provide the following inputs {ctx.command.signature}',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls provide the following inputs {ctx.command.signature}',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description=f'Pls provide the following inputs {ctx.command.signature}',
-                                  color=0xCD523C)
+            embed = nextcord.Embed(description=f'Pls provide the following inputs {ctx.command.signature}',
+                                   color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.ChannelNotFound):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Pls make sure that the channel exists in your server', color=0xCD523C)
             await ctx.send(embed=embed)
         else:
@@ -54,7 +56,7 @@ class Utility(commands.Cog, name="utility"):
     @commands.command(aliases=['p'], help='Creates a poll')
     async def poll(self, ctx, length: int, option1: str, option2: str, *, question: str):
         member = ctx.author
-        embed = discord.Embed(
+        embed = nextcord.Embed(
             description=f'1️⃣ {option1} \n\n2️⃣ {option2}\n', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name=f'Question:\n{question} ?')
         embed.set_footer(
@@ -75,7 +77,7 @@ class Utility(commands.Cog, name="utility"):
         # print(op1count)
         # print(op2count)
         m = msg.id
-        embed = discord.Embed(
+        embed = nextcord.Embed(
             description=f'1️⃣ : {option1} ({str(op1count - 1)}) votes\n\n2️⃣ : {option2} ({str(op2count - 1)}) votes',
             color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name='Poll results:')
@@ -88,12 +90,12 @@ class Utility(commands.Cog, name="utility"):
     @poll.error
     async def poll_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Pls make sure that you have provided all inputs\n<length>, <option1>, <option2>, <question>\nEx:\n`x-p 1234 tom jerry Who is better`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description='Pls make sure that you have provided all inputs\n<length>, <option1>, <option2>, <question>\nEx:\n`x-p 1234 tom jerry Who is better`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -103,9 +105,9 @@ class Utility(commands.Cog, name="utility"):
 
     @commands.group(aliases=['n'], help='Notes Command', invoke_without_command=True)
     async def note(self, ctx):
-        embed = discord.Embed(title="Notes", description='**Opn** - `x-note open <no.>`\n'
-                                                         '**New** - `x-note add <text>`\n'
-                                                         '**Del** - `x-note del <no.>`', color=0xCBB2FE)
+        embed = nextcord.Embed(title="Notes", description='**Opn** - `x-note open <no.>`\n'
+                               '**New** - `x-note add <text>`\n'
+                               '**Del** - `x-note del <no.>`', color=0xCBB2FE)
         await ctx.send(embed=embed)
 
     @note.command(aliases=['o'], help="Open a note")
@@ -176,17 +178,17 @@ class Utility(commands.Cog, name="utility"):
     @open.error
     async def open_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Hmm but that note is empty..', color=0xA33B29)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature} \nEx:`x-note open 1`')
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature} \nEx:`x-note open 1`')
             await ctx.send(embed=embed)
         else:
@@ -196,7 +198,7 @@ class Utility(commands.Cog, name="utility"):
     @note.command(aliases=['a'], help='Add a short note that can be later viewed with the note command')
     async def add(self, ctx, *, text):
         # if len(text) > 1000:
-        #     embed = discord.Embed(description=f'Yikes this note can only store `1000 chars` and yours is `{len(text)} chars` long', color=0xA33B29)
+        #     embed = nextcord.Embed(description=f'Yikes this note can only store `1000 chars` and yours is `{len(text)} chars` long', color=0xA33B29)
         #     embed.set_footer(text="You can add images to a note, just copy the 'image address'")
         #     await ctx.send(embed=embed)
         # else:
@@ -282,7 +284,7 @@ class Utility(commands.Cog, name="utility"):
             await ctx.send(f'Added note `10/10`')
 
         else:
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Oof `10/10` notes are full\n Would u like to delete one? Type `x-delnote <number>`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -293,13 +295,13 @@ class Utility(commands.Cog, name="utility"):
     @add.error
     async def add_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature} \nEx:`x-note add https://tenor.com/view/mission-to-mars-mars-server-gif-20889921`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         if isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature}  \nEx:`x-note add https://tenor.com/view/mission-to-mars-mars-server-gif-20889921`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
@@ -339,7 +341,7 @@ class Utility(commands.Cog, name="utility"):
         else:
             if number == 1:
                 if one is None or one == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif one is not None or one != (None,):
@@ -348,7 +350,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `1/10`')
             elif number == 2:
                 if two is None or two == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif two is not None or two != (None,):
@@ -357,7 +359,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `2/10`')
             elif number == 3:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -366,7 +368,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `3/10`')
             elif number == 4:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -375,7 +377,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `4/10`')
             elif number == 5:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -384,7 +386,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `5/10`')
             elif number == 6:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -393,7 +395,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `6/10`')
             elif number == 7:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -402,7 +404,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `7/10`')
             elif number == 8:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -411,7 +413,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `8/10`')
             elif number == 9:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -420,7 +422,7 @@ class Utility(commands.Cog, name="utility"):
                     await ctx.send(f'Deleted note `9/10`')
             elif number == 10:
                 if three is None or three == (None,):
-                    embed = discord.Embed(
+                    embed = nextcord.Embed(
                         description=f'Hmm but that note is empty..', color=0xA33B29)
                     await ctx.send(embed=embed)
                 elif three is not None or three != (None,):
@@ -434,12 +436,12 @@ class Utility(commands.Cog, name="utility"):
     @delete.error
     async def delete_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature} \nEx:`x-note del 1`', color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls make sure that the following inputs are provided {ctx.command.signature} \nEx:`x-note del 1`', color=0xCD523C)
             await ctx.send(embed=embed)
 
@@ -461,19 +463,19 @@ class Utility(commands.Cog, name="utility"):
     # @google.error
     # async def google_error(self, ctx, error):
     #     if isinstance(error, commands.CommandOnCooldown):
-    #         embed = discord.Embed(
+    #         embed = nextcord.Embed(
     #             description=f'Pls wait {ctx.author.name} you are on a %.2fs cooldown' % error.retry_after,
     #             color=0xA33B29)
     #         await ctx.send(embed=embed)
     #
     #     elif isinstance(error, commands.MissingRequiredArgument):
-    #         embed = discord.Embed(description=f'Pls provide an input for <noofsearch> <query>\nEx:`x-gg 1 cat vids`',
-    #                               color=discord.Colour.orange())
+    #         embed = nextcord.Embed(description=f'Pls provide an input for <noofsearch> <query>\nEx:`x-gg 1 cat vids`',
+    #                               color=nextcord.Colour.orange())
     #         await ctx.send(embed=embed)
     #
     #     elif isinstance(error, commands.BadArgument):
-    #         embed = discord.Embed(description=f'Pls provide an input for <noofsearch> <query>\nEx:`x-gg 1 cat vids`',
-    #                               color=discord.Colour.orange())
+    #         embed = nextcord.Embed(description=f'Pls provide an input for <noofsearch> <query>\nEx:`x-gg 1 cat vids`',
+    #                               color=nextcord.Colour.orange())
     #         await ctx.send(embed=embed)
     #
     #     else:
@@ -494,19 +496,19 @@ class Utility(commands.Cog, name="utility"):
     @wolframalpha.error
     async def wolframAlpha_error(self, ctx, error):
         if isinstance(error, commands.CommandInvokeError):
-            embed = discord.Embed(description='Sorry theres no info on the query you requested',
-                                  color=discord.Colour.blurple())
+            embed = nextcord.Embed(description='Sorry theres no info on the query you requested',
+                                   color=nextcord.Colour.blurple())
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandOnCooldown):
-            embed = discord.Embed(
+            embed = nextcord.Embed(
                 description=f'Pls wait {ctx.author.name} you are on a %.2fs cooldown' % error.retry_after,
                 color=0xA33B29)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.MissingRequiredArgument):
-            embed = discord.Embed(description='Pls provide an input for <query>\n Ex:`x-wa hello`',
-                                  color=discord.Colour.orange())
+            embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex:`x-wa hello`',
+                                   color=nextcord.Colour.orange())
             await ctx.send(embed=embed)
 
         else:
@@ -516,15 +518,15 @@ class Utility(commands.Cog, name="utility"):
     @commands.command(aliases=['sinfo'])
     async def serverinfo(self, ctx):
         # Finding online members
-        # onmems = sum(member.status == discord.Status.online and not member.bot for member in ctx.guild.members)
+        # onmems = sum(member.status == nextcord.Status.online and not member.bot for member in ctx.guild.members)
         onmems = sum(member.status ==
-                     discord.Status.online for member in ctx.guild.members)
+                     nextcord.Status.online for member in ctx.guild.members)
         ofmems = sum(member.status ==
-                     discord.Status.offline for member in ctx.guild.members)
+                     nextcord.Status.offline for member in ctx.guild.members)
         dnmems = sum(member.status ==
-                     discord.Status.dnd for member in ctx.guild.members)
+                     nextcord.Status.dnd for member in ctx.guild.members)
         idmems = sum(member.status ==
-                     discord.Status.idle for member in ctx.guild.members)
+                     nextcord.Status.idle for member in ctx.guild.members)
         # Findin no. of bots
         bots = [member for member in ctx.guild.members if member.bot]
         # AEmojis
@@ -541,8 +543,8 @@ class Utility(commands.Cog, name="utility"):
 
         # Main embed
 
-        embed = discord.Embed(title=f'About: {ctx.guild.name}', description=f'`Owned By:{ctx.guild.owner}`',
-                              color=0xCBB2FE)
+        embed = nextcord.Embed(title=f'About: {ctx.guild.name}', description=f'`Owned By:{ctx.guild.owner}`',
+                               color=0xCBB2FE)
         embed.set_thumbnail(url=ctx.guild.icon_url)
         embed.add_field(
             name='Members', value=f'{int(ctx.guild.member_count) - int(len(bots))}')
@@ -561,25 +563,25 @@ class Utility(commands.Cog, name="utility"):
 
     @commands.command(aliases=['sav'], help='Server Avatar')
     async def serverav(self, ctx):
-        embed = discord.Embed(title='Server Avatar', color=0xCBB2FE)
+        embed = nextcord.Embed(title='Server Avatar', color=0xCBB2FE)
         embed.set_image(url=ctx.guild.icon_url)
         await ctx.send(embed=embed)
 
     @commands.command(aliases=['av'], help='Member Avatar')
-    async def memberav(self, ctx, member: discord.Member = None):
+    async def memberav(self, ctx, member: nextcord.Member = None):
         if member is None:
-            embed = discord.Embed(title='Member Avatar', color=0xCBB2FE)
+            embed = nextcord.Embed(title='Member Avatar', color=0xCBB2FE)
             embed.set_image(url=ctx.author.avatar_url)
             await ctx.send(embed=embed)
         else:
-            embed = discord.Embed(title='Member Avatar', color=0xCBB2FE)
+            embed = nextcord.Embed(title='Member Avatar', color=0xCBB2FE)
             embed.set_image(url=member.avatar_url)
             await ctx.send(embed=embed)
 
     @commands.command(aliases=['el'], help='Shows a list of emojis with their ids')
     async def e_list(self, ctx):
-        input = discord.Embed(title='Emoji List',
-                              description="", color=0xCBB2FE)
+        input = nextcord.Embed(title='Emoji List',
+                               description="", color=0xCBB2FE)
         for i in ctx.guild.emojis:
             input.description += f'__**{i.name}**:{i.id}__\n'
         await ctx.send(embed=input)

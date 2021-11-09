@@ -1,5 +1,5 @@
-from discord.ext import commands
-import discord
+from nextcord.ext import commands
+import nextcord
 import sqlite3
 import sys
 import os
@@ -28,37 +28,37 @@ class Owner(commands.Cog, name='owner'):
     #         pass
     #     else:
     #
-    #         dm = discord.DMChannel
+    #         dm = nextcord.DMChannel
     #         guild = self.bot.get_guild(769636946112544810)
     #         member = guild.get_member(payload.user_id)
     #         main_m = await dm.fetch_message(member, id=payload.message_id)
-    #         role = discord.utils.get(guild.roles, id=779467888054108190)
+    #         role = nextcord.utils.get(guild.roles, id=779467888054108190)
     #         # Computer Roles
-    #         js = discord.utils.get(guild.roles, id=785951858773721118)
-    #         py = discord.utils.get(guild.roles, id=785951631770255401)
-    #         ht = discord.utils.get(guild.roles, id=785953529889161216)
-    #         cs = discord.utils.get(guild.roles, id=785954055536771143)
-    #         c = discord.utils.get(guild.roles, id=824801721653133312)
-    #         cb = discord.utils.get(guild.roles, id=824801765987844127)
-    #         dd = discord.utils.get(guild.roles, id=785983080434237442)
+    #         js = nextcord.utils.get(guild.roles, id=785951858773721118)
+    #         py = nextcord.utils.get(guild.roles, id=785951631770255401)
+    #         ht = nextcord.utils.get(guild.roles, id=785953529889161216)
+    #         cs = nextcord.utils.get(guild.roles, id=785954055536771143)
+    #         c = nextcord.utils.get(guild.roles, id=824801721653133312)
+    #         cb = nextcord.utils.get(guild.roles, id=824801765987844127)
+    #         dd = nextcord.utils.get(guild.roles, id=785983080434237442)
     #         # Game Roles
-    #         mine = discord.utils.get(guild.roles, id=824802728751792158)
-    #         tl = discord.utils.get(guild.roles, id=824802732476071936)
-    #         val = discord.utils.get(guild.roles, id=824802736096542720)
-    #         call = discord.utils.get(guild.roles, id=824802738180325427)
-    #         csgo = discord.utils.get(guild.roles, id=824802732257837066)
+    #         mine = nextcord.utils.get(guild.roles, id=824802728751792158)
+    #         tl = nextcord.utils.get(guild.roles, id=824802732476071936)
+    #         val = nextcord.utils.get(guild.roles, id=824802736096542720)
+    #         call = nextcord.utils.get(guild.roles, id=824802738180325427)
+    #         csgo = nextcord.utils.get(guild.roles, id=824802732257837066)
     #
-    #         home = discord.Embed(title='HOME',
+    #         home = nextcord.Embed(title='HOME',
     #                              description='<:community:821890753625587752>Community\n<:gaming:821890779089862687>Gaming\n💻Computer\n',
-    #                              color=discord.Colour.dark_green())  # after this support just adds the role
+    #                              color=nextcord.Colour.dark_green())  # after this support just adds the role
     #         home.set_footer(text='React to get the roles(Support Server)')
-    #         gaming = discord.Embed(title='GAMES',
+    #         gaming = nextcord.Embed(title='GAMES',
     #                                description='<:minecraft:821875692521259068>Minecraft\n<:tlauncher:821875691024023553>Tlauncher\n<:valorant:821875690857168936>Valorant\n<:call:821888322338160640>CallOfDuty\n<:csgo:821875689987899444>CSGO',
-    #                                color=discord.Colour.dark_green())
+    #                                color=nextcord.Colour.dark_green())
     #         gaming.set_footer(text='React to get the roles(Support Server)')
-    #         computer = discord.Embed(title='COMPUTER STUFF',
+    #         computer = nextcord.Embed(title='COMPUTER STUFF',
     #                                  description='<:python:821875691048927283>Python\n<:js:821875691229413466>JavaScript\n<:html:821875690798055435>HTML\n<:css:821875690814308422>CSS\n<:c:821876317988978719>C\n<:cb:821876318266196028>C++\n<:cube:824799764830224414>3d/2d Designing',
-    #                                  color=discord.Colour.dark_green())
+    #                                  color=nextcord.Colour.dark_green())
     #         computer.set_footer(text='React to get the roles(Support Server)')
     #
     #         buttons = ["<:community:821890753625587752>", "<:gaming:821890779089862687>", "💻"]
@@ -138,21 +138,21 @@ class Owner(commands.Cog, name='owner'):
     #     else:
     #         guild = self.bot.get_guild(769636946112544810)
     #         member = guild.get_member(payload.user_id)
-    #         role = discord.utils.get(guild.roles, id=779467888054108190)
+    #         role = nextcord.utils.get(guild.roles, id=779467888054108190)
     #         # Computer Roles
-    #         js = discord.utils.get(guild.roles, id=785951858773721118)
-    #         py = discord.utils.get(guild.roles, id=785951631770255401)
-    #         ht = discord.utils.get(guild.roles, id=785953529889161216)
-    #         cs = discord.utils.get(guild.roles, id=785954055536771143)
-    #         c = discord.utils.get(guild.roles, id=824801721653133312)
-    #         cb = discord.utils.get(guild.roles, id=824801765987844127)
-    #         dd = discord.utils.get(guild.roles, id=785983080434237442)
+    #         js = nextcord.utils.get(guild.roles, id=785951858773721118)
+    #         py = nextcord.utils.get(guild.roles, id=785951631770255401)
+    #         ht = nextcord.utils.get(guild.roles, id=785953529889161216)
+    #         cs = nextcord.utils.get(guild.roles, id=785954055536771143)
+    #         c = nextcord.utils.get(guild.roles, id=824801721653133312)
+    #         cb = nextcord.utils.get(guild.roles, id=824801765987844127)
+    #         dd = nextcord.utils.get(guild.roles, id=785983080434237442)
     #         # Game Roles
-    #         mine = discord.utils.get(guild.roles, id=824802728751792158)
-    #         tl = discord.utils.get(guild.roles, id=824802732476071936)
-    #         val = discord.utils.get(guild.roles, id=824802736096542720)
-    #         call = discord.utils.get(guild.roles, id=824802738180325427)
-    #         csgo = discord.utils.get(guild.roles, id=824802732257837066)
+    #         mine = nextcord.utils.get(guild.roles, id=824802728751792158)
+    #         tl = nextcord.utils.get(guild.roles, id=824802732476071936)
+    #         val = nextcord.utils.get(guild.roles, id=824802736096542720)
+    #         call = nextcord.utils.get(guild.roles, id=824802738180325427)
+    #         csgo = nextcord.utils.get(guild.roles, id=824802732257837066)
     #
     #         if str(payload.emoji) == "<:community:821890753625587752>":
     #             await member.remove_roles(role)
@@ -219,7 +219,7 @@ class Owner(commands.Cog, name='owner'):
     @commands.command(help='To change the playing activity of the bot', hidden=True)
     @commands.has_permissions(administrator=True)
     async def activity(self, ctx, *, activity):
-        await self.bot.change_presence(activity=discord.Game(name=activity))
+        await self.bot.change_presence(activity=nextcord.Game(name=activity))
         await ctx.send(f"Bots activity changed to {activity}")
 
     @commands.command(help='Shuts the bot down', hidden=True)
@@ -234,7 +234,7 @@ class Owner(commands.Cog, name='owner'):
         sum = 0
         for mems in ctx.bot.guilds:
             sum += mems.member_count
-        embed = discord.Embed(title='Bot Status', color=0xD5D6D7)
+        embed = nextcord.Embed(title='Bot Status', color=0xD5D6D7)
         embed.add_field(
             name='Ping:', value=f'`{round(self.bot.latency * 1000, 2)}`')
         embed.add_field(name='Servers:', value=f'`{len(ctx.bot.guilds)}`')
@@ -245,7 +245,7 @@ class Owner(commands.Cog, name='owner'):
     @commands.command(hidden=True, aliases=['res'])
     @commands.is_owner()
     async def restart(self, ctx):
-        message = await ctx.send('pls wait restartin')
+        message = await ctx.send('[BOT]|REBOOTING|')
         restart_program()
 
     # testing events
@@ -264,11 +264,11 @@ class Owner(commands.Cog, name='owner'):
     #     member = ctx.author
     #     guild = self.bot.get_guild(769636946112544810)
     #     welcome = guild.get_channel(769636946581651486)
-    #     verified = discord.utils.get(member.guild.roles, id=824791393603944508)
+    #     verified = nextcord.utils.get(member.guild.roles, id=824791393603944508)
     #
-    #     home = discord.Embed(title='HOME',
+    #     home = nextcord.Embed(title='HOME',
     #                          description='<:community:821890753625587752>Community\n<:gaming:821890779089862687>Gaming\n💻Computer\n',
-    #                          color=discord.Colour.dark_green())  # after this support just adds the role
+    #                          color=nextcord.Colour.dark_green())  # after this support just adds the role
     #     home.set_footer(text='React to get the roles(Support Server)')
     #
     #     buttons = ["<:community:821890753625587752>", "<:gaming:821890779089862687>", "💻"]
@@ -289,9 +289,9 @@ class Owner(commands.Cog, name='owner'):
     #         if dt.datetime.utcnow() - member.created_at < dt.timedelta(days=20):
     #             await member.send('Sorry your account has to be atleast ***20 days old*** to join')
     #         else:
-    #             embed = discord.Embed(title='Server Verification',
+    #             embed = nextcord.Embed(title='Server Verification',
     #                                   description=f'Hello `{member.name}`,\nI\'m {self.bot.user.name} nice to meet you\nHeres your verification code: `{random_str}`\n Pls type it in the `{welcome.name}` channel to verify',
-    #                                   color=discord.Colour.green())
+    #                                   color=nextcord.Colour.green())
     #             await member.send(embed=embed)
     #
     #             await welcome.send('Please type the code sent in your dm... here', delete_after=20)
@@ -317,8 +317,8 @@ class Owner(commands.Cog, name='owner'):
 
     # @commands.command(hidden=True)
     # async def test(self, ctx):
-    #     b = discord.Member
-    #     bruh = len(discord.ContentFilter.all_members)
+    #     b = nextcord.Member
+    #     bruh = len(nextcord.ContentFilter.all_members)
     #
     #     for bot in self.bot.users:
     #         print(self.bot.users)
@@ -362,7 +362,7 @@ class Owner(commands.Cog, name='owner'):
     # @test5.error
     # @commands.is_owner()
     # async def count_error_one(self, ctx, error):
-    #     if isinstance(error, discord.ext.commands.errors.CommandOnCooldown):
+    #     if isinstance(error, nextcord.ext.commands.errors.CommandOnCooldown):
     #         await ctx.send('This command is on a %.2fs cooldown' % error.retry_after, delete_after=1)
 
 
