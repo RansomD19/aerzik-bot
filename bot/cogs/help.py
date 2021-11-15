@@ -18,7 +18,7 @@ class Help(commands.HelpCommand):
                                f'Server](https://discord.gg/n4ZyjDGmKj)\n **Main**\n*`about`*|*`suggest`*|*`support`*',
                                color=0xCBB2FE, timestamp=dt.utcnow())
         # embed.set_author(name=self.context.bot.user,
-        #                  icon_url=self.context.bot.user.avatar_url)
+        #                  icon_url=self.context.bot.user.avatar)
         embed.set_footer(icon_url=self.context.author.avatar,
                          text=f'Called by: {self.context.author}')
         return embed
@@ -107,7 +107,7 @@ class Help(commands.HelpCommand):
 
     async def send_cog_help(self, cog):
         embed = self.embedify(
-            title=cog.qualified_name, description=cog.description or "*No special description*")
+            title=cog.qualified_name.title(), description=cog.description or "*No special description*")
 
         filtered = await self.filter_commands(cog.get_commands())
         if filtered:

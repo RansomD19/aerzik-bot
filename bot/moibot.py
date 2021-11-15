@@ -203,5 +203,5 @@ async def guilds_in(data):
     return guilds
 
 # bot.ipc.start()
-bot.run(TOKEN2)  # test bot
-# bot.run(TOKEN)
+# bot.run(TOKEN2)  # test bot
+bot.run(TOKEN)

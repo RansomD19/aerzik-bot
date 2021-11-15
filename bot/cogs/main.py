@@ -8,6 +8,7 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
     """
     More info on the bot, how to support lastest updates etc.
     """
+    cog_emoji = "🌍"
 
     def __init__(self, bot):
         self.bot = bot

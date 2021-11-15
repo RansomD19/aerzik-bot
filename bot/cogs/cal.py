@@ -8,6 +8,7 @@ class Maths(commands.Cog, name='maths'):
     """
     This is a bot calculator
     """
+    cog_emoji = "🧮"
 
     def __init__(self, bot):
         self.bot = bot

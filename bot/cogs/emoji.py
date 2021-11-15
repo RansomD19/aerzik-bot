@@ -6,6 +6,7 @@ class Emojis(commands.Cog, name="emojis"):
     """
     Try out some animated emojis
     """
+    cog_emoji = "😃"
 
     def __init__(self, bot):
         self.bot = bot

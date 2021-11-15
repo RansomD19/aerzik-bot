@@ -15,6 +15,11 @@ WOLF = os.getenv("wolf_api")
 
 
 class Utility(commands.Cog, name="utility"):
+    """
+    Basic Utility commands for discord
+    """
+    cog_emoji = "⚙"
+
     def __init__(self, bot):
         self.bot = bot
 
@@ -28,7 +33,7 @@ class Utility(commands.Cog, name="utility"):
     async def embed(self, ctx, channel: nextcord.TextChannel = None, *, message):
         embed = nextcord.Embed(
             description=f'{message}', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
-        embed.set_footer(icon_url=ctx.author.avatar_url,
+        embed.set_footer(icon_url=ctx.author.avatar,
                          text=f'By:{ctx.author.name}')
         await channel.send(embed=embed)
 
@@ -60,7 +65,7 @@ class Utility(commands.Cog, name="utility"):
             description=f'1️⃣ {option1} \n\n2️⃣ {option2}\n', color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name=f'Question:\n{question} ?')
         embed.set_footer(
-            text=f'Poll by:{member.name}', icon_url=f'{member.avatar_url}')
+            text=f'Poll by:{member.name}', icon_url=f'{member.avatar}')
         msg = await ctx.send(embed=embed)
         await msg.add_reaction('1️⃣')
         await msg.add_reaction('2️⃣')
@@ -82,7 +87,7 @@ class Utility(commands.Cog, name="utility"):
             color=0xCBB2FE, timestamp=datetime.datetime.utcnow())
         embed.set_author(name='Poll results:')
         embed.set_footer(
-            text=f'Was created by:{str(member.name)}', icon_url=f'{str(member.avatar_url)}')
+            text=f'Was created by:{str(member.name)}', icon_url=f'{str(member.avatar)}')
         await msg.edit(embed=embed)
         await msg.clear_reactions()
         await a.edit(content='`Poll has ended.`')
@@ -571,11 +576,11 @@ class Utility(commands.Cog, name="utility"):
     async def memberav(self, ctx, member: nextcord.Member = None):
         if member is None:
             embed = nextcord.Embed(title='Member Avatar', color=0xCBB2FE)
-            embed.set_image(url=ctx.author.avatar_url)
+            embed.set_image(url=ctx.author.avatar)
             await ctx.send(embed=embed)
         else:
             embed = nextcord.Embed(title='Member Avatar', color=0xCBB2FE)
-            embed.set_image(url=member.avatar_url)
+            embed.set_image(url=member.avatar)
             await ctx.send(embed=embed)
 
     @commands.command(aliases=['el'], help='Shows a list of emojis with their ids')

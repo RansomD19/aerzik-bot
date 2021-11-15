@@ -12,6 +12,7 @@ class Mod(commands.Cog, name='mod'):
     """
     Here you have some commands which are moderation based and can only be viewed and used by mods, admins and the server owner
     """
+    cog_emoji = "🕴"
 
     def __init__(self, bot):
         self.bot = bot
@@ -543,7 +544,7 @@ class Mod(commands.Cog, name='mod'):
     # @commands.command(aliases=['who', 'exist', 'w'])
     # async def whois(self, ctx):
     #     embed = nextcord.Embed(title=f'About:{ctx.author.name}', description=f'id:{ctx.author.id}', color=0xCBB2FE)
-    #     embed.set_thumbnail(url=ctx.author.avatar_url)
+    #     embed.set_thumbnail(url=ctx.author.avatar)
     #     embed.add_field(name='Disc:', value=ctx.author.discriminator)
     #     embed.add_field(name='')
     #     await ctx.send(embed=embed)
