@@ -153,15 +153,15 @@ class Fun(commands.Cog, name="fun"):
             await ctx.message.add_reaction("<:niveadose1959:841748513209188412>")
             await ctx.message.add_reaction("<:th:841748617123594290>")
             await ctx.send(
-                'https://media.nextcordapp.net/attachments/812478997207187526/841743637954953266/Nivea_logo.png')
+                'https://media.discordapp.net/attachments/812478997207187526/841743637954953266/Nivea_logo.png')
             await ctx.send(
-                'https://images-ext-1.nextcordapp.net/external/NhWpYwJ9wJWVNr-fca28I7qeQDWEaJtf0FSLnztH2ak/%3Fid%3DOIP.U4asANztH-3WPeTJzG6KeQHaFj%26pid%3DApi%26P%3D0%26w%3D205%26h%3D155/https/tse4.mm.bing.net/th')
-            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841743851671912458/th.png')
-            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744008094941245/th.png')
+                'https://images-ext-1.discordapp.net/external/NhWpYwJ9wJWVNr-fca28I7qeQDWEaJtf0FSLnztH2ak/%3Fid%3DOIP.U4asANztH-3WPeTJzG6KeQHaFj%26pid%3DApi%26P%3D0%26w%3D205%26h%3D155/https/tse4.mm.bing.net/th')
+            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841743851671912458/th.png')
+            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744008094941245/th.png')
             await ctx.send(
-                'https://media.nextcordapp.net/attachments/812478997207187526/841744322310963200/9db60d269d588562182e864bd420321b.png?width=521&height=396')
-            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744465299636254/th.png')
-            await ctx.send('https://media.nextcordapp.net/attachments/812478997207187526/841744524896501780/th.png')
+                'https://media.discordapp.net/attachments/812478997207187526/841744322310963200/9db60d269d588562182e864bd420321b.png?width=521&height=396')
+            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744465299636254/th.png')
+            await ctx.send('https://media.discordapp.net/attachments/812478997207187526/841744524896501780/th.png')
         elif isinstance(error, commands.NotOwner) and ctx.guild.id == 808583740234137610:
             await ctx.message.add_reaction("<a:dab:841727166031200266>")
             for i in ctx.guild.emojis:
@@ -231,12 +231,12 @@ class Fun(commands.Cog, name="fun"):
                   'https://tse1.mm.bing.net/th?id=OIP.581oPYecUe8f1lewZKKgGwHaHa&pid=Api&P=0&w=300&h=300',
                   'https://tse3.mm.bing.net/th?id=OIP.2I91RIfmwKhys4BBTgZ58QHaHa&pid=Api&P=0&w=300&h=300',
                   'https://tse2.mm.bing.net/th?id=OIP.tiUHWO1Yg7o5y0MD085q-AHaEK&pid=Api&P=0&w=279&h=158',
-                  'https://media.nextcordapp.net/attachments/850005700091838534/850005718953230376/header.png',
-                  'https://media.nextcordapp.net/attachments/850005700091838534/850005969286332447/1634415_1.png?width=432&height=432',
-                  'https://images-ext-2.nextcordapp.net/external/auXPfKaUaebQoHupEmEfujJeOhB3sNW4E3fHFEscJCo/https/thumbs2.redgifs.com/OddballLegitimateHusky-size_restricted.gif',
-                  'https://images-ext-1.nextcordapp.net/external/rf3rXOKfL_uElzCOyEbyiONemKE_ScMmJztRX-c8XlU/https/forum.treeofsavior.com/uploads/default/original/3X/d/2/d23713cc2c4890ff9dcbc3fb124e445915112b87.gif',
-                  'https://images-ext-1.nextcordapp.net/external/ASfnpaxzQdQc_toS0mZRhp_FYEg_wVQzLyLgVlcOw1w/https/i.redd.it/7chplpxr2x311.gif',
-                  'https://images-ext-1.nextcordapp.net/external/wlBm4PvSdgLLNmeYDdIdawDUD8iKum5GnzMH9alPl5M/https/media.tenor.com/images/aefc1e63146ffade991aa78acfa92e81/tenor.gif']
+                  'https://media.discordapp.net/attachments/850005700091838534/850005718953230376/header.png',
+                  'https://media.discordapp.net/attachments/850005700091838534/850005969286332447/1634415_1.png?width=432&height=432',
+                  'https://images-ext-2.discordapp.net/external/auXPfKaUaebQoHupEmEfujJeOhB3sNW4E3fHFEscJCo/https/thumbs2.redgifs.com/OddballLegitimateHusky-size_restricted.gif',
+                  'https://images-ext-1.discordapp.net/external/rf3rXOKfL_uElzCOyEbyiONemKE_ScMmJztRX-c8XlU/https/forum.treeofsavior.com/uploads/default/original/3X/d/2/d23713cc2c4890ff9dcbc3fb124e445915112b87.gif',
+                  'https://images-ext-1.discordapp.net/external/ASfnpaxzQdQc_toS0mZRhp_FYEg_wVQzLyLgVlcOw1w/https/i.redd.it/7chplpxr2x311.gif',
+                  'https://images-ext-1.discordapp.net/external/wlBm4PvSdgLLNmeYDdIdawDUD8iKum5GnzMH9alPl5M/https/media.tenor.com/images/aefc1e63146ffade991aa78acfa92e81/tenor.gif']
 
         await ctx.send(random.choice(F_list))
 

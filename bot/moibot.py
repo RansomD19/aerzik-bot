@@ -125,7 +125,7 @@ async def on_message(message):
 
 status = cycle(['with | a-help | a-abt | a-support | a-suggest |',
                 'Forgot prefix? type \'a-sp <new_prefix>\'',
-                'Need help? Join our server: https://nextcord.gg/n4ZyjDGmKj'])
+                'Need help? Join our server: https://discord.gg/n4ZyjDGmKj'])
 
 
 @tasks.loop(seconds=5)

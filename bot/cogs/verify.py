@@ -144,7 +144,7 @@ class Verify(commands.Cog, name='verify'):
 
         # dm the settings
         embed2 = nextcord.Embed(
-            title="Settings", description=f"[From Message](https://nextcord.com/channels/{ctx.guild.id}/{ctx.channel.id}/{ctx.message.id})\n`x-enigma {alpha} {beta} {gama} <input>`", color=0x122C34)
+            title="Settings", description=f"[From Message](https://discord.com/channels/{ctx.guild.id}/{ctx.channel.id}/{ctx.message.id})\n`x-enigma {alpha} {beta} {gama} <input>`", color=0x122C34)
         embed2.add_field(
             name="Rotors", value=f"Alpha: {alpha}\nBeta: {beta}\nGama: {gama}", inline=True)
         await ctx.author.send(embed=embed2)

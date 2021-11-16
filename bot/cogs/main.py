@@ -25,20 +25,20 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
         page1 = nextcord.Embed(title='How to use the bot?\nx-help',
                                description='Gives a list of all the bot\'s commands', color=0xCBB2FE)
         page1.set_image(
-            url='https://media.nextcordapp.net/attachments/766440117757280306/810213528430182440/unknown.png?width=508&height=418')
+            url='https://media.discordapp.net/attachments/766440117757280306/810213528430182440/unknown.png?width=508&height=418')
         page1.set_footer(text='Page1/3')
 
         page2 = nextcord.Embed(title='x-help Maths', description='You can also get more info on each command',
                                color=0xCBB2FE)
         page2.set_image(
-            url='https://media.nextcordapp.net/attachments/766440117757280306/810214402338586634/unknown.png?width=453&height=432')
+            url='https://media.discordapp.net/attachments/766440117757280306/810214402338586634/unknown.png?width=453&height=432')
         page2.set_footer(text='Page2/3')
 
         # page3 = nextcord.Embed(title='Required Perms', description='We suggest you make role for the bot with the following perms **manage_messages**(*for emojis and the pop command*), **kick_members**(*to kick members using the bot*), **ban_members**(*to ban members using the bot*), and **admin**(*to dm members of the server, lock channels, lock the server*)\n\nNote: make sure that you have the roles given above', color=0xCBB2FE)
         # page3.set_footer(text='Page3/3')
 
         page3 = nextcord.Embed(
-            title='Further Help', description='For further help and bot announcemnts join the [support server](https://nextcord.gg/n4ZyjDGmKj) and if u have a suggestion for the bot type `x-s <suggestion>`', color=0xCBB2FE)
+            title='Further Help', description='For further help and bot announcemnts join the [support server](https://discord.gg/n4ZyjDGmKj) and if u have a suggestion for the bot type `x-s <suggestion>`', color=0xCBB2FE)
         page3.set_footer(text='Page3/3')
 
         about_pages = [page1, page2, page3]
@@ -89,7 +89,7 @@ class Main(commands.Cog, name='main'):   # add name here to change the class nam
         embed = nextcord.Embed(color=0xCBB2FE)
         embed.set_author(name='Help our bot grow!!')
         embed.add_field(name='Links:',
-                        value='-[Invite to Server-admin](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=536267320439&redirect_uri=https%3A%2F%2Faerzik.xyz%2Fcallback&scope=bot%20applications.commands)')
+                        value='-[Invite to Server](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=536267320439&redirect_uri=https%3A%2F%2Faerzik.xyz%2Fcallback&scope=bot%20applications.commands)')
         embed.add_field(name='Vote Here',
                         value='-[Top.gg](https://top.gg/bot/753018536733048853/vote)\n-[Discord Bot List](https://discordbotlist.com/bots/ae/upvote)')
         await ctx.send(embed=embed)
