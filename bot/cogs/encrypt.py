@@ -3,9 +3,9 @@ from nextcord.ext import commands
 from datetime import datetime
 
 
-class Verify(commands.Cog, name='verify'):
+class Encrypt(commands.Cog, name='encrypt'):
     """
-    Any guesses on wuts comin up?
+    A couple commands to encrypt ur **secret** messages
     """
 
     def __init__(self, bot):
@@ -153,19 +153,19 @@ class Verify(commands.Cog, name='verify'):
     async def enigma_error(self, ctx, error):
         if isinstance(error, commands.MissingRequiredArgument):
             embed = nextcord.Embed(
-                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-en 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.BadArgument):
             embed = nextcord.Embed(
-                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-en 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
 
         elif isinstance(error, commands.CommandInvokeError):
             embed = nextcord.Embed(
-                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-e 1 2 3 never gonna give u up`',
+                description=f'Pls make sure that the inputs {ctx.command.signature} are provided\nEx:\n`a-en 1 2 3 never gonna give u up`',
                 color=0xCD523C)
             await ctx.send(embed=embed)
         else:
@@ -174,4 +174,4 @@ class Verify(commands.Cog, name='verify'):
 
 
 def setup(bot):
-    bot.add_cog(Verify(bot))
+    bot.add_cog(Encrypt(bot))

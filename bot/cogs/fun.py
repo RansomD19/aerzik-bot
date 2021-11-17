@@ -16,10 +16,12 @@ import giphy_client
 from giphy_client.rest import ApiException
 from pprint import pprint
 import cogs.enigma as enigma
+import asyncio
 
 load_dotenv()
 WOLF = os.getenv('wolf_api')
 GIF = os.getenv('gif_api')
+CATAPI = os.getenv("catapi")
 
 
 class Fun(commands.Cog, name="fun"):
@@ -326,62 +328,6 @@ class Fun(commands.Cog, name="fun"):
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
-    # @commands.command(aliases=["gi"], help="Search Engine for GIFS")
-    # async def giphy(self, ctx, *, q):
-    #     api_key = GIF
-    #     api_instance = giphy_client.DefaultApi()
-    #     try:
-    #         api_responce = api_instance.gifs_search_get(api_key, q, limit=5, rating='pg')
-    #         lst = list(api_responce.data)
-    #         giff = random.choice(lst)
-    #         await ctx.send(giff.embed_url)
-    #     except ApiException as e:
-    #         channel = self.bot.get_channel(822157424303407114)
-    #         await channel.send(f'```{e}``` at `{datetime.datetime.utcnow()}`')
-    #     except IndexError as e:
-    #         embed = nextcord.Embed(description='No GIF found.',
-    #                               color=nextcord.Colour.blurple())
-    #         embed.set_image(url='https://media.tenor.com/images/a5164274744f647b97486a9b8b8cd66b/tenor.gif')
-    #         embed.set_footer(text='Powered By Giphy')
-    #         await ctx.send(embed=embed)
-
-    # @giphy.error
-    # async def giphy_error(self, ctx, error):
-    #     if isinstance(error, commands.MissingRequiredArgument):
-    #         embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
-    #                               color=0xCD523C)
-    #         await ctx.send(embed=embed)
-    #     elif isinstance(error, commands.BadArgument):
-    #         embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-giphy hello`',
-    #                               color=0xCD523C)
-    #         await ctx.send(embed=embed)
-
-    # @commands.command(aliases=['gi'], help='GIF search engine (Powered by Tenor)')
-    # async def gif(self, ctx, *, search):
-    #     api_instance = giphy_client.DefaultApi()
-    #     api_key = GIF  # str | Giphy API Key.
-    #     q = search  # str | Search query term or prhase.
-    #     # int | The maximum number of records to return. (optional) (default to 25)
-    #     limit = 25
-    #     # int | An optional results offset. Defaults to 0. (optional) (default to 0)
-    #     offset = 0
-    #     rating = 'g'  # str | Filters results by specified rating. (optional)
-    #     # str | Specify default country for regional content; use a 2-letter ISO 639-1 country code. See list of supported languages <a href = \"../language-support\">here</a>. (optional)
-    #     lang = 'en'
-    #     # str | Used to indicate the expected response format. Default is Json. (optional) (default to json)
-    #     fmt = 'json'
-
-    #     try:
-    #         # Search Endpoint
-    #         api_response = api_instance.gifs_search_get(
-    #             api_key, q, limit=limit, offset=offset, rating=rating, lang=lang, fmt=fmt)
-    #         print("sus")
-    #         print(api_response)
-    #         await ctx.send(api_response["data"][0])
-
-    #     except ApiException as e:
-    #         print("Exception when calling DefaultApi->gifs_search_get: %s\n" % e)
-
     @commands.command(aliases=['gi'], help='GIF search engine (Powered by Tenor)')
     async def gif(self, ctx, *, search):
         apikey = GIF
@@ -407,6 +353,40 @@ class Fun(commands.Cog, name="fun"):
             embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex: `x-gif hello`',
                                    color=0xCD523C)
             await ctx.send(embed=embed)
+
+    @commands.group(help="A cat minigame")
+    async def cat(self, ctx):
+        api_key = CATAPI
+        r = requests.get("https://api.thecatapi.com/v1/breeds",
+                         headers={"x-api-key": api_key})
+        embed = nextcord.Embed(color=0xFFD35C)
+        embed.set_image(
+            url="https://media.discordapp.net/attachments/908734776406581270/910049976019726396/download.gif")
+        embed.set_footer(text="Loading Game...")
+        msg = await ctx.send(embed=embed)
+        await asyncio.sleep(2)
+        if r.status_code == 200:
+            # gets the cat from the api
+            cats = json.loads(r.content)
+            # random cat is selected
+            random_cat = cats[random.randint(0, 67)]["image"]["url"]
+            embed2 = nextcord.Embed(
+                title="Name the breed to catch it!!", color=0xFFD35C)
+            # random cat is sent
+            embed2.set_image(url=random_cat)
+            embed2.set_footer(text="Powered by TheCatApi")
+            await msg.edit(embed=embed2)
+
+    @cat.command()
+    async def stop(self, ctx):
+        embed = nextcord.Embed(title="Game has stopped", color=0xCD523C)
+        await ctx.send(embed=embed)
+
+    @cat.command()
+    async def start(self, ctx):
+        embed = nextcord.Embed(title="Game has started!!!",
+                               description="A breed of cat will randomly be sent in this server and the first to get all the breeds wins!!!", color=0x7EE081)
+        await ctx.send(embed=embed)
 
 
 def setup(bot):

@@ -48,7 +48,7 @@ class MyBot(commands.Bot):
 
 async def get_prefix(bot, message):
     try:
-        conn = sqlite3.connect('prefixes.db')
+        conn = sqlite3.connect('moibot.db')
         c = conn.cursor()
 
         c.execute(
@@ -75,7 +75,7 @@ async def get_prefix(bot, message):
                             value=f"{bot.get_user(732749117075226695)}")
             embed.add_field(
                 name="Designers", value=f"{bot.get_user(775653998325792799)}\n{bot.get_user(778571134634819596)}\n{bot.get_user(766974716543762452)}")
-            embed.set_thumbnail(url=f'{bot.user.avatar_url}')
+            embed.set_thumbnail(url=f'{bot.user.avatar}')
             embed.set_footer(text='Type a-help for the commands')
             return commands.when_mentioned(bot, embed)
 
@@ -90,7 +90,7 @@ bot = MyBot(command_prefix=get_prefix, intents=nextcord.Intents.all())
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
 cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.help',
-                  'cogs.owner', 'cogs.verify', 'cogs.utils']
+                  'cogs.owner', 'cogs.encrypt', 'cogs.utils']
 
 if __name__ == '__main__':
     # bot.load_extension("jishaku")  # this is for debugging only
@@ -161,7 +161,7 @@ async def on_guild_join(guild):
                     value=f"{bot.get_user(732749117075226695)}")
     embed.add_field(
         name="Designers", value=f"{bot.get_user(775653998325792799)}\n{bot.get_user(778571134634819596)}\n{bot.get_user(766974716543762452)}")
-    embed.set_thumbnail(url=f'{bot.user.avatar_url}')
+    embed.set_thumbnail(url=f'{bot.user.avatar}')
     embed.set_footer(text='Type a-help for the commands')
     await guild.system_channel.send(embed=embed)
 
@@ -171,7 +171,7 @@ async def on_guild_remove(guild):
     channel = bot.get_channel(822157475209150574)
     await channel.send(f'Now {len(bot.guilds)} servers , {guild.owner} has kiked u from {guild.name}')
 
-    conn = sqlite3.connect("prefixes.db")
+    conn = sqlite3.connect("moibot.db")
 
     c = conn.cursor()
     c.execute(f'SELECT prefix FROM prefixes WHERE serverid = {guild.id}')
@@ -203,5 +203,5 @@ async def guilds_in(data):
     return guilds
 
 # bot.ipc.start()
-# bot.run(TOKEN2)  # test bot
-bot.run(TOKEN)
+bot.run(TOKEN2)  # test bot
+# bot.run(TOKEN)

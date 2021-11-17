@@ -31,11 +31,10 @@ class Mod(commands.Cog, name='mod'):
             member.guild.roles, id=824791393603944508)
         mbr = nextcord.utils.get(member.guild.roles, id=779467888054108190)
 
-        await member.add_roles(verified)
-
         # loop to generate the OTP
 
         if member.guild == guild:
+            await member.add_roles(verified)
             nums = [i for i in range(0, 10)]
             random_str = ''
             for _ in range(6):  # this is a temp var '_' rather than i
@@ -76,7 +75,7 @@ class Mod(commands.Cog, name='mod'):
                 color=0xCD523C)
             await ctx.send(embed=embed)
         else:
-            conn = sqlite3.connect('prefixes.db')
+            conn = sqlite3.connect('moibot.db')
             c = conn.cursor()
             # c.execute("""
             #     CREATE TABLE IF NOT EXISTS prefixes(serverid TEXT, prefix TEXT)
@@ -121,7 +120,7 @@ class Mod(commands.Cog, name='mod'):
     @commands.command(aliases=['dp'], help='Sets the prefix to default')
     @commands.has_permissions(administrator=True)
     async def defprefix(self, ctx):
-        conn = sqlite3.connect("prefixes.db")
+        conn = sqlite3.connect("moibot.db")
         c = conn.cursor()
         c.execute(
             f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
@@ -137,7 +136,7 @@ class Mod(commands.Cog, name='mod'):
 
     @commands.command(help='View ur prefix')
     async def prefix(self, ctx):
-        conn = sqlite3.connect("prefixes.db")
+        conn = sqlite3.connect("moibot.db")
         c = conn.cursor()
         c.execute(
             f"SELECT prefix FROM prefixes WHERE serverid = {ctx.guild.id}")
