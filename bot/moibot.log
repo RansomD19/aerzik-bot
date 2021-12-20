@@ -1,0 +1,6 @@
+2021-12-20 11:48:37,764:INFO:nextcord.client: logging in using static token
+2021-12-20 11:48:39,443:INFO:nextcord.gateway: Shard ID None has sent the IDENTIFY payload.
+2021-12-20 11:48:39,921:INFO:nextcord.gateway: Shard ID None has connected to Gateway: ["gateway-prd-main-gljs",{"micros":77674,"calls":["discord-sessions-green-prd-2-160",{"micros":76823,"calls":["start_session",{"micros":30581,"calls":["api-prd-main-16f2",{"micros":27557,"calls":["get_user",{"micros":3629},"add_authorized_ip",{"micros":1213},"get_guilds",{"micros":4850},"coros_wait",{"micros":2}]}]},"guilds_connect",{"micros":3,"calls":[]},"presence_connect",{"micros":23,"calls":[]}]}]}] (Session ID: a15d4832d48bef5fd6d81c4a492a77f7).
+2021-12-20 14:53:01,666:INFO:nextcord.client: Got a request to RESUME the websocket.
+2021-12-20 14:53:02,901:INFO:nextcord.gateway: Shard ID None has sent the RESUME payload.
+2021-12-20 14:53:03,338:INFO:nextcord.gateway: Shard ID None has successfully RESUMED session a15d4832d48bef5fd6d81c4a492a77f7 under trace ["gateway-prd-main-d28m",{"micros":3259,"calls":["discord-sessions-green-prd-2-160",{"micros":44}]}].

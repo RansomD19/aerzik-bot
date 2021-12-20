@@ -1,6 +1,7 @@
 import nextcord
 from nextcord.ext import commands
 from datetime import datetime
+import modules.enigma as enigma
 
 
 class Encrypt(commands.Cog, name='encrypt'):

@@ -22,6 +22,16 @@ COLOR SCHEME:
 -translations/verify 0x122C34 {gunmetal}
 -cooldown 0xA33B29 {chinese red}
 """
+
+# Starting Loggings
+logger = logging.getLogger('nextcord')
+logger.setLevel(logging.DEBUG)
+handler = logging.FileHandler(
+    filename='moibot.log', encoding='utf-8', mode='w')
+handler.setFormatter(logging.Formatter(
+    '%(asctime)s:%(levelname)s:%(name)s: %(message)s'))
+logger.addHandler(handler)
+
 # load .env file
 load_dotenv()
 TOKEN = os.getenv("dsc_token")
@@ -65,7 +75,7 @@ async def get_prefix(bot, message):
         if prefix is None:
             return commands.when_mentioned_or(*PREFIX)(bot, message)
         elif prefix is not None:
-            PREEFIX = ['a-', 'A-', *prefix]
+            PREEFIX = [*prefix]
             return commands.when_mentioned_or(*PREEFIX)(bot, message)
         else:
             embed = nextcord.Embed(title='Thanks for adding me!!',
@@ -89,7 +99,7 @@ bot = MyBot(command_prefix=get_prefix, intents=nextcord.Intents.all())
 
 # slash = SlashCommand(bot)  # Declares slash commands through the client.
 
-cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.help',
+cog_extentions = ['cogs.main', 'cogs.mod', 'cogs.emoji', 'cogs.cal', 'cogs.fun', 'cogs.thelp',
                   'cogs.owner', 'cogs.encrypt', 'cogs.utils']
 
 if __name__ == '__main__':

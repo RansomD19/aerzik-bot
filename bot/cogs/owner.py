@@ -3,6 +3,8 @@ import nextcord
 import sqlite3
 import sys
 import os
+import json
+import random
 
 
 def restart_program():
@@ -78,9 +80,22 @@ class Owner(commands.Cog, name='owner'):
         message = await ctx.send('[BOT]|REBOOTING|')
         restart_program()
 
-    # testing events
+    @commands.group(hidden=True, invoke_without_command=True)
+    @commands.is_owner()
+    async def update(self, ctx, *, change):
+        with open("json/change.json", "w") as f:
+            data = json.dump(str(change), f)
+        print(data)
+        await ctx.send("Added the update!")
 
-    # testing commands
+    @commands.command(hidden=True)
+    async def thanos(self, ctx):
+        if ctx.author.id == 778571134634819596:
+            res = ["https://tenor.com/view/thanos-winnie-the-pooh-punch-gif-12620826",
+                   "https://tenor.com/view/thanos-gif-21851801"]
+            await ctx.send(random.choice(res))
+        else:
+            await ctx.send("https://tenor.com/view/im-sorry-little-one-im-sorry-sorry-thanos-gif-22851713")
 
 
 def setup(bot):

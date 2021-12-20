@@ -1,174 +1,189 @@
-from typing import Optional, Set
-from nextcord.ext import commands
+from typing import List, Tuple
+
 import nextcord
-import os
-import itertools
-from datetime import datetime as dt
-from dotenv import load_dotenv
-load_dotenv()
-PREFIX = os.getenv("prefix")
-
-# Dropdown cog selector menu
+from nextcord.ext import commands, menus
+import json
 
 
-class HelpDropdown(nextcord.ui.Select):
-    def __init__(self, options: "list[nextcord.SelectOption]"):
-        super().__init__(placeholder="Select Category",
-                         min_values=1, max_values=1, options=options)
+class HelpPageSource(menus.ListPageSource):
+    """Page source for dividing the list of tuples into pages and displaying them in embeds"""
 
-    async def callback(self, interaction: nextcord.Interaction):
-        return await super().callback(interaction)
-
-# Main Help menu class
-
-
-class HelpMenu(nextcord.ui.View):
-    def __init__(self, help_command: "NewHelp", options: "list[nextcord.SelectOption]", *, timeout: Optional[float] = 120.0):
-        super().__init(timeout=timeout)
-        self.add_item(HelpDropdown(options))
+    def __init__(self, help_command: "NewHelpCommand", data: List[Tuple[str, str]]):
         self._help_command = help_command
+        # you can set here how many items to display per page
+        # super().__init__(data, per_page=2)
+        super().__init__(data, per_page=5)
 
-    async def interaction_check(self, interaction: nextcord.Interaction) -> bool:
-        return self._help_command.context.author == interaction.user
+    async def format_page(self, menu: menus.ButtonMenuPages, entries: List[Tuple[str, str]]):
+        """
+        Returns an embed containing the entries for the current page
+        """
+        prefix = self._help_command.context.clean_prefix
+        invoked_with = self._help_command.invoked_with
+        # create embed
+        embed = nextcord.Embed(colour=0xCBB2FE)
 
+        embed.description = (
+            f'`{prefix}{invoked_with} <category_name>` for more info on a category\n'
+            f'`{prefix}{invoked_with} <command_name>` for more info on a command\n'
 
-class Help(commands.HelpCommand):
-    def __init__(self, **options):
-        super().__init__(verify_checks=True, **options)
+        )
 
-    def embedify(self, title: str, description: str) -> nextcord.Embed:
-        """ Returns the default embed used for our help command"""
-        embed = nextcord.Embed(title=title, description=f'{description}\n[Invite To Server](https://discord.com/api/oauth2/authorize?client_id=753018536733048853&permissions=536267320439&redirect_uri=https%3A%2F%2Faerzik.xyz%2Fcallback&scope=bot%20applications.commands)| [Support '
-                               f'Server](https://discord.gg/n4ZyjDGmKj)\n **Main**\n*`about`*|*`suggest`*|*`support`*',
-                               color=0xCBB2FE, timestamp=dt.utcnow())
-        # embed.set_author(name=self.context.bot.user,
-        #                  icon_url=self.context.bot.user.avatar)
-        embed.set_footer(icon_url=self.context.author.avatar,
-                         text=f'Called by: {self.context.author}')
+        # add the entries to the embed
+        for entry in entries:
+            na = "".join(entry[0])
+            va = "".join(entry[1])
+            embed.add_field(name=na,
+                            value=va, inline=False)
+        # set the footer to display the page number
+        embed.set_footer(
+            text=f'Page {menu.current_page + 1}/{self.get_max_pages()}')
         return embed
 
-    def command_not_found(self, string) -> str:
-        return f'Category **{PREFIX}{string}** not found.\n Pls try again..'
 
-    def subcommand_not_found(self, command, string) -> str:
-        ret = f'Command `{self.context.prefix}{command.qualified_name.name}` has no subcommands'
-        if isinstance(command, commands.Group) and len(command.all_commands) > 0:
-            return ret[:-2] + f'named{string}'
+class HelpButtonMenuPages(menus.ButtonMenuPages):
+    """Subclass of ButtonMenuPages to add an interaction_check"""
 
-    @staticmethod
-    def no_category() -> str:
-        return "No Category"
+    def __init__(self, ctx: commands.Context, timeout=60, **kwargs):
+        super().__init__(timeout=timeout, **kwargs)
+        self._ctx = ctx
 
-    def get_opening_note(self) -> str:
-        return f'You can use `{PREFIX}help "category name"` for more info on a category\n' \
-               f'Names with `*` have subcommands within them and can be used with `{PREFIX}help "command_name"`' \
-            # f'Use **`{PREFIX}help "command name"` for more info on a command\n'\
+    async def interaction_check(self, interaction: nextcord.Interaction) -> bool:
+        """Ensure that the user of the button is the one who called the help command"""
+        return self._ctx.author == interaction.user
 
-    @staticmethod
-    def command_or_group(*obj):
+
+class NewHelpCommand(commands.MinimalHelpCommand):
+    """Custom help command override using embeds and button pagination"""
+
+    def get_command_signature(self, command: commands.core.Command):
+        """Retrieves the signature portion of the help page."""
+        return f"{self.context.clean_prefix}{command.qualified_name} {command.signature}"
+
+    async def send_bot_help(self, mapping: dict):
+        """implements bot command help page"""
+        prefix = self.context.clean_prefix
+        invoked_with = self.invoked_with
+        embed = nextcord.Embed(title="Command List", colour=0xCBB2FE)
+        embed.description = (
+            f'`{prefix}{invoked_with} <category_name>` for more info on a category\n'
+            f'`{prefix}{invoked_with} <command_name>` for more info on a command'
+        )
+        # Opening json file
+        with open("json/change.json", "r") as f:
+            data = json.load(f)
+        # Getting Cog name
         names = []
-        for command in obj:
-            if isinstance(command, commands.Group):
-                names.append(f'*{command.name}')
-            else:
-                names.append(f'{command.name}')
-        return names
+        for cog, commands in mapping.items():
+            name = cog.qualified_name.title() if cog is not None else ""
+            names.append(name)
+        cog_names = "\n".join(names)
+        embed.add_field(name="Updates 🖥", value=f"{data}", inline=False)
+        embed.add_field(
+            name="Cogs ⚙", value=f"```{cog_names}```", inline=False)
 
-    def full_command_path(self, command, include_prefix: bool = False):
-        string = f'| {command.qualified_name} | {command.signature}'
+        # TO SEND A MESSAGE
+        await self.get_destination().send(embed=embed)
 
-        if any(command.aliases):
-            string += ' | Aliases: '
-            string += ', '.join(f'|`{alias}`|' for alias in command.aliases)
+        # create a list of tuples for the page source
+        # embed_fields = []
+        # for cog, commands in mapping.items():
+        #     # name = "No Category" if cog is None else cog.qualified_name.title()
+        #     name = cog.qualified_name.title() if cog is not None else ''
+        #     # To get commands
+        #     filtered = await self.filter_commands(commands, sort=True)
+        #     if filtered:
+        #         # \u2002 = en space
+        #         value = "\u2002".join(f"`{prefix}{c.name}`" for c in filtered)
+        #         if cog and cog.description:
+        #             value = f"{cog.description}\n{value}"
+        #         # add (name, value) pair to the list of fields
+        #         embed_fields.append((name, value))
+        #     embed_fields.append(name)
 
-        if include_prefix:
-            string = PREFIX + string
-
-        return string
-
-    async def send_bot_help(self, mapping):
-        emoji = getattr(commands.Cog, "cog_emoji", None)
-        embed = self.embedify(title='**Commmand List**',
-                              description=self.get_opening_note())
-
-        no_category = f'\u200b{self.no_category()}'
-
-        def get_category(command, *, no_cat=no_category):
-            cog = command.cog
-            return cog.qualified_name if cog is not None else no_cat
-
-        # FIRST SORT
-        filtered = await self.filter_commands(self.context.bot.commands, sort=True, key=get_category)
-        for category, cmds in itertools.groupby(filtered, key=get_category):
-            if cmds:
-                # hope = '\u200b | \u200b'.join(self.command_or_group(*cmds))
-                hope = ', '.join(self.command_or_group(*cmds))
-                embed.add_field(
-                    name=f'{emoji} **{category.title()}**', value=f'```| {hope} |```', inline=True)
-
-        await self.context.send(embed=embed)
-        print(mapping)
-
-    # the rest
-
-    async def send_group_help(self, group):
-        embed = self.embedify(title=self.full_command_path(group),
-                              description=group.short_doc or "*No special description*")
-
-        filtered = await self.filter_commands(group.commands, sort=False, key=lambda c: c.name)
-        if filtered:
-            for command in filtered:
-                name = self.full_command_path(command)
-                if isinstance(command, commands.Group):
-                    name = name
-
-                embed.add_field(
-                    name=name, value=f'```{command.help}```' or "*No specified command description.*", inline=False)
-
-        if len(embed.fields) == 0:
-            embed.add_field(name='No commands',
-                            value='This group has no commands?')
-
-        await self.context.send(embed=embed)
+        # create a pagination menu that paginates the fields
+        # pages = HelpButtonMenuPages(
+        #     ctx=self.context,
+        #     source=HelpPageSource(self, embed_fields),
+        #     disable_buttons_after=True
+        # )
+        # await pages.start(self.context)
 
     async def send_cog_help(self, cog: commands.Cog):
-        emoji = getattr(cog, "cog_emoji", None)
-        embed = self.embedify(
-            title=f"{emoji} {cog.qualified_name.title()}", description=cog.description or "*No special description*")
+        """implements cog help page"""
+        embed = nextcord.Embed(
+            title=f"{cog.qualified_name.title()} Commands")
+        if cog.description:
+            embed.description = cog.description
 
-        filtered = await self.filter_commands(cog.get_commands())
-        if filtered:
+        filtered = await self.filter_commands(cog.get_commands(), sort=True)
+        embed_fields = []
+        for command in filtered:
+            name = f"**{self.get_command_signature(command)}**",
+            value = f"```{command.short_doc}```" or "```No desc provided```",
+            embed_fields.append((name, value))
+
+        # embed.set_footer(
+        #     text=f"Use {self.context.clean_prefix}help [command] for more info on a command."
+        # )
+        # TO SEND A MESSAGE
+        # await self.get_destination().send(embed=embed)
+        # TO SEND PAGINATION
+        pages = HelpButtonMenuPages(
+            ctx=self.context,
+            source=HelpPageSource(self, embed_fields),
+            disable_buttons_after=True
+        )
+        await pages.start(self.context)
+
+    async def send_group_help(self, group: commands.Group):
+        """implements group help page and command help page"""
+        embed = nextcord.Embed(
+            title=group.qualified_name.title(), colour=0xCBB2FE)
+        if group.help:
+            embed.description = group.help
+
+        if isinstance(group, commands.Group):
+            filtered = await self.filter_commands(group.commands, sort=True)
             for command in filtered:
-                name = self.full_command_path(command)
-                if isinstance(command, commands.Group):
-                    name = 'Group: ' + name
-
                 embed.add_field(
-                    name=name, value=f'```{command.help}```' or "*No specified command description.*", inline=False)
+                    name=f"**{self.get_command_signature(command)}**",
+                    value=f"```{command.short_doc}```" or "```No desc provided```",
+                    inline=False,
+                )
 
-        await self.context.send(embed=embed)
+        await self.get_destination().send(embed=embed)
 
-    # still wrkin on it
-    async def send_command_help(self, command: commands.Command):
-        emoji = hasattr(command.cog, "cog_emoji", None)
-        return await super().send_command_help(command)
+    # Use the same function as group help for command help
+    async def send_command_help(self, group: commands.Group):
+        embed = nextcord.Embed(title=group.qualified_name, colour=0xCBB2FE)
+        if group.help:
+            embed.description = group.help
 
-    @staticmethod
-    def list_to_string(_list):
-        return ', '.join([obj.name if isinstance(obj, nextcord.Role) else str(obj).replace('_', ' ') for obj in _list])
+        if isinstance(group, commands.Group):
+            filtered = await self.filter_commands(group.commands, sort=True)
+            for command in filtered:
+                embed.add_field(
+                    name=f"**{self.get_command_signature(command)}**",
+                    value=f"```{command.short_doc}```" or "```No desc provided```",
+                    inline=False,
+                )
+
+        await self.get_destination().send(embed=embed)
 
 
-class NewHelp(commands.Cog, name="Help Command"):
-    def __init__(self, bot):
-        self._original_help_command = bot.help_command
-        bot.help_command = Help()
+class HelpCog(commands.Cog, name="Help"):
+    """Displays help information for commands and cogs"""
+
+    def __init__(self, bot: commands.Bot):
+        self.__bot = bot
+        self.__original_help_command = bot.help_command
+        bot.help_command = NewHelpCommand()
         bot.help_command.cog = self
-        bot.get_command('help').hidden = True
-        self.bot = bot
 
     def cog_unload(self):
-        self.bot.help_command = self._original_help_command
+        self.__bot.help_command = self.__original_help_command
 
 
-def setup(bot):
-    bot.add_cog(NewHelp(bot))
+def setup(bot: commands.Bot):
+    bot.add_cog(HelpCog(bot))

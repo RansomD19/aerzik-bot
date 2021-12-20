@@ -2,6 +2,12 @@ import nextcord
 from nextcord.ext import commands
 import math
 import datetime
+import wolframalpha
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+WOLF = os.getenv("wolf_api")
 
 
 class Maths(commands.Cog, name='maths'):
@@ -67,6 +73,39 @@ class Maths(commands.Cog, name='maths'):
             embed = nextcord.Embed(
                 description=f"Pls remember to provide an input for <P> Principle, <R> Rate, <n> Time\n Ex: `x-cy 12 12 12`",
                 color=0xCD523C)
+            await ctx.send(embed=embed)
+
+        else:
+            channel = self.bot.get_channel(822157424303407114)
+            await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
+
+    @commands.command(aliases=['wa'], help='Get help with WolframAlpha')
+    @commands.cooldown(1, 5, commands.BucketType.user)
+    async def wolframalpha(self, ctx, *, query):
+        APP_ID = WOLF
+        client = wolframalpha.Client(APP_ID)
+
+        req = client.query(query)
+        res = next(req.results).text
+
+        await ctx.send(res)
+
+    @wolframalpha.error
+    async def wolframAlpha_error(self, ctx, error):
+        if isinstance(error, commands.CommandInvokeError):
+            embed = nextcord.Embed(description='Sorry theres no info on the query you requested',
+                                   color=nextcord.Colour.blurple())
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.CommandOnCooldown):
+            embed = nextcord.Embed(
+                description=f'Pls wait {ctx.author.name} you are on a %.2fs cooldown' % error.retry_after,
+                color=0xA33B29)
+            await ctx.send(embed=embed)
+
+        elif isinstance(error, commands.MissingRequiredArgument):
+            embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex:`x-wa hello`',
+                                   color=nextcord.Colour.orange())
             await ctx.send(embed=embed)
 
         else:

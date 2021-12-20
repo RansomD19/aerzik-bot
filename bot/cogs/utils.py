@@ -3,15 +3,6 @@ from nextcord.ext import commands
 import datetime
 import asyncio
 import sqlite3
-import wolframalpha
-import os
-from dotenv import load_dotenv
-import json
-import requests
-
-
-load_dotenv()
-WOLF = os.getenv("wolf_api")
 
 
 class Utility(commands.Cog, name="utility"):
@@ -487,39 +478,6 @@ class Utility(commands.Cog, name="utility"):
     #         channel = self.bot.get_channel(822157424303407114)
     #         await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
-    @commands.command(aliases=['wa'], help='Get help with WolframAlpha')
-    @commands.cooldown(1, 5, commands.BucketType.user)
-    async def wolframalpha(self, ctx, *, query):
-        APP_ID = WOLF
-        client = wolframalpha.Client(APP_ID)
-
-        req = client.query(query)
-        res = next(req.results).text
-
-        await ctx.send(res)
-
-    @wolframalpha.error
-    async def wolframAlpha_error(self, ctx, error):
-        if isinstance(error, commands.CommandInvokeError):
-            embed = nextcord.Embed(description='Sorry theres no info on the query you requested',
-                                   color=nextcord.Colour.blurple())
-            await ctx.send(embed=embed)
-
-        elif isinstance(error, commands.CommandOnCooldown):
-            embed = nextcord.Embed(
-                description=f'Pls wait {ctx.author.name} you are on a %.2fs cooldown' % error.retry_after,
-                color=0xA33B29)
-            await ctx.send(embed=embed)
-
-        elif isinstance(error, commands.MissingRequiredArgument):
-            embed = nextcord.Embed(description='Pls provide an input for <query>\n Ex:`x-wa hello`',
-                                   color=nextcord.Colour.orange())
-            await ctx.send(embed=embed)
-
-        else:
-            channel = self.bot.get_channel(822157424303407114)
-            await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
-
     @commands.command(aliases=['sinfo'])
     async def serverinfo(self, ctx):
         # Finding online members
@@ -550,15 +508,17 @@ class Utility(commands.Cog, name="utility"):
 
         embed = nextcord.Embed(title=f'About: {ctx.guild.name}', description=f'`Owned By:{ctx.guild.owner}`',
                                color=0xCBB2FE)
-        embed.set_thumbnail(url=ctx.guild.icon_url)
+        if ctx.guild.icon is None:
+            embed.set_thumbnail(
+                url="https://media.discordapp.net/attachments/912256727636914249/913298244061253642/output-onlineimagetools_2.png?width=395&height=395")
+        else:
+            embed.set_thumbnail(url=ctx.guild.icon)
         embed.add_field(
             name='Members', value=f'{int(ctx.guild.member_count) - int(len(bots))}')
-        embed.add_field(name='Bots:', value=f'{len(bots)}')
+        embed.add_field(name='Bots:', value=f'{len(ctx.guild.bots)}')
         embed.add_field(name='Status:',
                         value=f' <:away:313956277220802560> {idmems}, <:online:313956277808005120> {onmems}, <:offline:313956277237710868> {ofmems}, <:dnd:313956276893646850> {dnmems}')
-        hmm = str(ctx.guild.region)
-        embed.add_field(
-            name='Region:', value=f'{ctx.guild.region} :flag_{hmm[:2]}:')
+
         embed.add_field(name='Roles:', value=f'{len(ctx.guild.roles)}')
         embed.add_field(name='Created At:', value=f'{ctx.guild.created_at}')
 
@@ -569,7 +529,7 @@ class Utility(commands.Cog, name="utility"):
     @commands.command(aliases=['sav'], help='Server Avatar')
     async def serverav(self, ctx):
         embed = nextcord.Embed(title='Server Avatar', color=0xCBB2FE)
-        embed.set_image(url=ctx.guild.icon_url)
+        embed.set_image(url=ctx.guild.icon)
         await ctx.send(embed=embed)
 
     @commands.command(aliases=['av'], help='Member Avatar')

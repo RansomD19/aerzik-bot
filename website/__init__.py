@@ -1,5 +1,3 @@
-
-
 from typing import MutableSequence
 import nextcord
 from nextcord.ext import commands
@@ -53,18 +51,18 @@ async def help():
     return await render_template("help.html")
 
 
-@app.route("/dashboard/")
-@requires_authorization
-async def dashboard():
-    guild_count = await ipc_client.request("guild_count")
-    guilds = await ipc_client.request("guilds_in")
-    user_guilds = await discordd.fetch_guilds()
-    mutual_guilds = []
-    for guild in user_guilds:
-        if guild.id in guilds:
-            mutual_guilds.append(guild)
+# @app.route("/dashboard/")
+# @requires_authorization
+# async def dashboard():
+#     guild_count = await ipc_client.request("guild_count")
+#     guilds = await ipc_client.request("guilds_in")
+#     user_guilds = await discordd.fetch_guilds()
+#     mutual_guilds = []
+#     for guild in user_guilds:
+#         if guild.id in guilds:
+#             mutual_guilds.append(guild)
 
-    return await render_template("dash.html", guild_count=guild_count, matching=mutual_guilds)
+#     return await render_template("dash.html", guild_count=guild_count, matching=mutual_guilds)
 
 
 @app.route("/login/")
@@ -77,7 +75,7 @@ async def logout():
     logged = False
     discordd.revoke()
 
-    return redirect(url_for(".home"))
+    return redirect(url_for(".home"), logged=logged)
 
 
 @app.route("/me/")
@@ -91,8 +89,9 @@ async def me():
 async def callback():
     await discordd.callback()
     try:
-        return redirect(url_for(".dashboard"))
         logged = True
+        return redirect(url_for(".dashboard"), logged=logged)
+
     except:
         return redirect(url_for(".login"))
 
@@ -105,4 +104,4 @@ async def redirect_unauthorized(e):
 
 if __name__ == '__main__':
     # app.run(host="0.0.0.0", port=PORT, debug=True)
-    app.run(debug=True, port="8000")
+    app.run(debug=True)
