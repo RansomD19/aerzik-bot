@@ -48,7 +48,11 @@ class Utility(commands.Cog, name="utility"):
             channel = self.bot.get_channel(822157424303407114)
             await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
+    @commands.command(aliases=["fc"], help="Get help with French Verbs")
+    async def frenchconj(self, ctx):
+        await ctx.send("hahahah heres ur conj")
     # polls system
+
     @commands.command(aliases=['p'], help='Creates a poll')
     async def poll(self, ctx, length: int, option1: str, option2: str, *, question: str):
         member = ctx.author

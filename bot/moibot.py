@@ -43,14 +43,15 @@ PREFIX = ['a-', 'A-']
 class MyBot(commands.Bot):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.ipc = ipc.Server(self, secret_key="youshallnotpass")
+        self.ipc = ipc.Server(
+            self, secret_key="youshallnotpass")  # use multicast_port=
+
+    async def on_ipc_ready(self):
+        print("[IPC]|ONLINE|")
 
     async def on_ready(self):
         change_status.start()
         print(f"[BOT]|ONLINE|{nextcord.__version__}")
-
-    async def on_ipc_ready(self):
-        print("[IPC]|ONLINE|")
 
     async def on_ipc_error(self, endpoint, error):
         print(endpoint, "raised", error)
@@ -212,6 +213,22 @@ async def guilds_in(data):
         guilds.append(guild.id)
     return guilds
 
-# bot.ipc.start()
-bot.run(TOKEN2)  # test bot
-# bot.run(TOKEN)
+
+@bot.command(name='her')
+async def guild_icon(ctx):
+    guilds = []
+    for guild in bot.guilds:
+        if guild.icon is None:
+            print("this was passes")
+            pass
+
+        else:
+            print(guild.icon)
+            guilds.append(guild.icon)
+
+    await ctx.send(guilds)
+
+if __name__ == "__main__":
+    bot.ipc.start()  # start the IPC Server
+    bot.run(TOKEN2)  # test bot
+    # bot.run(TOKEN)  # real bot
