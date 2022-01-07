@@ -571,8 +571,8 @@ class Fun(commands.Cog, name="fun"):
             # gets the cat from the api
             cats = json.loads(r.content)
             # random cat is selected
-            # num_gen = random.randint(0, 66)
-            num_gen = 66
+            num_gen = random.randint(0, 66)
+            # num_gen = 66 #for testing only
             rand_num = num_gen
             random_cat = cats[rand_num]["image"]["url"]
             embed2 = nextcord.Embed(
