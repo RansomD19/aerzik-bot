@@ -17,6 +17,7 @@ from giphy_client.rest import ApiException
 import asyncio
 import sqlite3
 import itertools
+import ast
 
 load_dotenv()
 WOLF = os.getenv("wolf_api")
@@ -71,7 +72,8 @@ class MyCatList(menus.ListPageSource):
             ),
             colour=0xFFD35C,
         )
-        embed.set_footer(text=f"Page {menu.current_page + 1}/{self.get_max_pages()}")
+        embed.set_footer(
+            text=f"Page {menu.current_page + 1}/{self.get_max_pages()}")
         return embed
 
 
@@ -99,12 +101,141 @@ class Fun(commands.Cog, name="fun"):
 
     @commands.Cog.listener()
     async def on_ready(self):
+        self.cat_game.start()
         print("[BOT]|ONLINE|  FUN |READY")
 
-    # @commands.Cog.listener()
-    # async def on_raw_reaction_add(self, payload):
-    #     message = await self.bot.get_channel(payload.channel_id).fetch_message(payload.message_id)
-    #     reactions = len(message.reactions)
+    # baground tasks
+    # Cat Game
+    @tasks.loop(hours=1)
+    async def cat_game(self):
+        guild = self.bot.get_guild(806436895122260011)
+        rand_channel_gen = random.choice(guild.text_channels)
+        conn = sqlite3.connect("moibot.db")
+        c = conn.cursor()
+        api_key = CATAPI
+        headers = {"x-api-key": api_key}
+        r = requests.get(
+            "https://api.thecatapi.com/v1/breeds", headers=headers)
+        # embed = nextcord.Embed(color=0xFFD35C)
+        # embed.set_image(
+        #     url="https://media.discordapp.net/attachments/908734776406581270/910049976019726396/download.gif"
+        # )
+        # embed.set_footer(text="Loading Game...")
+
+        await asyncio.sleep(2)
+        if r.status_code == 200:
+            # gets the cat from the api
+            cats = json.loads(r.content)
+            # random cat is selected
+            num_gen = random.randint(0, 66)
+            # num_gen = random.choice([0, 66])
+            # num_gen = 66 #for testing only
+            rand_num = num_gen
+            random_cat = cats[rand_num]["image"]["url"]
+            embed2 = nextcord.Embed(
+                title="Name the breed to catch it!!", color=0xFFD35C)
+            # random cat is sent
+            embed2.set_image(url=random_cat)
+            embed2.set_footer(text="Powered by TheCatApi")
+            msg2 = await rand_channel_gen.send(embed=embed2)
+
+            # to get the name of the cat and check
+            random_cat_name = cats[rand_num]["name"]
+            print(random_cat_name)
+            try:
+                cat_check = await self.bot.wait_for("message", timeout=30)
+            except asyncio.TimeoutError:
+                embed = nextcord.Embed(
+                    title="You took to long!!! Better luck nxt time", color=0xCD523C
+                )
+                await msg2.edit(embed=embed)
+            else:
+                if cat_check.content.lower() == random_cat_name.lower():
+
+                    c.execute(
+                        f'SELECT userid FROM cat_game_data WHERE userid="{cat_check.author.id}"'
+                    )
+                    user_exists = c.fetchone()
+
+                    # Gets the list of cats
+                    c.execute(
+                        f"SELECT cats_owned FROM cat_game_data WHERE userid = {cat_check.author.id}"
+                    )
+                    cat_exists = c.fetchone()
+                    # Gets the total points for the cats
+                    c.execute(
+                        f"SELECT points FROM cat_game_data WHERE userid = {cat_check.author.id}"
+                    )
+                    cat_points = c.fetchone()
+
+                    # # the sqlite3 output is a tuple in list here it is conv to just list
+                    # list_conv = (
+                    #     list(itertools.chain(cat_exists))
+                    #     if cat_exists is not None
+                    #     else None
+                    # )
+                    all_cats = ast.literal_eval(*cat_exists)
+                    # The logic
+                    if cat_exists is None or random_cat_name not in all_cats:
+                        if user_exists is None:
+                            # Creates a list of cats
+                            total_cats = []
+                            total_cats.append(random_cat_name)
+                            data = f"INSERT INTO cat_game_data(user, userid, serverid, cats_owned, points) VALUES(?,?,?,?,?)"
+                            val = (
+                                str(cat_check.author),
+                                int(cat_check.author.id),
+                                int(cat_check.guild.id),
+                                str(total_cats),
+                                int(rand_num + 10),
+                            )
+                            c.execute(data, val)
+
+                            embed = nextcord.Embed(
+                                title="Your very first CATCH!!",
+                                description=f"Points:{rand_num + 10} {cat_check.author.mention} caught {random_cat_name}",
+                                color=0x7EE081,
+                            )
+                            await msg2.edit(embed=embed)
+                        elif user_exists is not None:
+                            all_cats = ast.literal_eval(*cat_exists)
+
+                            all_cats.append(random_cat_name)
+                            # converting a tuple to integer
+                            int_conv = int("".join(map(str, cat_points)))
+                            data = "UPDATE cat_game_data SET cats_owned = ?, points = ? WHERE userid = ?"
+                            val = (
+                                str(all_cats),
+                                int(int_conv + rand_num + 10),
+                                int(cat_check.author.id),
+                            )
+                            c.execute(data, val)
+
+                            embed = nextcord.Embed(
+                                title="Ayyy!",
+                                description=f"Points:{rand_num + 10} {cat_check.author.mention} caught {random_cat_name}",
+                                color=0x7EE081,
+                            )
+                            await msg2.edit(embed=embed)
+                    elif random_cat_name in all_cats:
+                        embed = nextcord.Embed(
+                            title="Hey you cant do that!!!",
+                            description="You already have this cat in ur inventory",
+                            color=0xCD523C,
+                        )
+                        embed.set_image(
+                            url="https://media.tenor.com/images/6443ea0ff16d4d82d6c66596c118ebe5/tenor.gif"
+                        )
+                        await msg2.edit(embed=embed)
+
+                    conn.commit()
+                else:
+                    embed = nextcord.Embed(
+                        title="Yikes!!! you failed to catch it", color=0xCD523C
+                    )
+                    await rand_channel_gen.send(embed=embed)
+
+        conn.close()
 
     # commands
     @commands.command(help="Sends a RIP ascii art")
@@ -222,14 +353,16 @@ class Fun(commands.Cog, name="fun"):
             await ctx.send("Ello risbaba:D")
             await ctx.message.add_reaction("<a:dab:841727166031200266>")
         elif (
-            isinstance(error, commands.NotOwner) and ctx.author.id == 733746318547222638
+            isinstance(
+                error, commands.NotOwner) and ctx.author.id == 733746318547222638
         ):
             await ctx.send(
                 "Happy Bday:D\nhttp://bestanimations.com/Earth&Space/Earth/earth-spinning-rotating-animation-31.gif"
             )
             await ctx.message.add_reaction("<a:dab:841727166031200266>")
         elif (
-            isinstance(error, commands.NotOwner) and ctx.author.id == 842093573935202305
+            isinstance(
+                error, commands.NotOwner) and ctx.author.id == 842093573935202305
         ):
             await ctx.message.add_reaction("<:lmao:841748507361673296>")
             await ctx.message.add_reaction("<:th3:841748509589635102>")
@@ -262,7 +395,8 @@ class Fun(commands.Cog, name="fun"):
                 "https://media.discordapp.net/attachments/812478997207187526/841744524896501780/th.png"
             )
         elif (
-            isinstance(error, commands.NotOwner) and ctx.guild.id == 808583740234137610
+            isinstance(
+                error, commands.NotOwner) and ctx.guild.id == 808583740234137610
         ):
             await ctx.message.add_reaction("<a:dab:841727166031200266>")
             for i in ctx.guild.emojis:
@@ -457,7 +591,8 @@ class Fun(commands.Cog, name="fun"):
         lmt = 3
 
         r = requests.get(
-            "https://g.tenor.com/v1/search?q=%s&key=%s&limit=%s" % (search, apikey, lmt)
+            "https://g.tenor.com/v1/search?q=%s&key=%s&limit=%s" % (
+                search, apikey, lmt)
         )
 
         if r.status_code == 200:
@@ -485,7 +620,7 @@ class Fun(commands.Cog, name="fun"):
     @commands.group(help="A cat minigame", invoke_without_command=True)
     async def cat(self, ctx):
         await ctx.reply(
-            "This game is still under Beta testing use `a-help cat` for more info"
+            "This game is still under Beta testing use `a-help cat` for more info\n `a-suggest <suggestion>` if u find a bug"
         )
 
     # @cat.error()
@@ -493,7 +628,7 @@ class Fun(commands.Cog, name="fun"):
     #     channel = self.bot.get_channel(822157424303407114)
     #     await channel.send(f'```{error}``` at `{datetime.datetime.utcnow()}`')
 
-    @cat.command(help="Adds the cat minigame to your server")
+    @cat.command(help="Adds the cat minigame to your server(Doesnt wrk atm)")
     @commands.has_permissions(administrator=True)
     async def add(self, ctx):
         conn = sqlite3.connect()
@@ -527,10 +662,10 @@ class Fun(commands.Cog, name="fun"):
         c = conn.cursor()
         c.execute(
             f"""
-        SELECT "{ctx.author.id}" FROM cat_game
+        SELECT cats_owned FROM cat_game_data WHERE userid = {ctx.author.id}
         """
         )
-        cats = c.fetchall()
+        cats = c.fetchone()
         # the sqlite3       output is a tuple in list here it is conv to just list
         list_conv = list(itertools.chain(*cats))
         # the final cat list
@@ -552,144 +687,145 @@ class Fun(commands.Cog, name="fun"):
         embed.add_field(name="Total Number", value=len(cats_inv))
         await ctx.send(embed=embed)
 
-    @cat.command(help="To Try out the game(this will soon be automated)")
-    async def game(self, ctx):
-        conn = sqlite3.connect("moibot.db")
-        c = conn.cursor()
+    # @cat.command(help="To Try out the game(this will soon be automated)")
+    # async def game(self, ctx):
+    #     conn = sqlite3.connect("moibot.db")
+    #     c = conn.cursor()
 
-        api_key = CATAPI
-        headers = {"x-api-key": api_key}
-        r = requests.get("https://api.thecatapi.com/v1/breeds", headers=headers)
-        embed = nextcord.Embed(color=0xFFD35C)
-        embed.set_image(
-            url="https://media.discordapp.net/attachments/908734776406581270/910049976019726396/download.gif"
-        )
-        embed.set_footer(text="Loading Game...")
-        msg = await ctx.send(embed=embed)
-        await asyncio.sleep(2)
-        if r.status_code == 200:
-            # gets the cat from the api
-            cats = json.loads(r.content)
-            # random cat is selected
-            num_gen = random.randint(0, 66)
-            # num_gen = 66 #for testing only
-            rand_num = num_gen
-            random_cat = cats[rand_num]["image"]["url"]
-            embed2 = nextcord.Embed(
-                title="Name the breed to catch it!!", color=0xFFD35C
-            )
-            # random cat is sent
-            embed2.set_image(url=random_cat)
-            embed2.set_footer(text="Powered by TheCatApi")
-            msg2 = await msg.edit(embed=embed2)
+    #     api_key = CATAPI
+    #     headers = {"x-api-key": api_key}
+    #     r = requests.get(
+    #         "https://api.thecatapi.com/v1/breeds", headers=headers)
+    #     embed = nextcord.Embed(color=0xFFD35C)
+    #     embed.set_image(
+    #         url="https://media.discordapp.net/attachments/908734776406581270/910049976019726396/download.gif"
+    #     )
+    #     embed.set_footer(text="Loading Game...")
+    #     msg = await ctx.send(embed=embed)
+    #     await asyncio.sleep(2)
+    #     if r.status_code == 200:
+    #         # gets the cat from the api
+    #         cats = json.loads(r.content)
+    #         # random cat is selected
+    #         num_gen = random.randint(0, 66)
+    #         # num_gen = 66 #for testing only
+    #         rand_num = num_gen
+    #         random_cat = cats[rand_num]["image"]["url"]
+    #         embed2 = nextcord.Embed(
+    #             title="Name the breed to catch it!!", color=0xFFD35C
+    #         )
+    #         # random cat is sent
+    #         embed2.set_image(url=random_cat)
+    #         embed2.set_footer(text="Powered by TheCatApi")
+    #         msg2 = await msg.edit(embed=embed2)
 
-            # to get the name of the cat and check
-            random_cat_name = cats[rand_num]["name"]
-            try:
-                cat_check = await self.bot.wait_for("message", timeout=30)
-            except asyncio.TimeoutError:
-                embed = nextcord.Embed(
-                    title="You took to long!!! Better luck nxt time", color=0xCD523C
-                )
-                await msg2.edit(embed=embed)
-            else:
-                if cat_check.content.lower() == random_cat_name.lower():
-                    try:
-                        # c.execute(
-                        #     f"PRAGMA table_info ('cat_game')")
+    #         # to get the name of the cat and check
+    #         random_cat_name = cats[rand_num]["name"]
+    #         try:
+    #             cat_check = await self.bot.wait_for("message", timeout=30)
+    #         except asyncio.TimeoutError:
+    #             embed = nextcord.Embed(
+    #                 title="You took to long!!! Better luck nxt time", color=0xCD523C
+    #             )
+    #             await msg2.edit(embed=embed)
+    #         else:
+    #             if cat_check.content.lower() == random_cat_name.lower():
+    #                 try:
+    #                     # c.execute(
+    #                     #     f"PRAGMA table_info ('cat_game')")
 
-                        c.execute(
-                            f'SELECT "{cat_check.author.id}" FROM cat_game WHERE "{cat_check.author.id}"="{random_cat_name}"'
-                        )
-                        cat_exists = c.fetchone()
-                        if cat_exists is None:
-                            data = f'UPDATE cat_game SET "{cat_check.author.id}" = ? WHERE cat_id = {rand_num + 1} '
-                            val = (random_cat_name,)
-                            c.execute(data, val)
-                            embed = nextcord.Embed(
-                                title="Ayyy!",
-                                description=f"{cat_check.author.mention} caught {random_cat_name}",
-                                color=0x7EE081,
-                            )
-                            await msg2.edit(embed=embed)
-                        elif cat_exists is not None:
-                            embed = nextcord.Embed(
-                                title="Hey you cant do that!!!",
-                                description="You already have this cat in ur inventory",
-                                color=0xCD523C,
-                            )
-                            embed.set_image(
-                                url="https://media.tenor.com/images/6443ea0ff16d4d82d6c66596c118ebe5/tenor.gif"
-                            )
-                            await msg2.edit(embed=embed)
+    #                     c.execute(
+    #                         f'SELECT "{cat_check.author.id}" FROM cat_game WHERE "{cat_check.author.id}"="{random_cat_name}"'
+    #                     )
+    #                     cat_exists = c.fetchone()
+    #                     if cat_exists is None:
+    #                         data = f'UPDATE cat_game SET "{cat_check.author.id}" = ? WHERE cat_id = {rand_num + 1} '
+    #                         val = (random_cat_name,)
+    #                         c.execute(data, val)
+    #                         embed = nextcord.Embed(
+    #                             title="Ayyy!",
+    #                             description=f"{cat_check.author.mention} caught {random_cat_name}",
+    #                             color=0x7EE081,
+    #                         )
+    #                         await msg2.edit(embed=embed)
+    #                     elif cat_exists is not None:
+    #                         embed = nextcord.Embed(
+    #                             title="Hey you cant do that!!!",
+    #                             description="You already have this cat in ur inventory",
+    #                             color=0xCD523C,
+    #                         )
+    #                         embed.set_image(
+    #                             url="https://media.tenor.com/images/6443ea0ff16d4d82d6c66596c118ebe5/tenor.gif"
+    #                         )
+    #                         await msg2.edit(embed=embed)
 
-                    except OperationalError:
-                        print("opercational error")
-                        c.execute(
-                            # f"ALTER TABLE cat_game ADD COLUMN {cat_check.author.id}")
-                            f'ALTER TABLE cat_game ADD COLUMN "{cat_check.author.id}" TEXT'
-                        )
-                        await asyncio.sleep(1)
-                        # in data the cat value is added and since list starts with 0 the id is added by 1 to get it right
-                        data = f"""
-                                INSERT INTO cat_game("{cat_check.author.id}") 
-                                VALUES(?)
-                                """
-                        val = (str(random_cat_name),)
-                        c.execute(data, val)
+    #                 except OperationalError:
+    #                     print("opercational error")
+    #                     c.execute(
+    #                         # f"ALTER TABLE cat_game ADD COLUMN {cat_check.author.id}")
+    #                         f'ALTER TABLE cat_game ADD COLUMN "{cat_check.author.id}" TEXT'
+    #                     )
+    #                     await asyncio.sleep(1)
+    #                     # in data the cat value is added and since list starts with 0 the id is added by 1 to get it right
+    #                     data = f"""
+    #                             INSERT INTO cat_game("{cat_check.author.id}")
+    #                             VALUES(?)
+    #                             """
+    #                     val = (str(random_cat_name),)
+    #                     c.execute(data, val)
 
-                        embed = nextcord.Embed(
-                            title="Ayyy!",
-                            description=f"{cat_check.author.mention} caught {random_cat_name}",
-                            color=0x7EE081,
-                        )
-                        await msg2.edit(embed=embed)
+    #                     embed = nextcord.Embed(
+    #                         title="Ayyy!",
+    #                         description=f"{cat_check.author.mention} caught {random_cat_name}",
+    #                         color=0x7EE081,
+    #                     )
+    #                     await msg2.edit(embed=embed)
 
-                    # # if their id is a column then
-                    # elif str(cat_check.author.id) not in userid:
-                    #     c.execute(
-                    #         f'SELECT "{cat_check.author.id}" FROM cat_game WHERE "{cat_check.author.id}"="{random_cat_name}"')
-                    #     cat_exists = c.fetchone()
-                    #     if cat_exists is None:
-                    #         data = (
-                    #             f'UPDATE cat_game SET "{cat_check.author.id}" = ?')
-                    #         val = (random_cat_name,)
-                    #         c.execute(data, val)
-                    #         embed = nextcord.Embed(
-                    #             title="Ayyy!", description=f"{cat_check.author.mention} caught {random_cat_name}", color=0x7EE081)
-                    #         await msg2.edit(embed=embed)
-                    #     elif cat_exists is not None:
-                    #         embed = nextcord.Embed(
-                    #             title="Hey you cant do that!!!", description="You already have this cat in ur inventory", color=0xCD523C)
-                    #         embed.set_image(
-                    #             url="https://media.tenor.com/images/6443ea0ff16d4d82d6c66596c118ebe5/tenor.gif")
-                    #         await ctx.send(embed=embed)
-                    conn.commit()
-                else:
-                    embed = nextcord.Embed(
-                        title="Yikes!!! you failed to catch it", color=0xCD523C
-                    )
-                    await ctx.send(embed=embed)
+    #                 # # if their id is a column then
+    #                 # elif str(cat_check.author.id) not in userid:
+    #                 #     c.execute(
+    #                 #         f'SELECT "{cat_check.author.id}" FROM cat_game WHERE "{cat_check.author.id}"="{random_cat_name}"')
+    #                 #     cat_exists = c.fetchone()
+    #                 #     if cat_exists is None:
+    #                 #         data = (
+    #                 #             f'UPDATE cat_game SET "{cat_check.author.id}" = ?')
+    #                 #         val = (random_cat_name,)
+    #                 #         c.execute(data, val)
+    #                 #         embed = nextcord.Embed(
+    #                 #             title="Ayyy!", description=f"{cat_check.author.mention} caught {random_cat_name}", color=0x7EE081)
+    #                 #         await msg2.edit(embed=embed)
+    #                 #     elif cat_exists is not None:
+    #                 #         embed = nextcord.Embed(
+    #                 #             title="Hey you cant do that!!!", description="You already have this cat in ur inventory", color=0xCD523C)
+    #                 #         embed.set_image(
+    #                 #             url="https://media.tenor.com/images/6443ea0ff16d4d82d6c66596c118ebe5/tenor.gif")
+    #                 #         await ctx.send(embed=embed)
+    #                 conn.commit()
+    #             else:
+    #                 embed = nextcord.Embed(
+    #                     title="Yikes!!! you failed to catch it", color=0xCD523C
+    #                 )
+    #                 await ctx.send(embed=embed)
 
-        # Updating the cat count
-        conn = sqlite3.connect("moibot.db")
-        c = conn.cursor()
-        c.execute(
-            f"""
-        SELECT "{ctx.author.id}" FROM cat_game
-        """
-        )
-        cats = c.fetchall()
-        # the sqlite3 output is a tuple in list here it is conv to just list
-        list_conv = list(itertools.chain(*cats))
-        # the final cat list
-        cats_inv = []
-        for i in list_conv:
-            if i == None:
-                pass
-            else:
-                cats_inv.append(i)
-        conn.close()
+    #     # Updating the cat count
+    #     conn = sqlite3.connect("moibot.db")
+    #     c = conn.cursor()
+    #     c.execute(
+    #         f"""
+    #     SELECT "{ctx.author.id}" FROM cat_game
+    #     """
+    #     )
+    #     cats = c.fetchall()
+    #     # the sqlite3 output is a tuple in list here it is conv to just list
+    #     list_conv = list(itertools.chain(*cats))
+    #     # the final cat list
+    #     cats_inv = []
+    #     for i in list_conv:
+    #         if i == None:
+    #             pass
+    #         else:
+    #             cats_inv.append(i)
+    #     conn.close()
 
     @cat.command(
         name="list", aliases=["li"], help="Learn more about the cat breeds in this game"
@@ -702,7 +838,8 @@ class Fun(commands.Cog, name="fun"):
 
         for i in range(0, 67):
             try:
-                cat_list.append(f'[{data[i]["name"]}]({data[i]["wikipedia_url"]})')
+                cat_list.append(
+                    f'[{data[i]["name"]}]({data[i]["wikipedia_url"]})')
             except KeyError:
                 cat_list.append(f'{data[i]["name"]}')
 
