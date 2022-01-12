@@ -127,8 +127,8 @@ class Fun(commands.Cog, name="fun"):
             # gets the cat from the api
             cats = json.loads(r.content)
             # random cat is selected
-            num_gen = random.randint(0, 66)
-            # num_gen = random.choice([0, 66])
+            # num_gen = random.randint(0, 66)
+            num_gen = random.choice([0, 66])
             # num_gen = 66 #for testing only
             rand_num = num_gen
             random_cat = cats[rand_num]["image"]["url"]
@@ -141,9 +141,10 @@ class Fun(commands.Cog, name="fun"):
 
             # to get the name of the cat and check
             random_cat_name = cats[rand_num]["name"]
-            print(random_cat_name)
             try:
-                cat_check = await self.bot.wait_for("message", timeout=30)
+                def check(m):
+                    return m.channel.id == rand_channel_gen.id
+                cat_check = await self.bot.wait_for("message", check=check, timeout=30)
             except asyncio.TimeoutError:
                 embed = nextcord.Embed(
                     title="You took to long!!! Better luck nxt time", color=0xCD523C
