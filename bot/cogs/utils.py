@@ -112,7 +112,7 @@ class Utility(commands.Cog, name="utility"):
 
     @note.command(aliases=['o'], help="Open a note")
     async def open(self, ctx, number: int):
-        conn = sqlite3.connect('notes.db')
+        conn = sqlite3.connect('moibot.db')
         c = conn.cursor()
         # To Add Notes And NEw Users
         c.execute(f"SELECT id FROM note WHERE id = {ctx.author.id}")
@@ -202,7 +202,7 @@ class Utility(commands.Cog, name="utility"):
         #     embed.set_footer(text="You can add images to a note, just copy the 'image address'")
         #     await ctx.send(embed=embed)
         # else:
-        conn = sqlite3.connect('notes.db')
+        conn = sqlite3.connect('moibot.db')
         c = conn.cursor()
         c.execute(f"SELECT id FROM note WHERE id = {ctx.author.id}")
         id = c.fetchone()
@@ -311,7 +311,7 @@ class Utility(commands.Cog, name="utility"):
 
     @note.command(aliases=['del', 'd'], help='To delete a note')
     async def delete(self, ctx, number: int):
-        conn = sqlite3.connect('notes.db')
+        conn = sqlite3.connect('moibot.db')
         c = conn.cursor()
         c.execute(f"SELECT user FROM note WHERE id = {ctx.author.id}")
         user = c.fetchone()

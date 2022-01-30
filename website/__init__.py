@@ -1,3 +1,4 @@
+# Dolyement Works HUH
 from typing import MutableSequence
 import nextcord
 from nextcord.ext import commands
@@ -48,6 +49,11 @@ async def home():
 @requires_authorization
 async def help():
     return await render_template("help.html")
+
+
+@app.route("/about/")
+async def about():
+    return await render_template("")
 
 
 @app.route("/dashboard/")
