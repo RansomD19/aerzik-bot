@@ -7,6 +7,6 @@ giphy-client==1.0.0
 dislash.py==1.4.9
 python-dotenv==0.19.0
 jishaku==2.3.1
-Quart==0.15.1
+Quart==0.20.0
 Quart-Discord==2.1.4
 
